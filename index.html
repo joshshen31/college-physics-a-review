@@ -240,7 +240,9 @@ ul,ol{margin:0; padding:0}
 .q-prompt table.mini-table td:nth-child(odd){background:rgba(18,32,51,.04); font-weight:700; width:24%}
 .q-figure{margin:14px 0 4px; padding:13px 14px 8px; border:1px solid var(--line); border-radius:14px; background:#fff; max-width:520px}
 .q-figure.compact{max-width:430px}
-.q-figure svg{width:100%; height:auto}
+.q-figure.original-figure{max-width:360px; margin-left:auto; margin-right:auto; padding:10px 12px 8px}
+.q-figure svg,.q-figure img{width:100%; height:auto; display:block}
+.q-figure.original-figure img{margin:0 auto}
 .q-figure figcaption{font-size:10.5px; color:var(--muted); text-align:center; margin-top:2px; letter-spacing:.03em}
 .verdict{display:inline-flex; align-items:center; gap:7px; padding:5px 12px 5px 9px; border-radius:999px; font-size:12.5px; font-weight:800; margin-bottom:12px; line-height:1.4}
 .verdict .v-mark{font-size:8px}
@@ -800,7 +802,7 @@ Q=\Delta U+W=\Delta U.
   </div>
 </article>
 
-<article class="q-card" id="q-judge-6" data-id="judge-6" data-type="judge" data-search="判断题 判 06 6 机械振动 旋转矢量  一简谐振动的旋转矢量图如图所示，振幅矢量长 \(2\ \mathrm{cm}\)，则该简谐振动的初相为 \(\pi\)。 图 2 旋转矢量：t=0 时矢量与 x 轴夹角为 π/4 旋转矢量法中，\(t=0\) 时刻矢量与 \(x\) 轴正方向的夹角就是初相 \(\varphi_0\)。图中 \(t=0\) 的矢量在第一象限，与 \(x\) 轴夹角为 \(\frac{\pi}{4}\)，所以初相是 \[ \varphi_0=\frac{\pi}{4}, \] 而不是 \(\pi\)。经过时间 \(t\)，矢量逆时针转过 \(\pi t\)，到达图中 \(t=t\) 的位置（与 \(x\) 轴夹角为 \(\frac{3\pi}{4}\)）。 易错点： 初相看 \(t=0\) 时的矢量，不看振幅大小；振幅 \(2\ \mathrm{cm}\) 与初相无关。">
+<article class="q-card" id="q-judge-6" data-id="judge-6" data-type="judge" data-search="判断题 判 06 6 机械振动 旋转矢量  一简谐振动的旋转矢量图如图所示，振幅矢量长 \(2\ \mathrm{cm}\)，则该简谐振动的初相为 \(\pi\)。 原卷图：旋转矢量图（振幅矢量长 2 cm） 旋转矢量法中，\(t=0\) 时刻矢量与 \(x\) 轴正方向的夹角就是初相 \(\varphi_0\)。图中 \(t=0\) 的矢量在第一象限，与 \(x\) 轴夹角为 \(\frac{\pi}{4}\)，所以初相是 \[ \varphi_0=\frac{\pi}{4}, \] 而不是 \(\pi\)。经过时间 \(t\)，矢量逆时针转过 \(\pi t\)，到达图中 \(t=t\) 的位置（与 \(x\) 轴夹角为 \(\frac{3\pi}{4}\)）。 易错点： 初相看 \(t=0\) 时的矢量，不看振幅大小；振幅 \(2\ \mathrm{cm}\) 与初相无关。">
   <div class="q-head">
     <div class="q-label"><span class="q-no">判 06</span><span class="q-type">判断题</span></div>
     <div class="q-tags"><span class="qt">机械振动</span><span class="qt">旋转矢量</span></div>
@@ -813,29 +815,9 @@ Q=\Delta U+W=\Delta U.
       <div class="pane-label">题目</div>
       <p>一简谐振动的旋转矢量图如图所示，振幅矢量长 \(2\ \mathrm{cm}\)，则该简谐振动的初相为 \(\pi\)。</p>
 
-<figure class="q-figure">
-<svg viewBox="0 0 430 275" role="img" aria-label="简谐振动的旋转矢量图">
-  <defs>
-    <marker id="arr-r1" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#122033"/></marker>
-    <marker id="arr-r2" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#f25f3a"/></marker>
-  </defs>
-  <circle cx="210" cy="155" r="100" fill="none" stroke="#122033" stroke-width="1.6"/>
-  <line x1="210" y1="155" x2="380" y2="155" stroke="#122033" stroke-width="2" marker-end="url(#arr-r1)"/>
-  <line x1="210" y1="155" x2="280" y2="85" stroke="#2457d6" stroke-width="3" marker-end="url(#arr-r1)"/>
-  <line x1="210" y1="155" x2="140" y2="85" stroke="#f25f3a" stroke-width="3" marker-end="url(#arr-r2)"/>
-  <path d="M246 155 A36 36 0 0 0 235.5 129.5" fill="none" stroke="#122033" stroke-width="1.6"/>
-  <path d="M250 155 A40 40 0 0 1 235 126" fill="none" stroke="#122033" stroke-width="1.2" stroke-dasharray="3 4"/>
-  <path d="M236 126 A105 105 0 0 1 143 80" fill="none" stroke="#f25f3a" stroke-width="1.5" stroke-dasharray="4 5"/>
-  <text x="250" y="145" font-size="17" font-weight="700" fill="#122033">π/4</text>
-  <text x="178" y="108" font-size="17" font-weight="700" fill="#f25f3a">πt</text>
-  <text x="282" y="70" font-size="17" font-weight="800" fill="#2457d6">t=0</text>
-  <text x="100" y="66" font-size="17" font-weight="800" fill="#f25f3a">t=t</text>
-  <text x="292" y="115" font-size="18" font-weight="800" fill="#122033">ω</text>
-  <text x="110" y="64" font-size="18" font-weight="800" fill="#122033" opacity="0">ω</text>
-  <text x="193" y="178" font-size="17" fill="#122033">O</text>
-  <text x="379" y="148" font-size="18" font-style="italic" fill="#122033">x</text>
-</svg>
-<figcaption>图 2　旋转矢量：t=0 时矢量与 x 轴夹角为 π/4</figcaption>
+<figure class="q-figure original-figure">
+<img src="assets/judge-6-original.png" width="901" height="694" loading="lazy" alt="原卷判断6旋转矢量图：t=0 时矢量与 x 轴夹角为 π/4，经时间 t 逆时针转过 πt">
+<figcaption>原卷图：旋转矢量图（振幅矢量长 2 cm）</figcaption>
 </figure>
     </div>
     <div class="q-answer">
