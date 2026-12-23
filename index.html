@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="大学物理A下考前复习站：52道复习题全解、7个独立知识点模块、公式速查。">
+<meta name="description" content="大学物理A下考前复习站：按新笔记复核的52道复习题全解、52题答案速查、7个独立知识点模块、公式速查。">
 <title>大学物理 A 下 · 考前复习站</title>
 <link rel="preconnect" href="https://fastly.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;600;700;800;900&family=Noto+Serif+SC:wght@600;700;900&family=JetBrains+Mono:wght@500;600;700&display=swap">
@@ -192,6 +192,25 @@ ul,ol{margin:0; padding:0}
 .bank-status{display:flex; align-items:center; justify-content:space-between; gap:16px; margin:0 2px 24px; font-size:12.5px; color:var(--muted)}
 .bank-status b{color:var(--ink); font-family:var(--mono); font-size:12px}
 .status-hint{text-align:right}
+.key-sheet{margin:0 0 18px; border:1px solid var(--line); border-radius:16px; background:#fffdf8; overflow:hidden; box-shadow:0 6px 20px rgba(18,32,51,.04)}
+.key-sheet summary{cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:16px; padding:14px 18px; font-weight:800; font-size:14px; background:linear-gradient(100deg,#fff6df,#fffdf8); border-left:5px solid var(--amber)}
+.key-sheet summary::-webkit-details-marker{display:none}
+.key-sheet summary span::before{content:"▸ "; color:var(--amber); font-weight:900}
+.key-sheet[open] summary span::before{content:"▾ "}
+.key-sheet summary small{font-weight:500; color:var(--muted); font-size:12px; text-align:right; line-height:1.5}
+.key-body{padding:15px 18px 20px; border-top:1px solid var(--line)}
+.key-tip{margin:0 0 10px; font-size:12.5px; color:var(--muted); line-height:1.7}
+.key-tip b{color:var(--ink)}
+.key-group{margin-top:14px}
+.key-group h4{margin:0 0 8px; font-size:13px; color:var(--ink); letter-spacing:.02em}
+.key-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px 14px}
+.key-row{display:grid; grid-template-columns:120px 1fr; gap:8px; align-items:start; padding:6px 8px; border-radius:8px; background:rgba(18,32,51,.035); font-size:12.2px; line-height:1.65}
+.key-row b{font-family:var(--mono); font-size:11.5px; color:var(--ink); white-space:nowrap}
+.key-row em{font-style:normal; font-weight:900; padding:0 3px; border-radius:4px}
+.key-row em.bad{color:var(--coral)}
+.key-row em.ok{color:var(--blue)}
+.key-row em.ans{color:var(--violet); font-family:var(--sans)}
+.key-row span{color:var(--ink-3)}
 .group{margin-bottom:46px}
 .group[hidden]{display:none}
 .group-head{display:flex; align-items:flex-end; justify-content:space-between; gap:20px; margin-bottom:16px; padding:0 4px}
@@ -384,6 +403,9 @@ body.selftest .q-card:not(.revealed) .reveal-btn{display:flex}
   .bank-toolbar{position:static; margin-left:-6px; margin-right:-6px; padding:10px 6px}
   .km-nav{position:static; margin-left:-4px; margin-right:-4px}
   .q-grid{grid-template-columns:1fr}
+  .key-grid{grid-template-columns:1fr}
+  .key-sheet summary{flex-direction:column; align-items:flex-start; gap:4px}
+  .key-sheet summary small{text-align:left}
   .q-prompt{border-right:0; border-bottom:1px dashed var(--line)}
   .km-body{grid-template-columns:1fr}
   .lesson-core,.lesson-formula,.lesson-trap{border-right:0; border-bottom:1px dashed var(--line)}
@@ -465,7 +487,7 @@ body.selftest .q-card:not(.revealed) .reveal-btn{display:flex}
     <div class="hero-copy">
       <div class="eyebrow"><span class="dot"></span> University Physics A · Final Sprint</div>
       <h1>大物 A 下<br><span class="hl">考前复习站</span></h1>
-      <p class="hero-sub">还没开始学？先别慌。把 52 道复习题拆成 7 个得分模块：<strong>先记结论，再看解析，最后按题号回刷。</strong></p>
+      <p class="hero-sub">还没开始学？先别慌。52 道复习题已按老师笔记口径逐题复核，拆成 7 个得分模块：<strong>先记结论，再看解析，最后按题号回刷。</strong></p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#route">开始按路线复习 <span>↓</span></a>
         <a class="btn btn-ghost" href="#bank">直接刷题库</a>
@@ -601,6 +623,67 @@ body.selftest .q-card:not(.revealed) .reveal-btn{display:flex}
         <p class="lead">默认直接展示答案与解析。想自测时打开右上角<strong>“自测模式”</strong>，解析会被遮住；先自己在草稿纸上写关键式，再点开对照。答对的点“标记会了”，进度会保存在当前浏览器。</p>
       </div>
     </header>
+
+    
+<details class="key-sheet" id="answerKey">
+  <summary><span>52 题答案速查（按新笔记复核版）</span><small>点开：每题“答案 + 一句话方法”，完整步骤仍在下面每张题卡里</small></summary>
+  <div class="key-body">
+    <p class="key-tip"><b>用法：</b>先在草稿纸写关键式，再对这里的答案；哪条方法卡住，就按题号在下面找对应的“题目 + 解析”卡片。判断题正确项：<b>3、8、13、16、18、21</b>。</p>
+    <div class="key-group"><h4>一、判断题 · 21 题</h4><div class="key-grid"><div class="key-row"><b>判 01 <em class="bad">×</em></b><span>曲线Ⅰ是 He，1000 是 He 的 vₚ；H₂ 的 vₚ=√2×1000≈1414</span></div>
+<div class="key-row"><b>判 02 <em class="bad">×</em></b><span>f(v) 是速率概率密度；峰值横坐标才是最概然速率 vₚ</span></div>
+<div class="key-row"><b>判 03 <em class="ok">√</em></b><span>p=⅔nε̄ₖ：压强与分子数密度 n、平均平动动能有关</span></div>
+<div class="key-row"><b>判 04 <em class="bad">×</em></b><span>等体加热 W=0，Q=ΔU>0，内能应增加而不是减少</span></div>
+<div class="key-row"><b>判 05 <em class="bad">×</em></b><span>只有（4）对；第二定律表述必须带“循环/无其他影响/自动”</span></div>
+<div class="key-row"><b>判 06 <em class="bad">×</em></b><span>初相看 t=0 时矢量与 x 轴夹角 π/4；振幅 2 cm 与初相无关</span></div>
+<div class="key-row"><b>判 07 <em class="bad">×</em></b><span>平衡→A/2 转过 π/6，t=T/12，不是 T/6</span></div>
+<div class="key-row"><b>判 08 <em class="ok">√</em></b><span>相差 π 反相，A=4−3=1 cm，初相取振幅大者的 π/6</span></div>
+<div class="key-row"><b>判 09 <em class="bad">×</em></b><span>ω=a，ν=a/2π，u=a/b，λ=2π/b，T=2π/a；频率、波速两项错</span></div>
+<div class="key-row"><b>判 10 <em class="bad">×</em></b><span>极大条件 (φ₂−φ₁)−2π(r₂−r₁)/λ=2kπ；“初相相同”不够</span></div>
+<div class="key-row"><b>判 11 <em class="bad">×</em></b><span>相干条件=同频率+同振动方向+相位差恒定，不只波长相同</span></div>
+<div class="key-row"><b>判 12 <em class="bad">×</em></b><span>介质中 λ′=λ/n，间距 Δx=Dλ/(nd)，不是 Dλ/d</span></div>
+<div class="key-row"><b>判 13 <em class="ok">√</em></b><span>上移膜变厚→条纹向棱边退；劈尖角变大→条纹变密靠拢</span></div>
+<div class="key-row"><b>判 14 <em class="bad">×</em></b><span>第二级暗纹对应 4 个半波带不是 3 个；缝减半后成第一级暗纹对</span></div>
+<div class="key-row"><b>判 15 <em class="bad">×</em></b><span>真空中光速任何惯性系都是 c，不能算 c−0.5c=0.5c</span></div>
+<div class="key-row"><b>判 16 <em class="ok">√</em></b><span>v=0.8c→γ=5/3；沿运动棱 50/γ=30 cm，V=30×50×50=75000 cm³</span></div>
+<div class="key-row"><b>判 17 <em class="bad">×</em></b><span>L=0.5 m→γ=2→v=√3/2·c≈2.60×10⁸ m/s，不是 0.6c</span></div>
+<div class="key-row"><b>判 18 <em class="ok">√</em></b><span>甲系中物体静止：E₀=m₀c²=1×(3.0×10⁸)²=9×10¹⁶ J</span></div>
+<div class="key-row"><b>判 19 <em class="bad">×</em></b><span>τ=nτ₀→γ=n；Eₖ=(γ−1)m₀c²=(n−1)m₀c²，不是总能量</span></div>
+<div class="key-row"><b>判 20 <em class="bad">×</em></b><span>（1）√；（2）一维口径√（连线垂直 v 时可同时）；（3）×；整句错</span></div>
+<div class="key-row"><b>判 21 <em class="ok">√</em></b><span>T=b/λₘ=2.898×10⁻³/(483×10⁻⁹)≈6000 K</span></div></div></div>
+    <div class="key-group"><h4>二、选择题 · 21 题</h4><div class="key-grid"><div class="key-row"><b>选 01 <em class="ok">C</em></b><span>p∝v_rms²；同 n、同气体，1:2:4 平方得 1:4:16</span></div>
+<div class="key-row"><b>选 02 <em class="ok">D</em></b><span>同温 v_rms∝1/√M；H₂ 摩尔质量小，方均根速率一定更大</span></div>
+<div class="key-row"><b>选 03 <em class="ok">C</em></b><span>同温同压 ν∝V=1:2；U∝νi，比值 (0.5×5)/(1×3)=5/6</span></div>
+<div class="key-row"><b>选 04 <em class="ok">（1）（2）（3）</em></b><span>温度是大量分子平均平动动能的统计量，不对单个分子</span></div>
+<div class="key-row"><b>选 05 <em class="ok">D</em></b><span>双原子 i=5，Cp=7R/2；W/Q=RΔT/(7RΔT/2)=2/7</span></div>
+<div class="key-row"><b>选 06 <em class="ok">A</em></b><span>同 V、p、T→ν 同；Q=ν(i/2)RΔT→Q_NH3/Q_H2=6/5→6 J</span></div>
+<div class="key-row"><b>选 07 <em class="ok">A</em></b><span>沿 −x 传播相位超前，把 t 换成 t−(x₀−x)/u</span></div>
+<div class="key-row"><b>选 08 <em class="ok">B</em></b><span>x₁ 从 −A 初相 π，x₂ 从 +A/2 初相 0；反相合成 −A/2·cosωt，初相 π</span></div>
+<div class="key-row"><b>选 09 <em class="ok">B</em></b><span>行波中平衡位置 a、c、e、g 动能势能同时最大</span></div>
+<div class="key-row"><b>选 10 <em class="ok">C</em></b><span>最大位移→平衡：速度、形变都增大，从相邻质元获得能量</span></div>
+<div class="key-row"><b>选 11 <em class="ok">C</em></b><span>同时间 s_空气=ct，s_玻璃=ct/n；光程 ns 都等于 ct</span></div>
+<div class="key-row"><b>选 12 <em class="ok">B</em></b><span>垂直平分面镜像 S₁=S₂，路程同 r₂；光疏→光密反射多 λ/2，明变暗</span></div>
+<div class="key-row"><b>选 13 <em class="ok">B</em></b><span>n₁&lt;n₂&lt;n₃ 两界面都有半波损失→δ附=0；2n₂d=λ/2→d=λ/(4n₂)≈90.6 nm</span></div>
+<div class="key-row"><b>选 14 <em class="ok">B</em></b><span>Δ=a sinθ=4λ·½=2λ；N=Δ/(λ/2)=4 个半波带</span></div>
+<div class="key-row"><b>选 15 <em class="ok">C</em></b><span>第一级暗纹 a sin30°=λ→a=2λ</span></div>
+<div class="key-row"><b>选 16 <em class="ok">B</em></b><span>k=(d/a)k′；最小缺级 k=2 对应 k′=1→d/a=2→a=b</span></div>
+<div class="key-row"><b>选 17 <em class="ok">D</em></b><span>d sinθ=kλ，同 k 下 λ 越大 θ 越大；红光波长最长，偏最远</span></div>
+<div class="key-row"><b>选 18 <em class="ok">D</em></b><span>反射完全偏振→iB=60°；iB+r=90°→r=30°；折射光部分偏振</span></div>
+<div class="key-row"><b>选 19 <em class="ok">A</em></b><span>I₁=I₀/2；I₂=I₁cos²60°=I₀/8</span></div>
+<div class="key-row"><b>选 20 <em class="ok">B</em></b><span>（1）（2）（4）对；（3）同时相对性太绝对，错</span></div>
+<div class="key-row"><b>选 21 <em class="ok">A</em></b><span>m=E/c²=36×10¹⁵/(9×10¹⁶)=0.4 kg</span></div></div></div>
+    <div class="key-group"><h4>三、计算题 · 7 题</h4><div class="key-grid"><div class="key-row"><b>计 01 <em class="ans">四式</em></b><span>η=1−T₂/T₁；Q₁=RT₁ln(V₂/V₁)；W=R(T₁−T₂)ln(V₂/V₁)；Q₂=RT₂ln(V₂/V₁)</span></div>
+<div class="key-row"><b>计 02 <em class="ans">三式</em></b><span>ω=k=π；y₀=0.10sinπt；y=0.10sin[π(t−x)] m；x=1.5 m 处 y=0.10cosπt m</span></div>
+<div class="key-row"><b>计 03 <em class="ans">5 条</em></b><span>d=2λ/sin30°=2400 nm；缺第 3 级→a_min=d/3=800 nm；删 ±3，剩 k=−2…2 共 5 条</span></div>
+<div class="key-row"><b>计 04 <em class="ans">7 条</em></b><span>d=1 cm/5000=2000 nm；|k|&lt;d/λ=4→最高第 3 级；无缺级共 2×3+1=7 条</span></div>
+<div class="key-row"><b>计 05 <em class="ans">4.33×10⁻⁸ s</em></b><span>固有寿命 τ₀=2.6×10⁻⁸ s，γ=5/3；τ=γτ₀≈4.33×10⁻⁸ s</span></div>
+<div class="key-row"><b>计 06 <em class="ans">约 355 nm</em></b><span>W=1240/540≈2.296 eV；Eγ=W+1.2=3.496 eV；λ=1240/3.496≈355 nm</span></div>
+<div class="key-row"><b>计 07 <em class="ans">选铯 Cs</em></b><span>可见光 E=1.61~3.10 eV；只有 Cs 的 W=1.9 eV 能响应；ν₀=W/h≈4.59×10¹⁴ Hz</span></div></div></div>
+    <div class="key-group"><h4>四、问答题 · 3 题</h4><div class="key-grid"><div class="key-row"><b>问 01 <em class="ans">两类永动机</em></b><span>第一类不耗能持续做功→违反第一定律；第二类从单一热源循环全部变功且无其他影响→违反第二定律开尔文表述；都造不成</span></div>
+<div class="key-row"><b>问 02 <em class="ans">薄膜干涉</em></b><span>上下表面反射分振幅相干；δ=2n₂d cos r+δ附（正入射 2n₂d）；两界面半波定 δ附=0 或 λ/2；δ=kλ 明、半奇数 λ 暗；白光不同 λ 加强不同→彩色</span></div>
+<div class="key-row"><b>问 03 <em class="ans">生活中的光学</em></b><span>彩虹（折射色散）、油膜（薄膜干涉）、光纤（全反射）、偏光镜（偏振/马吕斯）、镀膜（增透）、CD（光栅衍射）；每条写现象+原理+一句解释</span></div></div></div>
+  </div>
+</details>
+
 
     <div class="bank-toolbar" id="toolbar">
       <div class="toolbar-row">
@@ -1264,7 +1347,7 @@ E_k=E-m_0c^2=(\gamma-1)m_0c^2=(n-1)m_0c^2.
   </div>
 </article>
 
-<article class="q-card" id="q-judge-20" data-id="judge-20" data-type="judge" data-search="判断题 判 20 20 狭义相对论 同时的相对性  (1) 对某观察者来说，发生在某惯性系中同一地点、同一时刻的两个事件，对于相对该惯性系作匀速直线运动的其他惯性系中的观察者来说，它们是同时发生的； (2) 在某惯性系中发生于同一时刻、不同地点的两个事件，它们在其他惯性系中不是同时发生的； (3) 在某惯性系中发生于不同时刻、不同地点的两个事件，它们在其他惯性系中也不是同时发生的。 用洛伦兹变换看同时性： \[ \delta t&#x27;=\gamma\left(\delta t-\frac{v\delta x}{c^2}\right). \] (1) √ ：同一地点、同一时刻意味着同一时空点（\(\delta x=0,\delta t=0\)），所有惯性系都认为这两个事件重合，当然同时。 (2) 不一定 ：同一时刻、不同地点（\(\delta t=0,\delta x\ne0\)），只有相对运动方向与两事件连线不垂直时才不同时；题目说“其他惯性系”都不同时，太绝对。 (3) × ：不同时刻、不同地点的两个事件，只要满足 \(\delta t=v\delta x/c^2\)，就能找到某个惯性系使它们同时。 三句全称判断并不都成立，整句判错。 易错点： 同时的相对性不是“所有不同地的事件都不同时”，而是“同时性取决于参考系，要看 \(\delta t-\frac{v\delta x}{c^2}\)”。">
+<article class="q-card" id="q-judge-20" data-id="judge-20" data-type="judge" data-search="判断题 判 20 20 狭义相对论 同时的相对性  (1) 对某观察者来说，发生在某惯性系中同一地点、同一时刻的两个事件，对于相对该惯性系作匀速直线运动的其他惯性系中的观察者来说，它们是同时发生的； (2) 在某惯性系中发生于同一时刻、不同地点的两个事件，它们在其他惯性系中不是同时发生的； (3) 在某惯性系中发生于不同时刻、不同地点的两个事件，它们在其他惯性系中也不是同时发生的。 用洛伦兹变换看同时性： \[ \delta t&#x27;=\gamma\left(\delta t-\frac{v\delta x}{c^2}\right). \] (1) √ ：同一地点、同一时刻意味着同一时空点（\(\delta x=0,\delta t=0\)），所有惯性系都认为这两个事件重合，当然同时。 (2) 按常见一维口径√，但严格说有例外 ：同一时刻、不同地点（\(\delta t=0,\delta x\ne0\)），当两事件连线方向与相对速度 \(v\) 不垂直（尤其 \(v\) 沿两事件连线，即课上一维情形）时，\(\delta t&#x27;=-\gamma v\delta x/c^2\ne0\)，不同时；若两者方向严格垂直，则 \(\delta x=0\) 代入仍得 \(\delta t&#x27;=0\)，可同时。题目笼统说“其他惯性系”都不同时，全称判断并不严谨。 (3) × ：不同时刻、不同地点的两个事件，只要满足 \(\delta t=\dfrac{v\delta x}{c^2}\)，就能找到某个惯性系使它们同时；并非所有参考系都不同时。 按常见一维教材口径（2）算对，但（3）肯定错，所以整句判错。 易错点： 同时的相对性不是“所有不同地的事件都不同时”，而是看 \(\delta t-\dfrac{v\delta x}{c^2}\) 是否为零；只有“同一地点、同一时刻”（同一时空点）才在所有惯性系里都同时。">
   <div class="q-head">
     <div class="q-label"><span class="q-no">判 20</span><span class="q-type">判断题</span></div>
     <div class="q-tags"><span class="qt">狭义相对论</span><span class="qt">同时的相对性</span></div>
@@ -1288,11 +1371,11 @@ E_k=E-m_0c^2=(\gamma-1)m_0c^2=(n-1)m_0c^2.
 \]</div>
 <ul class="mini-list">
 <li><b>(1) √</b>：同一地点、同一时刻意味着同一时空点（\(\Delta x=0,\Delta t=0\)），所有惯性系都认为这两个事件重合，当然同时。</li>
-<li><b>(2) 不一定</b>：同一时刻、不同地点（\(\Delta t=0,\Delta x\ne0\)），只有相对运动方向与两事件连线不垂直时才不同时；题目说“其他惯性系”都不同时，太绝对。</li>
-<li><b>(3) ×</b>：不同时刻、不同地点的两个事件，只要满足 \(\Delta t=v\Delta x/c^2\)，就能找到某个惯性系使它们同时。</li>
+<li><b>(2) 按常见一维口径√，但严格说有例外</b>：同一时刻、不同地点（\(\Delta t=0,\Delta x\ne0\)），当两事件连线方向与相对速度 \(v\) 不垂直（尤其 \(v\) 沿两事件连线，即课上一维情形）时，\(\Delta t'=-\gamma v\Delta x/c^2\ne0\)，不同时；若两者方向严格垂直，则 \(\Delta x=0\) 代入仍得 \(\Delta t'=0\)，可同时。题目笼统说“其他惯性系”都不同时，全称判断并不严谨。</li>
+<li><b>(3) ×</b>：不同时刻、不同地点的两个事件，只要满足 \(\Delta t=\dfrac{v\Delta x}{c^2}\)，就能找到某个惯性系使它们同时；并非所有参考系都不同时。</li>
 </ul>
-<p>三句全称判断并不都成立，整句判错。</p>
-<div class="trap"><b>易错点：</b>同时的相对性不是“所有不同地的事件都不同时”，而是“同时性取决于参考系，要看 \(\Delta t-\frac{v\Delta x}{c^2}\)”。</div></div>
+<p>按常见一维教材口径（2）算对，但（3）肯定错，所以整句判错。</p>
+<div class="trap"><b>易错点：</b>同时的相对性不是“所有不同地的事件都不同时”，而是看 \(\Delta t-\dfrac{v\Delta x}{c^2}\) 是否为零；只有“同一地点、同一时刻”（同一时空点）才在所有惯性系里都同时。</div></div>
     </div>
     <button class="reveal-btn" type="button"><span>先想 10 秒</span> 点开解析 ↓</button>
   </div>
@@ -1624,7 +1707,7 @@ y(x,t)=A\cos\left[\omega t+\frac{\omega}{u}(x-x_0)+\varphi_0\right]
   </div>
 </article>
 
-<article class="q-card" id="q-mc-8" data-id="mc-8" data-type="mc" data-search="选择题 选 08 8 机械振动 振动合成  图中所画的是两个简谐振动的振动曲线。若这两个简谐振动可叠加，则合成的余弦振动的初相为： 图 4 两个简谐振动的振动曲线（示意） a \(\dfrac{3}{2}\pi\) b \(\pi\) c \(\dfrac{1}{2}\pi\) d \(0\) 先由图中 \(t=0\) 的位置和振幅定出两个初相： \(x_1\) 的振幅为 \(a\)，\(t=0\) 时在负向最大位移 \(-a\)，所以 \(x_1=a\cos(\omega t+\pi)\)，初相 \(\varphi_1=\pi\)； \(x_2\) 的振幅为 \(a/2\)，\(t=0\) 时在正向最大位移 \(+a/2\)，所以 \(x_2=\frac a2\cos(\omega t)\)，初相 \(\varphi_2=0\)。 两振动反相，合成为 \[ x=x_1+x_2 =a\cos(\omega t+\pi)+\frac a2\cos\omega t =-a\cos\omega t+\frac a2\cos\omega t =-\frac a2\cos\omega t =\frac a2\cos(\omega t+\pi). \] 合成后是振幅为 \(a/2\)、初相为 \(\pi\) 的余弦振动，选 b。 易错点： 先定振幅，再由 \(x(0)=a\cos\varphi_0\) 定初相；\(a\cos(\omega t+\pi)=-\cos\omega t\) 的负号不能丢。两振动反相时，合振动与振幅大的那个同相，所以初相跟 \(x_1\) 走，是 \(\pi\)。">
+<article class="q-card" id="q-mc-8" data-id="mc-8" data-type="mc" data-search="选择题 选 08 8 机械振动 振动合成  图中所画的是两个简谐振动的振动曲线。若这两个简谐振动可叠加，则合成的余弦振动的初相为： 原卷图：两个简谐振动的振动曲线 a \(\dfrac{3}{2}\pi\) b \(\pi\) c \(\dfrac{1}{2}\pi\) d \(0\) 先由原图中 \(t=0\) 的位置和振幅定出两个初相（两条曲线周期相同，\(t=0\) 都在最大位移处，速度为零）： \(x_1\) 的振幅为 \(a\)，\(t=0\) 时在下方虚线对应的负向最大位移 \(-a\)，所以 \(x_1=a\cos(\omega t+\pi)\)，初相 \(\varphi_1=\pi\)； \(x_2\) 的振幅为 \(a/2\)，\(t=0\) 时在上方虚线对应的正向最大位移 \(+a/2\)，所以 \(x_2=\frac a2\cos(\omega t)\)，初相 \(\varphi_2=0\)。 两振动反相，合成为 \[ x=x_1+x_2 =a\cos(\omega t+\pi)+\frac a2\cos\omega t =-a\cos\omega t+\frac a2\cos\omega t =-\frac a2\cos\omega t =\frac a2\cos(\omega t+\pi). \] 合成后是振幅为 \(a/2\)、初相为 \(\pi\) 的余弦振动，选 b。 易错点： 先定振幅，再由 \(x(0)=a\cos\varphi_0\) 定初相；\(a\cos(\omega t+\pi)=-\cos\omega t\) 的负号不能丢。两振动反相时，合振动与振幅大的那个同相，所以初相跟 \(x_1\) 走，是 \(\pi\)。">
   <div class="q-head">
     <div class="q-label"><span class="q-no">选 08</span><span class="q-type">选择题</span></div>
     <div class="q-tags"><span class="qt">机械振动</span><span class="qt">振动合成</span></div>
@@ -1637,26 +1720,9 @@ y(x,t)=A\cos\left[\omega t+\frac{\omega}{u}(x-x_0)+\varphi_0\right]
       <div class="pane-label">题目</div>
       <p>图中所画的是两个简谐振动的振动曲线。若这两个简谐振动可叠加，则合成的余弦振动的初相为：</p>
 
-<figure class="q-figure">
-<svg viewBox="0 0 470 255" role="img" aria-label="两个简谐振动的 x-t 曲线，x1 从 -A 开始，x2 从 A/2 开始且与 x1 反相">
-  <defs>
-    <marker id="arr-v1" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#122033"/></marker>
-  </defs>
-  <line x1="52" y1="150" x2="448" y2="150" stroke="#122033" stroke-width="2" marker-end="url(#arr-v1)"/>
-  <line x1="52" y1="232" x2="52" y2="34" stroke="#122033" stroke-width="2" marker-end="url(#arr-v1)"/>
-  <line x1="42" y1="115" x2="380" y2="115" stroke="#122033" stroke-width="1.3" stroke-dasharray="6 5"/>
-  <line x1="42" y1="215" x2="380" y2="215" stroke="#122033" stroke-width="1.3" stroke-dasharray="6 5"/>
-  <path d="M56 215 C100 215 122 85 165 85 C208 85 230 215 273 215 C316 215 338 85 381 85 C400 85 416 94 432 110" fill="none" stroke="#2457d6" stroke-width="3" stroke-linecap="round"/>
-  <path d="M56 115 C100 115 122 185 165 185 C208 185 230 115 273 115 C316 115 338 185 381 185 C400 185 416 176 432 160" fill="none" stroke="#f25f3a" stroke-width="3" stroke-linecap="round"/>
-  <text x="28" y="118" font-size="16" font-weight="700" fill="#122033">A/2</text>
-  <text x="21" y="221" font-size="16" font-weight="700" fill="#122033">−A</text>
-  <text x="476" y="147" font-size="17" font-style="italic" fill="#122033">t</text>
-  <text x="17" y="34" font-size="18" font-style="italic" fill="#122033">x</text>
-  <text x="35" y="174" font-size="16" fill="#122033">O</text>
-  <text x="400" y="218" font-size="17" font-weight="800" fill="#2457d6">x₁</text>
-  <text x="404" y="106" font-size="17" font-weight="800" fill="#f25f3a">x₂</text>
-</svg>
-<figcaption>图 4　两个简谐振动的振动曲线（示意）</figcaption>
+<figure class="q-figure original-figure">
+<img src="assets/mc8-original.png" width="1040" height="890" loading="lazy" alt="原卷选择8振动曲线：x1 从 -A 开始，x2 从 +A/2 开始，两者反相">
+<figcaption>原卷图：两个简谐振动的振动曲线</figcaption>
 </figure>
 
 <div class="options">
@@ -1669,10 +1735,10 @@ y(x,t)=A\cos\left[\omega t+\frac{\omega}{u}(x-x_0)+\varphi_0\right]
     <div class="q-answer">
       <div class="pane-label">答案与解析</div>
       <div class="verdict choice"><span class="v-mark">◆</span>选 B</div>
-      <div class="solution"><p>先由图中 \(t=0\) 的位置和振幅定出两个初相：</p>
+      <div class="solution"><p>先由原图中 \(t=0\) 的位置和振幅定出两个初相（两条曲线周期相同，\(t=0\) 都在最大位移处，速度为零）：</p>
 <ul class="mini-list">
-<li>\(x_1\) 的振幅为 \(A\)，\(t=0\) 时在负向最大位移 \(-A\)，所以 \(x_1=A\cos(\omega t+\pi)\)，初相 \(\varphi_1=\pi\)；</li>
-<li>\(x_2\) 的振幅为 \(A/2\)，\(t=0\) 时在正向最大位移 \(+A/2\)，所以 \(x_2=\frac A2\cos(\omega t)\)，初相 \(\varphi_2=0\)。</li>
+<li>\(x_1\) 的振幅为 \(A\)，\(t=0\) 时在下方虚线对应的负向最大位移 \(-A\)，所以 \(x_1=A\cos(\omega t+\pi)\)，初相 \(\varphi_1=\pi\)；</li>
+<li>\(x_2\) 的振幅为 \(A/2\)，\(t=0\) 时在上方虚线对应的正向最大位移 \(+A/2\)，所以 \(x_2=\frac A2\cos(\omega t)\)，初相 \(\varphi_2=0\)。</li>
 </ul>
 <p>两振动反相，合成为</p>
 <div class="eq">\[
@@ -1820,7 +1886,7 @@ L_{\text{玻璃}}=n\cdot\frac{c}{n}t=ct.
   </div>
 </article>
 
-<article class="q-card" id="q-mc-12" data-id="mc-12" data-type="mc" data-search="选择题 选 12 12 波动光学 双缝干涉  在双缝干涉实验中，屏幕 \(e\) 上的 \(p\) 点处是明条纹。若将缝 \(s_2\) 盖住，并在 \(s_1s_2\) 连线的垂直平分面处放一高折射率介质反射面 \(m\)，则此时： a \(p\) 点处仍为明条纹。 b \(p\) 点处为暗条纹。 c 不能确定 \(p\) 点处是明条纹还是暗条纹。 d 无干涉条纹。 反射面 \(m\) 位于 \(s_1s_2\) 的垂直平分面，所以 \(s_1\) 关于 \(m\) 的镜像正好是 \(s_2\) 的位置。盖住 \(s_2\) 后，光是 \(s_1\to m\to p\)，其路程等于原来的 \(s_2\to p\)。 从光疏介质射向高折射率反射面再反射，会额外产生 半波损失 （相位突变 \(\pi\)），相当于光程差增加了 \(\lambda/2\)。原来 \(p\) 点是明条纹，现在相位差翻转，明变暗。 选 b。 易错点： “高折射率介质反射面”是关键词，提醒反射有半波损失；不要只算几何路程。">
+<article class="q-card" id="q-mc-12" data-id="mc-12" data-type="mc" data-search="选择题 选 12 12 波动光学 双缝干涉  在双缝干涉实验中，屏幕 \(e\) 上的 \(p\) 点处是明条纹。若将缝 \(s_2\) 盖住，并在 \(s_1s_2\) 连线的垂直平分面处放一高折射率介质反射面 \(m\)，则此时： a \(p\) 点处仍为明条纹。 b \(p\) 点处为暗条纹。 c 不能确定 \(p\) 点处是明条纹还是暗条纹。 d 无干涉条纹。 第一步：找镜像。 反射面 \(m\) 在 \(s_1s_2\) 连线的垂直平分面内，\(s_1\) 关于 \(m\) 的对称点正好是 \(s_2\)。所以光走 \(s_1\to m\to p\) 的路程，等于原图中 \(s_2\to p\) 的路程；原来两束光的光程差就是 \[ \delta_0=r_2-r_1=k\lambda\qquad(p\text{ 原为明纹}). \] 图：原双缝（左）与加盖反射面 m 后（右）的等效光路 第二步：数半波损失。 反射面是“高折射率介质”，光从空气（光疏）射向它（光密）再反射，反射光相位突变 \(\pi\)，相当于在反射光光程上额外加 \(\lambda/2\)： \[ \delta_{\text{附}}=\frac{\lambda}{2},\qquad \delta&#x27;=\delta_0+\frac{\lambda}{2}=k\lambda+\frac{\lambda}{2}=\left(k+\frac12\right)\lambda. \] 新的光程差是半波长的奇数倍，满足暗纹条件，所以 \(p\) 点由明变暗，选 b。 易错点： ① 先由垂直平分面说明“镜像＝原 \(s_2\)”，路程不用重新算；② “高折射率介质反射面”是关键词，光疏→光密反射一定有半波损失 \(\lambda/2\)；③ 原来明纹，相位翻转 \(\pi\) 后一定是暗纹。">
   <div class="q-head">
     <div class="q-label"><span class="q-no">选 12</span><span class="q-type">选择题</span></div>
     <div class="q-tags"><span class="qt">波动光学</span><span class="qt">双缝干涉</span></div>
@@ -1842,10 +1908,66 @@ L_{\text{玻璃}}=n\cdot\frac{c}{n}t=ct.
     <div class="q-answer">
       <div class="pane-label">答案与解析</div>
       <div class="verdict choice"><span class="v-mark">◆</span>选 B</div>
-      <div class="solution"><p>反射面 \(M\) 位于 \(S_1S_2\) 的垂直平分面，所以 \(S_1\) 关于 \(M\) 的镜像正好是 \(S_2\) 的位置。盖住 \(S_2\) 后，光是 \(S_1\to M\to P\)，其路程等于原来的 \(S_2\to P\)。</p>
-<p>从光疏介质射向高折射率反射面再反射，会额外产生<strong>半波损失</strong>（相位突变 \(\pi\)），相当于光程差增加了 \(\lambda/2\)。原来 \(P\) 点是明条纹，现在相位差翻转，明变暗。</p>
-<p>选 B。</p>
-<div class="trap"><b>易错点：</b>“高折射率介质反射面”是关键词，提醒反射有半波损失；不要只算几何路程。</div></div>
+      <div class="solution"><p><strong>第一步：找镜像。</strong>反射面 \(M\) 在 \(S_1S_2\) 连线的垂直平分面内，\(S_1\) 关于 \(M\) 的对称点正好是 \(S_2\)。所以光走 \(S_1\to M\to P\) 的路程，等于原图中 \(S_2\to P\) 的路程；原来两束光的光程差就是</p>
+<div class="eq">\[
+\delta_0=r_2-r_1=k\lambda\qquad(P\text{ 原为明纹}).
+\]</div>
+
+<figure class="q-figure">
+<svg viewBox="0 0 600 295" role="img" aria-label="选择12双面板示意图：原来双缝到P点；盖住S2并在垂直平分面放反射面M后，S1经M反射到P，等效于原S2到P并多出半波损失">
+  <defs>
+    <marker id="arr-m12" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#122033"/></marker>
+    <marker id="arr-m12b" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#2457d6"/></marker>
+    <marker id="arr-m12o" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#f25f3a"/></marker>
+  </defs>
+  <line x1="300" y1="12" x2="300" y2="262" stroke="#cfd6df" stroke-width="1" stroke-dasharray="4 5"/>
+
+  <text x="20" y="22" font-size="18.9" font-weight="800" fill="#122033">原来：双缝 → P 为明纹</text>
+  <line x1="70" y1="48" x2="70" y2="222" stroke="#122033" stroke-width="3"/>
+  <line x1="252" y1="48" x2="252" y2="222" stroke="#122033" stroke-width="2"/>
+  <text x="232" y="42" font-size="16.2" fill="#5b6b82">屏 E</text>
+  <line x1="54" y1="135" x2="264" y2="135" stroke="#9aa7b8" stroke-width="1" stroke-dasharray="5 5"/>
+  <circle cx="70" cy="82" r="5" fill="#2457d6"/><text x="43" y="77" font-size="18.9" font-weight="700" fill="#122033">S₁</text>
+  <circle cx="70" cy="188" r="5" fill="#f25f3a"/><text x="43" y="202" font-size="18.9" font-weight="700" fill="#122033">S₂</text>
+  <circle cx="252" cy="104" r="5" fill="#122033"/><text x="259" y="98" font-size="18.9" font-weight="800" fill="#122033">P</text>
+  <line x1="75" y1="84" x2="246" y2="103" stroke="#2457d6" stroke-width="2.2" marker-end="url(#arr-m12b)"/>
+  <line x1="75" y1="186" x2="246" y2="106" stroke="#f25f3a" stroke-width="2.2" marker-end="url(#arr-m12o)"/>
+  <text x="150" y="79" font-size="20.2" font-style="italic" font-weight="700" fill="#2457d6">r₁</text>
+  <text x="150" y="162" font-size="20.2" font-style="italic" font-weight="700" fill="#f25f3a">r₂</text>
+  <text x="34" y="252" font-size="17.6" fill="#122033">路程差 r₂ − r₁ = kλ（明纹）</text>
+
+  <text x="322" y="22" font-size="18.9" font-weight="800" fill="#122033">盖住 S₂ + 放反射面 M</text>
+  <line x1="365" y1="48" x2="365" y2="222" stroke="#122033" stroke-width="3"/>
+  <line x1="552" y1="48" x2="552" y2="222" stroke="#122033" stroke-width="2"/>
+  <text x="532" y="42" font-size="16.2" fill="#5b6b82">屏 E</text>
+  <line x1="350" y1="135" x2="562" y2="135" stroke="#9aa7b8" stroke-width="1" stroke-dasharray="5 5"/>
+  <circle cx="365" cy="82" r="5" fill="#2457d6"/><text x="338" y="77" font-size="18.9" font-weight="700" fill="#122033">S₁</text>
+  <circle cx="365" cy="188" r="5" fill="#b8c2d0"/>
+  <line x1="357" y1="180" x2="373" y2="196" stroke="#f25f3a" stroke-width="2.2"/>
+  <line x1="373" y1="180" x2="357" y2="196" stroke="#f25f3a" stroke-width="2.2"/>
+  <text x="335" y="205" font-size="17.6" font-weight="700" fill="#9aa7b8">S₂</text>
+  <line x1="388" y1="135" x2="520" y2="135" stroke="#7357d8" stroke-width="5" stroke-linecap="round"/>
+  <text x="526" y="140" font-size="18.9" font-weight="800" fill="#7357d8">M</text>
+  <circle cx="452" cy="135" r="4" fill="#7357d8"/><text x="457" y="153" font-size="16.2" font-weight="700" fill="#7357d8">Q</text>
+  <line x1="370" y1="84" x2="449" y2="133" stroke="#2457d6" stroke-width="2.2" marker-end="url(#arr-m12b)"/>
+  <line x1="455" y1="134" x2="546" y2="105" stroke="#2457d6" stroke-width="2.2" marker-end="url(#arr-m12b)"/>
+  <line x1="452" y1="135" x2="365" y2="188" stroke="#8e9aac" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="391" y="177" font-size="15.5" fill="#6f7d92">S₁ 的镜像＝S₂</text>
+  <text x="456" y="125" font-size="16.2" font-weight="800" fill="#f25f3a">反射 +λ/2</text>
+  <circle cx="552" cy="104" r="5" fill="#122033"/><text x="557" y="100" font-size="16.2" font-weight="800" fill="#122033">P</text>
+  <text x="326" y="252" font-size="17.6" fill="#122033">路程等效 r₂，再 + λ/2 → 明变暗</text>
+  <text x="20" y="276" font-size="15.5" fill="#5b6b82">M 在 S₁S₂ 的垂直平分面内；S₁ 关于 M 的镜像正好落在 S₂ 位置。</text>
+</svg>
+<figcaption>图：原双缝（左）与加盖反射面 M 后（右）的等效光路</figcaption>
+</figure>
+
+<p><strong>第二步：数半波损失。</strong>反射面是“高折射率介质”，光从空气（光疏）射向它（光密）再反射，反射光相位突变 \(\pi\)，相当于在反射光光程上额外加 \(\lambda/2\)：</p>
+<div class="eq">\[
+\delta_{\text{附}}=\frac{\lambda}{2},\qquad
+\delta'=\delta_0+\frac{\lambda}{2}=k\lambda+\frac{\lambda}{2}=\left(k+\frac12\right)\lambda.
+\]</div>
+<p>新的光程差是半波长的奇数倍，满足暗纹条件，所以 \(P\) 点由明变暗，选 B。</p>
+<div class="trap"><b>易错点：</b>① 先由垂直平分面说明“镜像＝原 \(S_2\)”，路程不用重新算；② “高折射率介质反射面”是关键词，光疏→光密反射一定有半波损失 \(\lambda/2\)；③ 原来明纹，相位翻转 \(\pi\) 后一定是暗纹。</div></div>
     </div>
     <button class="reveal-btn" type="button"><span>先想 10 秒</span> 点开解析 ↓</button>
   </div>
@@ -1892,7 +2014,7 @@ d_{\min}=\frac{\lambda}{4n_2}
   </div>
 </article>
 
-<article class="q-card" id="q-mc-14" data-id="mc-14" data-type="mc" data-search="选择题 选 14 14 波动光学 单缝衍射  在单缝夫琅禾费衍射实验中，波长为 \(\lambda\) 的单色光垂直入射在宽度为 \(a=4\lambda\) 的单缝上，对应于衍射角为 \(30^\circ\) 的方向，单缝处波阵面可分成的半波带数目为： a 2 个 b 4 个 c 6 个 d 8 个 单缝两边缘光线在衍射角 \(\theta\) 方向的光程差为 \[ \delta=a\sin\theta=4\lambda\cdot\sin30^\circ=4\lambda\cdot\frac12=2\lambda. \] 每个半波带的光程差为 \(\lambda/2\)，所以半波带数 \[ n=\frac{\delta}{\lambda/2}=\frac{2\lambda}{\lambda/2}=4. \] 选 b。此时正好分成 4 个半波带，对应第二级暗纹。 易错点： 半波带数 \(n=2a\sin\theta/\lambda\)，不要直接把 \(a\sin\theta/\lambda=2\) 当成半波带数。">
+<article class="q-card" id="q-mc-14" data-id="mc-14" data-type="mc" data-search="选择题 选 14 14 波动光学 单缝衍射  在单缝夫琅禾费衍射实验中，波长为 \(\lambda\) 的单色光垂直入射在宽度为 \(a=4\lambda\) 的单缝上，对应于衍射角为 \(30^\circ\) 的方向，单缝处波阵面可分成的半波带数目为： a 2 个 b 4 个 c 6 个 d 8 个 记清符号：\(a\) 是 单缝宽度 （拉丁字母 a，不是希腊字母 \(\alpha\)）。单缝上下两边缘光线沿衍射角 \(\theta\) 方向的最大光程差为 \[ \delta=a\sin\theta=4\lambda\cdot\sin30^\circ=4\lambda\cdot\frac12=2\lambda. \] 图：单缝边缘光程差 δ=a sinθ，每 λ/2 划一个半波带，共 4 个 半波带法：把单缝波阵面按“相邻两带对应光程差 \(\lambda/2\)”来切，所以半波带数 \[ n=\frac{\delta}{\lambda/2}=\frac{a\sin\theta}{\lambda/2}=\frac{2\lambda}{\lambda/2}=4. \] 选 b。此时正好分成 4 个半波带（偶数带），两两相消，对应第二级暗纹（\(a\sin\theta=2\lambda\)）。 易错点： ① 半波带数 \(n=2a\sin\theta/\lambda\)，不要直接把 \(a\sin\theta/\lambda=2\) 当成半波带数；② \(a\) 是缝宽；若教材出现 \(\alpha=\pi a\sin\theta/\lambda\)，那是单缝衍射的相位参数，不是缝宽。">
   <div class="q-head">
     <div class="q-label"><span class="q-no">选 14</span><span class="q-type">选择题</span></div>
     <div class="q-tags"><span class="qt">波动光学</span><span class="qt">单缝衍射</span></div>
@@ -1914,16 +2036,65 @@ d_{\min}=\frac{\lambda}{4n_2}
     <div class="q-answer">
       <div class="pane-label">答案与解析</div>
       <div class="verdict choice"><span class="v-mark">◆</span>选 B</div>
-      <div class="solution"><p>单缝两边缘光线在衍射角 \(\theta\) 方向的光程差为</p>
+      <div class="solution"><p>记清符号：\(a\) 是<strong>单缝宽度</strong>（拉丁字母 a，不是希腊字母 \(\alpha\)）。单缝上下两边缘光线沿衍射角 \(\theta\) 方向的最大光程差为</p>
 <div class="eq">\[
 \Delta=a\sin\theta=4\lambda\cdot\sin30^\circ=4\lambda\cdot\frac12=2\lambda.
 \]</div>
-<p>每个半波带的光程差为 \(\lambda/2\)，所以半波带数</p>
+
+<figure class="q-figure">
+<svg viewBox="0 0 560 355" role="img" aria-label="选择14单缝半波带示意图：缝宽a=4λ，衍射角30度，边缘光程差2λ，分成4个半波带">
+  <defs>
+    <marker id="arr-m14" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#122033"/></marker>
+    <marker id="arr-m14g" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#16897b"/></marker>
+  </defs>
+  <text x="16" y="22" font-size="18.2" font-weight="800" fill="#122033">单缝半波带：缝宽 a = 4λ，衍射角 θ = 30°</text>
+
+  <rect x="86" y="135" width="28" height="27.5" fill="#2457d6" fill-opacity=".28"/>
+  <rect x="86" y="162.5" width="28" height="27.5" fill="#f25f3a" fill-opacity=".24"/>
+  <rect x="86" y="190" width="28" height="27.5" fill="#2457d6" fill-opacity=".28"/>
+  <rect x="86" y="217.5" width="28" height="27.5" fill="#f25f3a" fill-opacity=".24"/>
+  <line x1="100" y1="135" x2="100" y2="248" stroke="#122033" stroke-width="3.2"/>
+  <text x="88" y="153" font-size="13.7" font-weight="700" fill="#122033">λ/2</text>
+  <text x="88" y="180" font-size="13.7" font-weight="700" fill="#122033">λ/2</text>
+  <text x="88" y="208" font-size="13.7" font-weight="700" fill="#122033">λ/2</text>
+  <text x="88" y="235" font-size="13.7" font-weight="700" fill="#122033">λ/2</text>
+  <line x1="68" y1="135" x2="68" y2="248" stroke="#122033" stroke-width="1.4"/>
+  <line x1="63" y1="135" x2="73" y2="135" stroke="#122033" stroke-width="1.4"/>
+  <line x1="63" y1="248" x2="73" y2="248" stroke="#122033" stroke-width="1.4"/>
+  <text x="55" y="197" font-size="20.8" font-style="italic" font-weight="800" fill="#122033">a</text>
+
+  <line x1="10" y1="152" x2="78" y2="152" stroke="#16897b" stroke-width="2" marker-end="url(#arr-m14g)"/>
+  <line x1="10" y1="192" x2="78" y2="192" stroke="#16897b" stroke-width="2" marker-end="url(#arr-m14g)"/>
+  <line x1="10" y1="232" x2="78" y2="232" stroke="#16897b" stroke-width="2" marker-end="url(#arr-m14g)"/>
+  <text x="10" y="116" font-size="16.2" font-weight="700" fill="#16897b">平行光</text>
+  <text x="10" y="136" font-size="15.6" font-weight="700" fill="#16897b">垂直入射</text>
+
+  <line x1="100" y1="135" x2="297" y2="21" stroke="#122033" stroke-width="2" marker-end="url(#arr-m14)"/>
+  <line x1="100" y1="248" x2="297" y2="134" stroke="#122033" stroke-width="2" marker-end="url(#arr-m14)"/>
+  <circle cx="100" cy="135" r="3.2" fill="#122033"/><text x="106" y="131" font-size="15.6" font-weight="700" fill="#122033">A</text>
+  <circle cx="100" cy="248" r="3.2" fill="#122033"/><text x="106" y="263" font-size="15.6" font-weight="700" fill="#122033">B</text>
+
+  <line x1="100" y1="135" x2="205" y2="135" stroke="#7b889b" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <path d="M148 135 A48 48 0 0 0 141.6 111" fill="none" stroke="#7357d8" stroke-width="2"/>
+  <text x="155" y="127" font-size="19.5" font-style="italic" font-weight="800" fill="#7357d8">θ</text>
+
+  <line x1="100" y1="135" x2="147.6" y2="222.5" stroke="#7b889b" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <line x1="100" y1="248" x2="147.6" y2="222.5" stroke="#f25f3a" stroke-width="5" stroke-linecap="round"/>
+  <text x="120" y="276" font-size="16.9" font-weight="800" fill="#f25f3a">Δ = a sinθ</text>
+  <text x="318" y="45" font-size="16.2" font-weight="700" fill="#5b6b82">衍射光（互相平行）</text>
+
+  <text x="130" y="315" font-size="18.2" fill="#122033">Δ = a sinθ = 4λ · sin30° = 2λ</text>
+  <text x="130" y="340" font-size="18.2" font-weight="800" fill="#2457d6">N = Δ / (λ/2) = 2λ / (λ/2) = 4 个半波带 → 第 2 级暗纹</text>
+</svg>
+<figcaption>图：单缝边缘光程差 Δ=a sinθ，每 λ/2 划一个半波带，共 4 个</figcaption>
+</figure>
+
+<p>半波带法：把单缝波阵面按“相邻两带对应光程差 \(\lambda/2\)”来切，所以半波带数</p>
 <div class="eq">\[
-N=\frac{\Delta}{\lambda/2}=\frac{2\lambda}{\lambda/2}=4.
+N=\frac{\Delta}{\lambda/2}=\frac{a\sin\theta}{\lambda/2}=\frac{2\lambda}{\lambda/2}=4.
 \]</div>
-<p>选 B。此时正好分成 4 个半波带，对应第二级暗纹。</p>
-<div class="trap"><b>易错点：</b>半波带数 \(N=2a\sin\theta/\lambda\)，不要直接把 \(a\sin\theta/\lambda=2\) 当成半波带数。</div></div>
+<p>选 B。此时正好分成 4 个半波带（偶数带），两两相消，对应第二级暗纹（\(a\sin\theta=2\lambda\)）。</p>
+<div class="trap"><b>易错点：</b>① 半波带数 \(N=2a\sin\theta/\lambda\)，不要直接把 \(a\sin\theta/\lambda=2\) 当成半波带数；② \(a\) 是缝宽；若教材出现 \(\alpha=\pi a\sin\theta/\lambda\)，那是单缝衍射的相位参数，不是缝宽。</div></div>
     </div>
     <button class="reveal-btn" type="button"><span>先想 10 秒</span> 点开解析 ↓</button>
   </div>
@@ -1966,7 +2137,7 @@ a=\frac{\lambda}{\sin30^\circ}=2\lambda.
   </div>
 </article>
 
-<article class="q-card" id="q-mc-16" data-id="mc-16" data-type="mc" data-search="选择题 选 16 16 波动光学 光栅 缺级  在光栅光谱中，假如所有偶数级次的主极大都恰好在单缝衍射的暗纹方向上，因而实际上不出现，那么此光栅每个透光缝宽度 \(a\) 和相邻两缝间不透光部分宽度 \(b\) 的关系为： a \(a=0.5b\) b \(a=b\) c \(a=2b\) d \(a=3b\) 光栅常数 \(d=a+b\)。主极大满足 \(d\sin\theta=k\lambda\)，单缝暗纹满足 \(a\sin\theta=m\lambda\)。两式相除，缺级条件为 \[ \frac{d}{a}=\frac{k}{m}. \] 所有偶数级 \(k=2,4,6,\cdots\) 都缺级，最简单的整比是 \[ \frac da=2. \] 即 \(a+b=2a\)，得 \(a=b\)，选 b。 易错点： 缺级看 \(d/a\)；\(d/a=2\) 时，第 2、4、6…级分别撞上单缝第 1、2、3…级暗纹。">
+<article class="q-card" id="q-mc-16" data-id="mc-16" data-type="mc" data-search="选择题 选 16 16 波动光学 光栅 缺级  在光栅光谱中，假如所有偶数级次的主极大都恰好在单缝衍射的暗纹方向上，因而实际上不出现，那么此光栅每个透光缝宽度 \(a\) 和相邻两缝间不透光部分宽度 \(b\) 的关系为： a \(a=0.5b\) b \(a=b\) c \(a=2b\) d \(a=3b\) 按笔记的两套级次记号：光栅常数 \(d=a+b\)；主极大满足 \(d\sin\theta=k\lambda\)，其中 \(k=0,\pm1,\pm2,\cdots\) 是 主极大级次 ；单缝衍射暗纹满足 \(a\sin\theta=k&#x27;\lambda\)，其中 \(k&#x27;=1,2,3,\cdots\) 是 单缝暗纹级次 。两式相除，缺级条件为 \[ \frac{d}{a}=\frac{k}{k&#x27;}\quad\longrightarrow\quad k=\frac{d}{a}k&#x27;. \] 图：d/a=2 时的缺级图——k=2、4、6 落在单缝包络零点上，不出现 “所有偶数级都缺”，即最先缺的是 \(k=2\)，它对应第一条单缝暗纹 \(k&#x27;=1\)： \[ 2=\frac{d}{a}\times1\quad\longrightarrow\quad \frac{d}{a}=2 \quad\longrightarrow\quad a+b=2a\quad\longrightarrow\quad a=b. \] 验证：此时缺级 \(k=2k&#x27;=2,4,6,\cdots\)，正好所有偶数级都缺，选 b。 易错点： \(k\) 是主极大级次（缺掉的那条），\(k&#x27;\) 是单缝暗纹级次；别把 \(k&#x27;\) 当成主极大级次。选项对应：a \(a=0.5b\rightarrow d/a=3\) 缺 \(3,6,9\cdots\)；c \(a=2b\rightarrow d/a=3/2\) 缺 \(3,6,9\cdots\)；d \(a=3b\rightarrow d/a=4/3\) 缺 \(4,8,12\cdots\)，都不是所有偶数级。">
   <div class="q-head">
     <div class="q-label"><span class="q-no">选 16</span><span class="q-type">选择题</span></div>
     <div class="q-tags"><span class="qt">波动光学</span><span class="qt">光栅</span><span class="qt">缺级</span></div>
@@ -1988,16 +2159,62 @@ a=\frac{\lambda}{\sin30^\circ}=2\lambda.
     <div class="q-answer">
       <div class="pane-label">答案与解析</div>
       <div class="verdict choice"><span class="v-mark">◆</span>选 B</div>
-      <div class="solution"><p>光栅常数 \(d=a+b\)。主极大满足 \(d\sin\theta=k\lambda\)，单缝暗纹满足 \(a\sin\theta=m\lambda\)。两式相除，缺级条件为</p>
+      <div class="solution"><p>按笔记的两套级次记号：光栅常数 \(d=a+b\)；主极大满足 \(d\sin\theta=k\lambda\)，其中 \(k=0,\pm1,\pm2,\cdots\) 是<strong>主极大级次</strong>；单缝衍射暗纹满足 \(a\sin\theta=k'\lambda\)，其中 \(k'=1,2,3,\cdots\) 是<strong>单缝暗纹级次</strong>。两式相除，缺级条件为</p>
 <div class="eq">\[
-\frac{d}{a}=\frac{k}{m}.
+\frac{d}{a}=\frac{k}{k'}\quad\Longrightarrow\quad k=\frac{d}{a}k'.
 \]</div>
-<p>所有偶数级 \(k=2,4,6,\cdots\) 都缺级，最简单的整比是</p>
+
+<figure class="q-figure">
+<svg viewBox="0 0 560 330" role="img" aria-label="选择16光栅缺级示意图：d/a=2时，单缝包络零点在k=2,4,6，偶数级主极大全部缺失">
+  <defs>
+    <marker id="arr-m16" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#122033"/></marker>
+  </defs>
+  <text x="16" y="22" font-size="18.9" font-weight="800" fill="#122033">缺级示意：d/a = 2（即 a = b）</text>
+  <text x="16" y="43" font-size="16.2" fill="#5b6b82">单缝衍射包络的零点＝缺级位置</text>
+
+  <line x1="22" y1="195" x2="536" y2="195" stroke="#122033" stroke-width="1.8" marker-end="url(#arr-m16)"/>
+  <path d="M85 75 C125 80 165 150 195 195 C220 168 235 168 250 169 C265 168 285 170 305 195 C330 179 342 179 360 180 C378 180 392 182 415 195 C437 184 447 184 470 184 C490 184 510 187 525 195" fill="none" stroke="#7357d8" stroke-width="2.6"/>
+  <text x="16" y="72" font-size="15.5" fill="#7357d8">相对振幅</text>
+
+  <line x1="85" y1="195" x2="85" y2="75" stroke="#2457d6" stroke-width="4"/><circle cx="85" cy="75" r="4" fill="#2457d6"/>
+  <line x1="140" y1="195" x2="140" y2="119" stroke="#2457d6" stroke-width="4"/><circle cx="140" cy="119" r="4" fill="#2457d6"/>
+  <line x1="250" y1="195" x2="250" y2="169" stroke="#2457d6" stroke-width="4"/><circle cx="250" cy="169" r="4" fill="#2457d6"/>
+  <line x1="360" y1="195" x2="360" y2="180" stroke="#2457d6" stroke-width="4"/><circle cx="360" cy="180" r="4" fill="#2457d6"/>
+  <line x1="470" y1="195" x2="470" y2="184" stroke="#2457d6" stroke-width="4"/><circle cx="470" cy="184" r="4" fill="#2457d6"/>
+
+  <line x1="195" y1="195" x2="195" y2="52" stroke="#f25f3a" stroke-width="1.4" stroke-dasharray="4 4"/>
+  <line x1="305" y1="195" x2="305" y2="52" stroke="#f25f3a" stroke-width="1.4" stroke-dasharray="4 4"/>
+  <line x1="415" y1="195" x2="415" y2="52" stroke="#f25f3a" stroke-width="1.4" stroke-dasharray="4 4"/>
+  <text x="181" y="42" font-size="16.2" font-weight="800" fill="#f25f3a">k′=1</text>
+  <text x="291" y="42" font-size="16.2" font-weight="800" fill="#f25f3a">k′=2</text>
+  <text x="401" y="42" font-size="16.2" font-weight="800" fill="#f25f3a">k′=3</text>
+  <text x="186" y="190" font-size="25.7" font-weight="900" fill="#f25f3a">×</text>
+  <text x="296" y="190" font-size="25.7" font-weight="900" fill="#f25f3a">×</text>
+  <text x="406" y="190" font-size="25.7" font-weight="900" fill="#f25f3a">×</text>
+
+  <text x="78" y="218" font-size="16.9" font-weight="700" fill="#122033">0</text>
+  <text x="133" y="218" font-size="16.9" font-weight="700" fill="#2457d6">1</text>
+  <text x="188" y="218" font-size="16.9" font-weight="700" fill="#f25f3a">2 缺</text>
+  <text x="243" y="218" font-size="16.9" font-weight="700" fill="#2457d6">3</text>
+  <text x="298" y="218" font-size="16.9" font-weight="700" fill="#f25f3a">4 缺</text>
+  <text x="353" y="218" font-size="16.9" font-weight="700" fill="#2457d6">5</text>
+  <text x="408" y="218" font-size="16.9" font-weight="700" fill="#f25f3a">6 缺</text>
+  <text x="463" y="218" font-size="16.9" font-weight="700" fill="#2457d6">7</text>
+  <text x="474" y="240" font-size="16.2" fill="#5b6b82">主极大级次 k</text>
+
+  <text x="16" y="274" font-size="17.6" fill="#122033">单缝暗纹：k = (d/a)k′ = 2k′（k′=1,2,3…）→ 偶数级 2,4,6… 全缺</text>
+  <text x="16" y="302" font-size="17.6" font-weight="800" fill="#2457d6">最小缺级 k=2 对应 k′=1 ⇒ d/a=2 ⇒ a+b=2a ⇒ a=b</text>
+</svg>
+<figcaption>图：d/a=2 时的缺级图——k=2、4、6 落在单缝包络零点上，不出现</figcaption>
+</figure>
+
+<p>“所有偶数级都缺”，即最先缺的是 \(k=2\)，它对应第一条单缝暗纹 \(k'=1\)：</p>
 <div class="eq">\[
-\frac da=2.
+2=\frac{d}{a}\times1\quad\Longrightarrow\quad \frac{d}{a}=2
+\quad\Longrightarrow\quad a+b=2a\quad\Longrightarrow\quad a=b.
 \]</div>
-<p>即 \(a+b=2a\)，得 \(a=b\)，选 B。</p>
-<div class="trap"><b>易错点：</b>缺级看 \(d/a\)；\(d/a=2\) 时，第 2、4、6…级分别撞上单缝第 1、2、3…级暗纹。</div></div>
+<p>验证：此时缺级 \(k=2k'=2,4,6,\cdots\)，正好所有偶数级都缺，选 B。</p>
+<div class="trap"><b>易错点：</b>\(k\) 是主极大级次（缺掉的那条），\(k'\) 是单缝暗纹级次；别把 \(k'\) 当成主极大级次。选项对应：A \(a=0.5b\Rightarrow d/a=3\) 缺 \(3,6,9\cdots\)；C \(a=2b\Rightarrow d/a=3/2\) 缺 \(3,6,9\cdots\)；D \(a=3b\Rightarrow d/a=4/3\) 缺 \(4,8,12\cdots\)，都不是所有偶数级。</div></div>
     </div>
     <button class="reveal-btn" type="button"><span>先想 10 秒</span> 点开解析 ↓</button>
   </div>
@@ -2440,7 +2657,7 @@ d=\frac{1}{5000}\ \mathrm{cm}=2.0\times10^{-4}\ \mathrm{cm}
   </div>
 </article>
 
-<article class="q-card" id="q-calc-6" data-id="calc-6" data-type="calc" data-search="计算题 计 06 6 量子基础 光电效应  已知一单色光照射在钠表面上，测得光电子的最大动能是 \(1.2\ \mathrm{ev}\)，而钠的红限波长是 \(540\ \mathrm{nm}\)，那么入射光的波长是多少？ \(\lambda\approx354.6\ \mathrm{nm}\approx3.55\times10^{-7}\ \mathrm{m}\)。 爱因斯坦光电效应方程： \[ \frac{hc}{\lambda}=\frac{hc}{\lambda_0}+e_{k\max}. \] 用便捷常数 \(hc\approx1240\ \mathrm{ev\cdot nm}\)。先算钠的逸出功： \[ w=\frac{hc}{\lambda_0} =\frac{1240}{540}\ \mathrm{ev} \approx2.30\ \mathrm{ev}. \] 入射光子能量： \[ e_\gamma=w+e_{k\max}=2.30+1.2=3.50\ \mathrm{ev}. \] 所以入射光波长： \[ \lambda=\frac{hc}{e_\gamma} =\frac{1240}{3.50}\ \mathrm{nm} \approx354\ \mathrm{nm} \approx3.55\times10^{-7}\ \mathrm{m}. \] 取更精确的 \(hc\approx1243\ \mathrm{ev\cdot nm}\) 得约 \(355\ \mathrm{nm}\)，两种舍入都算对。 易错点： 红限波长对应的是 逸出功 ，不是入射光波长；单位用 \(\mathrm{ev\cdot nm}\) 时，\(hc\approx1240\) 能省很多计算。">
+<article class="q-card" id="q-calc-6" data-id="calc-6" data-type="calc" data-search="计算题 计 06 6 量子基础 光电效应  已知一单色光照射在钠表面上，测得光电子的最大动能是 \(1.2\ \mathrm{ev}\)，而钠的红限波长是 \(540\ \mathrm{nm}\)，那么入射光的波长是多少？ \(\lambda\approx355\ \mathrm{nm}=3.55\times10^{-7}\ \mathrm{m}\)（约）。 爱因斯坦光电效应方程： \[ \frac{hc}{\lambda}=\frac{hc}{\lambda_0}+e_{k\max}. \] 用便捷常数 \(hc\approx1240\ \mathrm{ev\cdot nm}\)。先算钠的逸出功（中间过程多留一位，避免提前舍入）： \[ w=\frac{hc}{\lambda_0} =\frac{1240}{540}\ \mathrm{ev} \approx2.296\ \mathrm{ev}. \] 入射光子能量： \[ e_\gamma=w+e_{k\max}\approx2.296+1.2=3.496\ \mathrm{ev}. \] 所以入射光波长： \[ \lambda=\frac{hc}{e_\gamma} =\frac{1240}{3.496}\ \mathrm{nm} \approx354.7\ \mathrm{nm} \approx355\ \mathrm{nm} \approx3.55\times10^{-7}\ \mathrm{m}. \] 若取 \(hc\approx1243\ \mathrm{ev\cdot nm}\)，同样得到约 \(355\ \mathrm{nm}\)。 易错点： 红限波长对应的是 逸出功 ，不是入射光波长；单位用 \(\mathrm{ev\cdot nm}\) 时，\(hc\approx1240\) 能省很多计算。中间若把 \(w\) 提前约成 \(2.30\ \mathrm{ev}\)，末尾会因舍入得到约 \(354\ \mathrm{nm}\)，所以保留 \(2.296\) 更稳，最终答约 \(355\ \mathrm{nm}\)。">
   <div class="q-head">
     <div class="q-label"><span class="q-no">计 06</span><span class="q-type">计算题</span></div>
     <div class="q-tags"><span class="qt">量子基础</span><span class="qt">光电效应</span></div>
@@ -2456,30 +2673,31 @@ d=\frac{1}{5000}\ \mathrm{cm}=2.0\times10^{-4}\ \mathrm{cm}
     <div class="q-answer">
       <div class="pane-label">答案与解析</div>
       <div class="verdict result"><span class="v-mark">◆</span>答案：约 \(355\ \mathrm{nm}\)</div>
-      <div class="solution"><div class="result-line">\(\lambda\approx354.6\ \mathrm{nm}\approx3.55\times10^{-7}\ \mathrm{m}\)。</div>
+      <div class="solution"><div class="result-line">\(\lambda\approx355\ \mathrm{nm}=3.55\times10^{-7}\ \mathrm{m}\)（约）。</div>
 <p>爱因斯坦光电效应方程：</p>
 <div class="eq">\[
 \frac{hc}{\lambda}=\frac{hc}{\lambda_0}+E_{k\max}.
 \]</div>
-<p>用便捷常数 \(hc\approx1240\ \mathrm{eV\cdot nm}\)。先算钠的逸出功：</p>
+<p>用便捷常数 \(hc\approx1240\ \mathrm{eV\cdot nm}\)。先算钠的逸出功（中间过程多留一位，避免提前舍入）：</p>
 <div class="eq">\[
 W=\frac{hc}{\lambda_0}
 =\frac{1240}{540}\ \mathrm{eV}
-\approx2.30\ \mathrm{eV}.
+\approx2.296\ \mathrm{eV}.
 \]</div>
 <p>入射光子能量：</p>
 <div class="eq">\[
-E_\gamma=W+E_{k\max}=2.30+1.2=3.50\ \mathrm{eV}.
+E_\gamma=W+E_{k\max}\approx2.296+1.2=3.496\ \mathrm{eV}.
 \]</div>
 <p>所以入射光波长：</p>
 <div class="eq">\[
 \lambda=\frac{hc}{E_\gamma}
-=\frac{1240}{3.50}\ \mathrm{nm}
-\approx354\ \mathrm{nm}
+=\frac{1240}{3.496}\ \mathrm{nm}
+\approx354.7\ \mathrm{nm}
+\approx355\ \mathrm{nm}
 \approx3.55\times10^{-7}\ \mathrm{m}.
 \]</div>
-<p>取更精确的 \(hc\approx1243\ \mathrm{eV\cdot nm}\) 得约 \(355\ \mathrm{nm}\)，两种舍入都算对。</p>
-<div class="trap"><b>易错点：</b>红限波长对应的是<strong>逸出功</strong>，不是入射光波长；单位用 \(\mathrm{eV\cdot nm}\) 时，\(hc\approx1240\) 能省很多计算。</div></div>
+<p>若取 \(hc\approx1243\ \mathrm{eV\cdot nm}\)，同样得到约 \(355\ \mathrm{nm}\)。</p>
+<div class="trap"><b>易错点：</b>红限波长对应的是<strong>逸出功</strong>，不是入射光波长；单位用 \(\mathrm{eV\cdot nm}\) 时，\(hc\approx1240\) 能省很多计算。中间若把 \(W\) 提前约成 \(2.30\ \mathrm{eV}\)，末尾会因舍入得到约 \(354\ \mathrm{nm}\)，所以保留 \(2.296\) 更稳，最终答约 \(355\ \mathrm{nm}\)。</div></div>
     </div>
     <button class="reveal-btn" type="button"><span>先想 10 秒</span> 点开解析 ↓</button>
   </div>
@@ -2567,7 +2785,7 @@ E_{\max}=h\nu_{\max}\approx3.10\ \mathrm{eV}.
   </div>
 </article>
 
-<article class="q-card" id="q-essay-2" data-id="essay-2" data-type="essay" data-search="问答题 问 02 2 波动光学 薄膜干涉  薄膜干涉现象及解释。 现象：肥皂泡、油膜在阳光下出现彩色条纹；镜头镀膜可增透。本质：膜上、下表面两束反射光相干叠加。 现象 肥皂泡、水面油膜在阳光下呈现彩色花纹；照相机镜头表面的增透膜使特定颜色的反射光减弱；两块玻璃间夹一层空气薄膜时会出现明暗相间的条纹。 解释 分振幅产生相干光： 入射光在薄膜上表面一部分反射、一部分折射；折射光在下表面再反射，回到上表面后射出。这两束反射光来自同一入射光，频率相同、振动方向相同、相位差恒定，因此能发生干涉。 光程差： 两束光的光程差由膜厚 \(d\)、膜内折射率 \(n\)、折射角 \(r\) 决定，正入射时主要是 \(2nd\)；还要加上反射时的半波损失（从光疏到光密反射有 \(\pi\) 相位突变，反之没有）。 明暗条件： 总光程差为波长整数倍时加强（明纹），为半波长奇数倍时减弱（暗纹）。 为什么有颜色： 白光包含各种波长，不同波长满足加强条件的膜厚不同，反射光中某些颜色强、某些颜色弱，于是出现彩色条纹。 薄膜厚度均匀时形成等倾条纹（厚度相同处随入射角变化）；厚度不均匀时形成等厚条纹（如劈尖、牛顿环）。 答题得分点： “两束反射光相干”+“光程差 \(2nd\)”+“半波损失”+“不同波长加强位置不同”，四点写全即可。">
+<article class="q-card" id="q-essay-2" data-id="essay-2" data-type="essay" data-search="问答题 问 02 2 波动光学 薄膜干涉  薄膜干涉现象及解释。 现象：肥皂泡、油膜在阳光下出现彩色条纹；镜头镀膜可增透。本质：膜上、下表面两束反射光相干叠加。 现象 肥皂泡、水面油膜在阳光下呈现彩色花纹；照相机镜头表面的增透膜使特定颜色的反射光减弱；两块玻璃间夹一层空气薄膜时会出现明暗相间的条纹。 解释 分振幅产生相干光： 入射光在薄膜上表面一部分反射、一部分折射；折射光在下表面再反射，回到上表面后射出。这两束反射光来自同一入射光，频率相同、振动方向相同、相位差恒定，因此能发生干涉。 光程差（笔记口径）： 设膜厚 \(d\)、膜折射率 \(n_2\)、膜外折射率 \(n_1\)、入射角 \(i\)、膜内折射角 \(r\)。两束反射光的光程差为 \[ \delta=n_2(ab+bc)-n_1ad+\delta_{\text{附}} =2n_2d\cos r+\delta_{\text{附}} =2d\sqrt{n_2^2-n_1^2\sin^2 i}+\delta_{\text{附}}. \] 正入射 \(i=0\) 时简化为 \(\delta=2n_2d+\delta_{\text{附}}\)。 附加光程差 \(\delta_{\text{附}}\) 怎么定： 从光疏到光密反射有半波损失（相当于 \(\lambda/2\)），从光密到光疏反射没有。两界面都有或都没有（如 \(n_1\lt n_2\lt n_3\) 或 \(n_1\gt n_2\gt n_3\)）\(\rightarrow\delta_{\text{附}}=0\)；只有一个界面有（夹心型，如 \(n_1\lt n_2\gt n_3\)）\(\rightarrow\delta_{\text{附}}=\lambda/2\)。 明暗条件： 总光程差 \(\delta=k\lambda\) 时加强（明纹）；\(\delta=(2k+1)\lambda/2\) 时减弱（暗纹）。 为什么有颜色： 白光包含各种波长，不同波长满足加强条件的膜厚不同，反射光中某些颜色强、某些颜色弱，于是出现彩色条纹。 薄膜厚度均匀时形成等倾条纹（厚度相同处随入射角变化）；厚度不均匀时形成等厚条纹（如劈尖、牛顿环）。 答题得分点： “两束反射光相干”+“光程差 \(\delta=2n_2d\cos r=2d\sqrt{n_2^2-n_1^2\sin^2 i}\)（正入射 \(2n_2d\)）”+“\(\delta_{\text{附}}\) 由两界面半波损失判断（0 或 \(\lambda/2\)）”+“不同波长加强位置不同”，四点写全即可。">
   <div class="q-head">
     <div class="q-label"><span class="q-no">问 02</span><span class="q-type">问答题</span></div>
     <div class="q-tags"><span class="qt">波动光学</span><span class="qt">薄膜干涉</span></div>
@@ -2589,12 +2807,19 @@ E_{\max}=h\nu_{\max}\approx3.10\ \mathrm{eV}.
 <p><strong>解释</strong></p>
 <ol class="sub-list">
 <li><b>分振幅产生相干光：</b>入射光在薄膜上表面一部分反射、一部分折射；折射光在下表面再反射，回到上表面后射出。这两束反射光来自同一入射光，频率相同、振动方向相同、相位差恒定，因此能发生干涉。</li>
-<li><b>光程差：</b>两束光的光程差由膜厚 \(d\)、膜内折射率 \(n\)、折射角 \(r\) 决定，正入射时主要是 \(2nd\)；还要加上反射时的半波损失（从光疏到光密反射有 \(\pi\) 相位突变，反之没有）。</li>
-<li><b>明暗条件：</b>总光程差为波长整数倍时加强（明纹），为半波长奇数倍时减弱（暗纹）。</li>
+<li><b>光程差（笔记口径）：</b>设膜厚 \(d\)、膜折射率 \(n_2\)、膜外折射率 \(n_1\)、入射角 \(i\)、膜内折射角 \(r\)。两束反射光的光程差为
+<div class="eq">\[
+\delta=n_2(AB+BC)-n_1AD+\delta_{\text{附}}
+=2n_2d\cos r+\delta_{\text{附}}
+=2d\sqrt{n_2^2-n_1^2\sin^2 i}+\delta_{\text{附}}.
+\]</div>
+正入射 \(i=0\) 时简化为 \(\delta=2n_2d+\delta_{\text{附}}\)。</li>
+<li><b>附加光程差 \(\delta_{\text{附}}\) 怎么定：</b>从光疏到光密反射有半波损失（相当于 \(\lambda/2\)），从光密到光疏反射没有。两界面都有或都没有（如 \(n_1\lt n_2\lt n_3\) 或 \(n_1\gt n_2\gt n_3\)）\(\Rightarrow\delta_{\text{附}}=0\)；只有一个界面有（夹心型，如 \(n_1\lt n_2\gt n_3\)）\(\Rightarrow\delta_{\text{附}}=\lambda/2\)。</li>
+<li><b>明暗条件：</b>总光程差 \(\delta=k\lambda\) 时加强（明纹）；\(\delta=(2k+1)\lambda/2\) 时减弱（暗纹）。</li>
 <li><b>为什么有颜色：</b>白光包含各种波长，不同波长满足加强条件的膜厚不同，反射光中某些颜色强、某些颜色弱，于是出现彩色条纹。</li>
 </ol>
 <p>薄膜厚度均匀时形成等倾条纹（厚度相同处随入射角变化）；厚度不均匀时形成等厚条纹（如劈尖、牛顿环）。</p>
-<div class="trap"><b>答题得分点：</b>“两束反射光相干”+“光程差 \(2nd\)”+“半波损失”+“不同波长加强位置不同”，四点写全即可。</div></div>
+<div class="trap"><b>答题得分点：</b>“两束反射光相干”+“光程差 \(\delta=2n_2d\cos r=2d\sqrt{n_2^2-n_1^2\sin^2 i}\)（正入射 \(2n_2d\)）”+“\(\delta_{\text{附}}\) 由两界面半波损失判断（0 或 \(\lambda/2\)）”+“不同波长加强位置不同”，四点写全即可。</div></div>
     </div>
     <button class="reveal-btn" type="button"><span>先想 10 秒</span> 点开解析 ↓</button>
   </div>
@@ -2686,7 +2911,7 @@ E_{\max}=h\nu_{\max}\approx3.10\ \mathrm{eV}.
 <div class="f-row"><span>三个速率</span><div>\[v_p=\sqrt{\frac{2RT}{M}},\qquad \bar v=\sqrt{\frac{8RT}{\pi M}},\qquad v_{\mathrm{rms}}=\sqrt{\frac{3RT}{M}}\]</div></div>
 <div class="f-row"><span>大小顺序</span><div>\[v_p\lt \bar v\lt v_{\mathrm{rms}}\qquad(1:1.128:1.225)\]</div></div>
 <div class="f-row"><span>自由度与内能</span><div>\[U=\nu\frac{i}{2}RT,\qquad i=\begin{cases}3,&\text{单原子}\\5,&\text{刚性双原子}\\6,&\text{刚性非线性多原子}\end{cases}\]</div></div>
-<div class="f-note"><b>麦克斯韦分布：</b>\(\mathrm dN/N=f(v)\,\mathrm dv\)，曲线下总面积恒为 1；峰值横坐标是 \(v_p\)。温度升高，峰变矮、右移；分子变重，峰变高、左移。</div>
+<div class="f-note"><b>麦克斯韦分布：</b>\(\mathrm dN/N=f(v)\,\mathrm dv\)，曲线下总面积恒为 1；峰值横坐标是 \(v_p\)。温度升高，峰变矮、右移；分子变重，峰变高、左移。<br><b>碰撞与自由程（笔记补充）：</b>平均碰撞频率 \(\bar z=\sqrt2\pi d^2\bar v n\)，平均自由程 \(\bar\lambda=\dfrac1{\sqrt2\pi d^2n}=\dfrac{kT}{\sqrt2\pi d^2p}\)；\(\bar\lambda\) 与 \(T\) 成正比、与 \(p\) 成反比，与体积无关。</div>
 
     </section>
     <section class="lesson lesson-trap">
@@ -2723,7 +2948,7 @@ E_{\max}=h\nu_{\max}\approx3.10\ \mathrm{eV}.
     <section class="lesson lesson-core">
       <div class="lesson-label"><span>01</span> 零基础先懂</div>
       
-<p><strong>热力学第一定律：</strong>\(Q=\Delta U+W\)。约定 \(Q>0\) 表示系统吸热，\(W>0\) 表示系统对外做功。理想气体 \(\Delta U\) 只由温度变化决定：\(\Delta U=\nu C_V\Delta T\)，与走什么路径无关；但 \(Q\) 和 \(W\) 与路径有关。</p>
+<p><strong>热力学第一定律：</strong>\(Q=\Delta U+W\)（笔记里用 \(A\) 表示系统对外做的功，即这里的 \(W\)，写成 \(Q=\Delta E+A\)）。约定 \(Q>0\) 表示系统吸热，\(W>0\) 表示系统对外做功。理想气体 \(\Delta U\) 只由温度变化决定：\(\Delta U=\nu C_V\Delta T\)，与走什么路径无关；但 \(Q\) 和 \(W\) 与路径有关。</p>
 <ul class="mini-list">
 <li><b>等体：</b>体积不变 \(\Rightarrow W=0\)，吸收的热全部变成内能。</li>
 <li><b>等压：</b>边吸热边对外做功，吸热用 \(C_p\)。</li>
@@ -2746,7 +2971,7 @@ E_{\max}=h\nu_{\max}\approx3.10\ \mathrm{eV}.
 <div class="f-row"><span>循环与卡诺</span><div>\[\eta=\frac{W_{\text{净}}}{Q_{\text{吸}}},\qquad
 \eta_{\text{卡诺}}=1-\frac{T_2}{T_1},\qquad
 \frac{Q_1}{T_1}=\frac{Q_2}{T_2}\]</div></div>
-<div class="f-note"><b>第二定律两种表述：</b>开尔文：不可能从单一热源吸热，使之全部变为功而不产生其他影响；克劳修斯：热量不能自动地从低温物体传到高温物体。</div>
+<div class="f-note"><b>第二定律两种表述：</b>开尔文：不可能从单一热源吸热，使之全部变为功而不产生其他影响；克劳修斯：热量不能自动地从低温物体传到高温物体。<br><b>熵增原理（笔记补充）：</b>孤立系统发生的自发过程总熵增加，\(\Delta S\ge0\)；可逆过程取等号，不可逆过程 \(\Delta S>0\)。这是第二定律的数学表述。</div>
 
     </section>
     <section class="lesson lesson-trap">
@@ -2814,7 +3039,7 @@ v_{\max}=A\omega,\qquad a_{\max}=A\omega^2\]</div></div>
       
 <p><b>判断题 7：</b>相位从 \(-\pi/2\) 到 \(-\pi/3\)，转过 \(\pi/6\)，用时 \(t=\frac{\pi/6}{2\pi/T}=T/12\)。</p>
 <p><b>判断题 8：</b>\(\Delta\varphi=\pi\) 反相，\(4-3=1\)，合振幅 \(1\times10^{-2}\ \mathrm m\)，初相取大者的 \(\pi/6\)。</p>
-<p><b>选择题 8：</b>图示 \(x_1=-A\cos\omega t,\ x_2=\frac A2\cos\omega t\)，反相合成 \(\frac A2\cos\omega t\)，初相 0。</p>
+<p><b>选择题 8：</b>原图中 \(x_1\) 从 \(-A\) 开始，\(x_1=A\cos(\omega t+\pi)\)，初相 \(\pi\)；\(x_2\) 从 \(+A/2\) 开始，\(x_2=\frac A2\cos\omega t\)，初相 \(0\)。两者反相，合成为 \(x=-\frac A2\cos\omega t=\frac A2\cos(\omega t+\pi)\)，合初相为 \(\pi\)，选 B。</p>
 
       <div class="hook"><b>一句话记忆</b>旋转矢量：长度 \(A\)，夹角 \(\varphi_0\)，逆时针转 \(\omega\)；平衡向正 \(-\frac{\pi}{2}\)，半位移 \(T/12\)。</div>
     </section>
@@ -2905,9 +3130,9 @@ v_{\max}=A\omega,\qquad a_{\max}=A\omega^2\]</div></div>
 <p><strong>干涉：</strong>两束相干光叠加，看光程差。相干条件：同频率、同振动方向、相位差恒定。反射时若从光疏介质射向光密介质，反射光有<strong>半波损失</strong>（相当于光程差多 \(\frac{\lambda}{2}\)）；反之没有。</p>
 <ul class="mini-list">
 <li><b>双缝：</b>明暗条纹等间距，间距由波长、双缝距离、屏距决定；在折射率 \(n\) 的介质中，波长要除以 \(n\)。</li>
-<li><b>薄膜：</b>上、下表面反射光相干。空气劈尖是等厚干涉：膜厚相同处同一条纹；劈尖角变大，条纹变密。</li>
-<li><b>单缝衍射：</b>暗纹条件 \(a\sin\theta=k\lambda\)；第 \(k\) 级暗纹对应 \(2k\) 个半波带；缝越窄，衍射越明显。</li>
-<li><b>光栅：</b>主极大 \(d\sin\theta=k\lambda\)；当主极大位置正好碰到单缝暗纹时缺级。</li>
+<li><b>薄膜：</b>上、下表面反射光相干。先算 \(\delta=2n_2d\cos r\)（正入射 \(2n_2d\)），再数半波损失：两界面都有或都没有 \(\delta_{\text{附}}=0\)，只有一个有 \(\delta_{\text{附}}=\lambda/2\)。空气劈尖是等厚干涉：膜厚相同处同一条纹，条纹间距 \(L=\lambda/(2n\theta)\)，劈尖角变大条纹变密。</li>
+<li><b>单缝衍射：</b>暗纹条件 \(a\sin\theta=k\lambda\)；第 \(k\) 级暗纹对应 \(2k\) 个半波带；半波带数 \(N=2a\sin\theta/\lambda\)；缝越窄，衍射越明显。</li>
+<li><b>光栅：</b>主极大 \(d\sin\theta=k\lambda\)；单缝暗纹 \(a\sin\theta=k'\lambda\)；当 \(k=(d/a)k'\) 时主极大正好撞上单缝暗纹，发生缺级。</li>
 <li><b>偏振：</b>自然光过偏振片光强减半；马吕斯定律 \(I=I_1\cos^2\theta\)；布儒斯特角下反射光完全线偏振。</li>
 </ul>
 
@@ -2919,14 +3144,16 @@ v_{\max}=A\omega,\qquad a_{\max}=A\omega^2\]</div></div>
 <div class="f-row"><span>双缝条纹</span><div>\[d\sin\theta\approx d\frac xD=k\lambda,\qquad
 \Delta x=\frac{D\lambda'}{d}=\frac{D\lambda}{nd}\]</div></div>
 <div class="f-note">明纹 \(x_k=k\frac{D\lambda'}{d}\)，暗纹 \(x_k=(k+\frac12)\frac{D\lambda'}{d}\)，相邻明纹、相邻暗纹间距都为 \(\Delta x\)。</div>
-<div class="f-row"><span>薄膜光程差</span><div>\[\delta=2nd\cos r+\left(\text{反射附加项}\right),\qquad \text{正入射时 }\delta=2nd+\left(\text{附加项}\right)\]</div></div>
-<div class="f-note"><b>增透膜：</b>若 \(n_1\lt n_2\lt n_3\)，两界面反射都有半波损失，相互抵消；相消条件 \(2n_2d=(k+\frac12)\lambda\)，最小 \(d=\dfrac{\lambda}{4n_2}\)。<br><b>劈尖：</b>相邻条纹间距 \(\Delta x\approx\dfrac{\lambda}{2\alpha}\)，\(\alpha\) 为劈尖角。</div>
+<div class="f-row"><span>薄膜光程差</span><div>\[\delta=2n_2d\cos r+\delta_{\text{附}}=2d\sqrt{n_2^2-n_1^2\sin^2 i}+\delta_{\text{附}},\qquad \text{正入射：}\delta=2n_2d+\delta_{\text{附}}\]</div></div>
+<div class="f-note"><b>\(\delta_{\text{附}}\) 怎么取：</b>阶梯型 \(n_1\lt n_2\lt n_3\) 或 \(n_1\gt n_2\gt n_3\)：两界面半波损失都有或都没有 \(\Rightarrow\delta_{\text{附}}=0\)；夹心型 \(n_1\lt n_2\gt n_3\) 或 \(n_1\gt n_2\lt n_3\)：只有一个界面有 \(\Rightarrow\delta_{\text{附}}=\lambda/2\)。<br><b>增透膜：</b>\(n_1\lt n_2\lt n_3\) 时 \(\delta_{\text{附}}=0\)，相消条件 \(2n_2d=(k+\frac12)\lambda\)，最小 \(d=\dfrac{\lambda}{4n_2}\)。<br><b>劈尖：</b>\(\delta=2nd+\delta_{\text{附}}\)，相邻条纹间距 \(L=\dfrac{\lambda}{2n\theta}\)（空气膜 \(n\approx1\)）。有附加光程差时棱边为暗纹，无附加光程差时棱边为亮纹；条纹向棱边凸说明薄膜异常变厚（工件凹），远离棱边凸说明异常变薄（工件凸）。<br><b>牛顿环：</b>空气膜 \(r^2=2Rh\)，暗环 \(r_k=\sqrt{kR\lambda/n}\)，亮环 \(r_k=\sqrt{(k-\frac12)R\lambda/n}\)。</div>
 <div class="f-subhead">B · 衍射</div>
-<div class="f-row"><span>单缝</span><div>\[\text{暗纹： }a\sin\theta=k\lambda\ (k=1,2,\cdots),\qquad
-\text{半波带数： }N=\frac{a\sin\theta}{\lambda/2}=2k\]</div></div>
-<div class="f-row"><span>光栅</span><div>\[d=a+b,\qquad d\sin\theta=k\lambda,\qquad
-\text{缺级： }\frac da=\frac km\]</div></div>
-<div class="f-note"><b>最高级次：</b>由 \(|\sin\theta|\lt 1\) 得 \(|k|\lt \dfrac d\lambda\)，取最大整数，再删去缺级。<b>白光：</b>同一级次，\(\lambda\) 越大衍射角越大，红光偏得最远。</div>
+<div class="f-row"><span>单缝</span><div>\[\begin{aligned}
+&\text{暗纹： }a\sin\theta=k\lambda\quad(k=1,2,\cdots),\qquad N=\frac{a\sin\theta}{\lambda/2}=2k\\
+&\text{亮纹： }a\sin\theta=(k+\tfrac12)\lambda\quad\Rightarrow\quad N=2k+1
+\end{aligned}\]</div></div>
+<div class="f-note"><b>单缝宽度 \(a\)：</b>中央明纹宽度 \(\Delta x_0=\dfrac{2f\lambda}{a}\)，其余明纹宽度 \(\dfrac{f\lambda}{a}\)，第 \(k\) 级暗纹位置 \(x_k=\dfrac{kf\lambda}{a}\)。\(a\) 是缝宽（拉丁字母）；若教材写 \(\alpha=\pi a\sin\theta/\lambda\)，那是相位参数，不是缝宽。</div>
+<div class="f-row"><span>光栅</span><div>\[d=a+b,\qquad d\sin\theta=\pm k\lambda,\qquad k=\frac da k'\quad(\text{缺级，}k'=1,2,\cdots)\]</div></div>
+<div class="f-note"><b>缺级：</b>\(k\) 是主极大级次，\(k'\) 是单缝暗纹级次；所有偶数级缺级 \(\Rightarrow\) 最小缺级 \(k=2\) 对应 \(k'=1\Rightarrow d/a=2\Rightarrow a=b\)。<br><b>最高级次：</b>由 \(|\sin\theta|\lt 1\) 得 \(|k|\lt \dfrac d\lambda\)，取最大整数，再删去缺级。<b>白光：</b>同一级次，\(\lambda\) 越大衍射角越大，红光偏得最远。</div>
 <div class="f-subhead">C · 偏振</div>
 <div class="f-row"><span>偏振片与马吕斯</span><div>\[I_1=\frac12 I_0,\qquad I_2=I_1\cos^2\theta\]</div></div>
 <div class="f-row"><span>布儒斯特角</span><div>\[\tan i_B=\frac{n_2}{n_1},\qquad i_B+r=90^\circ\]</div></div>
@@ -2935,11 +3162,14 @@ v_{\max}=A\omega,\qquad a_{\max}=A\omega^2\]</div></div>
     </section>
     <section class="lesson lesson-trap">
       <div class="lesson-label"><span>03</span> 高频易错</div>
-      <ul><li>双缝条纹间距在介质中是 \(\frac{D\lambda}{nd}\)，题给真空波长别忘除 \(n\)。</li><li>薄膜干涉先数半波损失：两界面都有或都没有，相对附加项为 0；只有一个有，才加 \(\frac{\lambda}{2}\)。</li><li>单缝第 \(k\) 级暗纹对应 \(2k\) 个半波带，不是 \(k\) 个；第二级暗纹是 4 个半波带。</li><li>光栅最高级次取严格小于 \(d/\lambda\) 的最大整数；\(\sin\theta=1\) 的级次观察不到；再检查缺级。</li><li>自然光过第一片偏振片先减半，再用马吕斯定律；不要直接拿 \(I_0\cos^2\theta\)。</li><li>布儒斯特角只让反射光完全偏振，折射光仍是部分偏振；\(i_B+r=90^\circ\) 与折射率具体数值无关。</li></ul>
+      <ul><li>双缝条纹间距在介质中是 \(\frac{D\lambda}{nd}\)，题给真空波长别忘除 \(n\)。</li><li>薄膜干涉先数半波损失：阶梯型（\(n_1\lt n_2\lt n_3\) 或 \(n_1\gt n_2\gt n_3\)）两界面都有或都没有，\(\delta_{\text{附}}=0\)；夹心型（\(n_1\lt n_2\gt n_3\) 或 \(n_1\gt n_2\lt n_3\)）只有一个界面有，\(\delta_{\text{附}}=\lambda/2\)。</li><li>劈尖等厚条纹跟着膜厚跑：膜变厚，同一条纹向薄处（棱边）退；条纹向棱边凸说明薄膜异常变厚（工件凹），远离棱边凸说明异常变薄（工件凸）。</li><li>单缝第 \(k\) 级暗纹对应 \(2k\) 个半波带，不是 \(k\) 个；第二级暗纹是 4 个半波带；\(a\) 是缝宽，别和相位参数 \(\alpha\) 混了。</li><li>光栅最高级次取严格小于 \(d/\lambda\) 的最大整数；\(\sin\theta=1\) 的级次观察不到；再检查缺级。</li><li>自然光过第一片偏振片先减半，再用马吕斯定律；不要直接拿 \(I_0\cos^2\theta\)。</li><li>布儒斯特角只让反射光完全偏振，折射光仍是部分偏振；\(i_B+r=90^\circ\) 与折射率具体数值无关。</li></ul>
     </section>
     <section class="lesson lesson-example">
       <div class="lesson-label"><span>04</span> 题里怎么用</div>
       
+<p><b>选择题 12：</b>\(M\) 在垂直平分面 \(\Rightarrow S_1\) 的镜像是 \(S_2\)，反射路程等于原 \(r_2\)；光疏→光密反射多 \(\lambda/2\)，故 \(\delta'=k\lambda+\lambda/2=(k+\frac12)\lambda\)，明变暗，选 B。</p>
+<p><b>选择题 14：</b>\(\Delta=a\sin\theta=4\lambda\sin30^\circ=2\lambda\)，\(N=\Delta/(\lambda/2)=4\)，选 B（第 2 级暗纹）。</p>
+<p><b>选择题 16：</b>所有偶数级缺 \(\Rightarrow\) 最小缺级 \(k=2\) 对应 \(k'=1\)，\(k=(d/a)k'\Rightarrow d/a=2\Rightarrow a+b=2a\Rightarrow a=b\)，选 B。</p>
 <p><b>计算题 3：</b>\(d=\frac{2\times600}{\sin30^\circ}=2400\ \mathrm{nm}\)；缺第 3 级，\(a_{\min}=d/3=800\ \mathrm{nm}\)；\(\sin\varphi=k/4\)，删去 \(k=\pm3\)，剩 \(0,\pm1,\pm2\)。</p>
 <p><b>计算题 4：</b>\(d=2000\ \mathrm{nm}\)，\(d/\lambda=4\)，最高级次 3；共 \(2\times3+1=7\) 条。</p>
 <p><b>选择题 19：</b>自然光先减半为 \(I_0/2\)，再过 \(60^\circ\) 偏振片：\(\frac{I_0}{2}\cos^260^\circ=\frac{I_0}{8}\)。</p>
@@ -2972,7 +3202,7 @@ v_{\max}=A\omega,\qquad a_{\max}=A\omega^2\]</div></div>
 <li><b>动钟变慢：</b>\(\Delta t=\gamma\Delta\tau\)。\(\Delta\tau\) 是相对钟静止的参考系测得的<strong>固有时间</strong>，最短。</li>
 <li><b>动尺收缩：</b>\(L=L_0/\gamma\)。\(L_0\) 是尺子静止时测得的<strong>固有长度</strong>，最长；只在运动方向收缩。</li>
 <li><b>同时相对：</b>同一地点、同一时刻的两个事件是同一时空点，始终同时；同一时刻、不同地点的两个事件，换个参考系通常不再同时。</li>
-<li><b>质能关系：</b>总能量 \(E=\gamma m_0c^2\)，静止能量 \(E_0=m_0c^2\)，动能 \(E_k=(\gamma-1)m_0c^2\)。</li>
+<li><b>质能关系（笔记口径）：</b>相对论质量 \(m=\gamma m_0=\dfrac{m_0}{\sqrt{1-v^2/c^2}}\)，总能量 \(E=mc^2=\gamma m_0c^2\)，静止能量 \(E_0=m_0c^2\)，动能 \(E_k=E-E_0=(m-m_0)c^2=(\gamma-1)m_0c^2\)。静质量 \(m_0\) 不随参考系变；同一物体在相对它运动的系中测得的质量 \(m\) 更大。</li>
 </ul>
 
     </section>
@@ -2984,20 +3214,23 @@ v_{\max}=A\omega,\qquad a_{\max}=A\omega^2\]</div></div>
 <div class="f-row"><span>长度收缩</span><div>\[L=\frac{L_0}{\gamma}\qquad(L_0\text{ 为固有长度，只沿运动方向收缩})\]</div></div>
 <div class="f-row"><span>同时性</span><div>\[\Delta t'=\gamma\left(\Delta t-\frac{v\Delta x}{c^2}\right)\]</div></div>
 <div class="f-row"><span>能量与动量</span><div>\[\begin{aligned}
-E&=\gamma m_0c^2=m_0c^2+E_k\\
-E_k&=(\gamma-1)m_0c^2\\
-p&=\gamma m_0v,\qquad E^2=(m_0c^2)^2+(pc)^2
+m&=\frac{m_0}{\sqrt{1-v^2/c^2}}=\gamma m_0,\qquad p=mv=\gamma m_0v\\
+E&=mc^2=\gamma m_0c^2=m_0c^2+E_k\\
+E_k&=mc^2-m_0c^2=(\gamma-1)m_0c^2\\
+E^2&=(m_0c^2)^2+(pc)^2
 \end{aligned}\]</div></div>
+<div class="f-note"><b>“谁测得”很重要：</b>物体自己的静止系中测到的是静质量 \(m_0\) 和静能 \(m_0c^2\)；相对它运动速度为 \(v\) 的系中测到 \(m=\gamma m_0>m_0\)、\(E=\gamma m_0c^2\)、\(E_k=(\gamma-1)m_0c^2\)。</div>
 <div class="f-note"><b>常用 \(\gamma\)：</b>\(v=0.6c\Rightarrow\gamma=1.25\)；\(v=0.8c\Rightarrow\gamma=5/3\)；\(v=\frac{\sqrt3}{2}c\Rightarrow\gamma=2\)。</div>
 
     </section>
     <section class="lesson lesson-trap">
       <div class="lesson-label"><span>03</span> 高频易错</div>
-      <ul><li>真空中光速在任何惯性系都是 \(c\)，不能与光源速度做加减。</li><li>固有寿命最短、固有长度最长；实验室测运动粒子寿命乘 \(\gamma\)，测运动尺长除 \(\gamma\)。</li><li>由“固有寿命是实验室的 \(1/n\)”得到的是 \(\gamma=n\)，动能是 \((n-1)m_0c^2\)，不是 \(nm_0c^2\)。</li><li>长度收缩只在运动方向；立方体沿一条棱运动，只有那一条棱收缩。</li><li>在物体自己的静止系中，总能量就是 \(m_0c^2\)，不要再乘 \(\gamma\)。</li></ul>
+      <ul><li>真空中光速在任何惯性系都是 \(c\)，不能与光源速度做加减。</li><li>固有寿命最短、固有长度最长；实验室测运动粒子寿命乘 \(\gamma\)，测运动尺长除 \(\gamma\)。</li><li>由“固有寿命是实验室的 \(1/n\)”得到的是 \(\gamma=n\)，动能是 \((n-1)m_0c^2\)，不是 \(nm_0c^2\)。</li><li>长度收缩只在运动方向；立方体沿一条棱运动，只有那一条棱收缩。</li><li>在物体自己的静止系中，总能量就是 \(m_0c^2\)，质量就是静质量 \(m_0\)，不要再乘 \(\gamma\)。</li><li>换成相对它运动的系：测得质量 \(m=\gamma m_0\)、总能量 \(E=\gamma m_0c^2\)、动能 \(E_k=(\gamma-1)m_0c^2\)；问“乙测得”时别直接搬甲的 \(m_0\)。</li></ul>
     </section>
     <section class="lesson lesson-example">
       <div class="lesson-label"><span>04</span> 题里怎么用</div>
       
+<p><b>判断题 18（换问“乙测得”）：</b>甲相对乙以 \(0.8c\) 运动 \(\Rightarrow\gamma=5/3\)。甲带 \(1\ \mathrm{kg}\) 物体，甲测得静质量 \(m_0=1\ \mathrm{kg}\)；乙测得相对论质量 \(m=\gamma m_0=\frac53\ \mathrm{kg}\approx1.67\ \mathrm{kg}\)，总能量 \(E=\gamma m_0c^2\approx1.5\times10^{17}\ \mathrm J\)，动能 \(E_k=(\gamma-1)m_0c^2\approx6.0\times10^{16}\ \mathrm J\)。</p>
 <p><b>计算题 5：</b>\(0.8c\Rightarrow\gamma=5/3\)，\(\tau=\frac53\times2.6\times10^{-8}\approx4.3\times10^{-8}\ \mathrm s\)。</p>
 <p><b>选择题 21：</b>\(m=E/c^2=\frac{36\times10^{15}}{9\times10^{16}}=0.4\ \mathrm{kg}\)。</p>
 <p><b>判断题 16：</b>立方体沿一条棱运动，只有该棱收缩为 \(30\ \mathrm{cm}\)，体积 \(30\times50\times50=75000\ \mathrm{cm^3}\)。</p>
@@ -3028,26 +3261,33 @@ p&=\gamma m_0v,\qquad E^2=(m_0c^2)^2+(pc)^2
 <p><strong>黑体辐射：</strong>温度越高，各种波长的辐射都增强，且峰值波长向短波方向移动。维恩位移定律描述峰值波长与温度的关系。</p>
 <p><strong>光子说：</strong>光由光子组成，每个光子能量 \(E=h\nu=\dfrac{hc}{\lambda}\)。</p>
 <p><strong>光电效应：</strong>光子打金属，一部分能量用来克服逸出功 \(W\)，剩余变成光电子最大初动能：\(h\nu=W+E_{k\max}\)。能否发生只取决于入射光频率是否达到截止频率，与光强无关；光强只影响光电子数和饱和电流。</p>
+<p><strong>笔记补充：</strong>黑体总辐出度 \(M_B=\sigma T^4\)；康普顿散射 \(\Delta\lambda=\lambda_C(1-\cos\varphi)\)；实物粒子德布罗意波长 \(\lambda=h/p\)；位置与动量不能同时精确确定 \(\Delta x\Delta p_x\ge h/(4\pi)\)；一维无限深势阱能量量子化 \(E_n=n^2\pi^2\hbar^2/(2ma^2)\)。</p>
 
     </section>
     <section class="lesson lesson-formula">
       <div class="lesson-label"><span>02</span> 核心公式</div>
       
 <div class="f-row"><span>维恩位移</span><div>\[\lambda_mT=b,\qquad b\approx2.898\times10^{-3}\ \mathrm{m\cdot K}\]</div></div>
-<div class="f-row"><span>光子能量</span><div>\[E=h\nu=\frac{hc}{\lambda},\qquad hc\approx1240\ \mathrm{eV\cdot nm}\]</div></div>
+<div class="f-row"><span>黑体总辐出度</span><div>\[M_B=\sigma T^4,\qquad \sigma\approx5.67\times10^{-8}\ \mathrm{W/(m^2\cdot K^4)}\]</div></div>
+<div class="f-row"><span>光子能量</span><div>\[E=h\nu=\frac{hc}{\lambda},\qquad p=\frac Ec=\frac h\lambda,\qquad hc\approx1240\ \mathrm{eV\cdot nm}\]</div></div>
 <div class="f-row"><span>光电效应方程</span><div>\[h\nu=W+E_{k\max},\qquad W=h\nu_0=\frac{hc}{\lambda_0}\]</div></div>
 <div class="f-row"><span>红限与遏止电压</span><div>\[\nu_0=\frac Wh,\qquad \lambda_0=\frac{hc}{W},\qquad E_{k\max}=eU_a\]</div></div>
 <div class="f-note"><b>可见光光子能量：</b>用 \(E=h\nu\)，\(h=4.136\times10^{-15}\ \mathrm{eV\cdot s}\)。可见光范围约 \(1.6\sim3.1\ \mathrm{eV}\)。</div>
+<div class="f-subhead">笔记补充（本卷未单独出题）</div>
+<div class="f-row"><span>康普顿散射</span><div>\[\Delta\lambda=\lambda'-\lambda=\frac{h}{m_0c}(1-\cos\varphi),\qquad \lambda_C=\frac{h}{m_0c}\approx2.43\times10^{-3}\ \mathrm{nm}\]</div></div>
+<div class="f-row"><span>德布罗意波</span><div>\[\nu=\frac Eh=\frac{mc^2}{h},\qquad \lambda=\frac hp=\frac{h}{mv}\]</div></div>
+<div class="f-row"><span>不确定关系</span><div>\[\Delta x\Delta p_x\ge\frac{h}{4\pi},\qquad \Delta E\Delta t\ge\frac{h}{4\pi}\]</div></div>
+<div class="f-row"><span>一维无限深势阱</span><div>\[\psi_n(x)=\sqrt{\frac2a}\sin\frac{n\pi x}{a},\qquad E_n=\frac{n^2\pi^2\hbar^2}{2ma^2},\quad n=1,2,\cdots\]</div></div>
 
     </section>
     <section class="lesson lesson-trap">
       <div class="lesson-label"><span>03</span> 高频易错</div>
-      <ul><li>\(\lambda_0\) 是红限波长，对应逸出功 \(W=hc/\lambda_0\)，不是入射光波长。</li><li>光电效应能否发生看频率（波长），不是看光强；光强增大只增加光电子数，不增加最大初动能。</li><li>计算用 \(\mathrm{eV\cdot nm}\) 时，\(hc\approx1240\)，波长用 nm、能量用 eV，不要混进 SI 单位。</li><li>可见光频率范围内工作的材料，要求逸出功小于可见光最大光子能量约 \(3.1\ \mathrm{eV}\)；铯可以，但红光端仍可能不响应。</li></ul>
+      <ul><li>\(\lambda_0\) 是红限波长，对应逸出功 \(W=hc/\lambda_0\)，不是入射光波长。</li><li>光电效应能否发生看频率（波长），不是看光强；光强增大只增加光电子数，不增加最大初动能。</li><li>计算用 \(\mathrm{eV\cdot nm}\) 时，\(hc\approx1240\)，波长用 nm、能量用 eV，不要混进 SI 单位。</li><li>可见光频率范围内工作的材料，要求逸出功小于可见光最大光子能量约 \(3.1\ \mathrm{eV}\)；铯可以，但红光端仍可能不响应。</li><li>康普顿散射的 \(\Delta\lambda=\lambda_C(1-\cos\varphi)\) 只由散射角决定，与入射波长无关；\(\lambda_C=2.43\times10^{-3}\ \mathrm{nm}\)。</li><li>德布罗意波长用 \(\lambda=h/p\)，高速粒子动量 \(p=\gamma m_0v\)，不是 \(m_0v\)；光子静质量为 0，\(E=pc\)。</li></ul>
     </section>
     <section class="lesson lesson-example">
       <div class="lesson-label"><span>04</span> 题里怎么用</div>
       
-<p><b>计算题 6：</b>\(W=1240/540=2.30\ \mathrm{eV}\)，入射光子能量 \(2.30+1.2=3.50\ \mathrm{eV}\)，\(\lambda=1240/3.50\approx355\ \mathrm{nm}\)。</p>
+<p><b>计算题 6：</b>\(W=1240/540\approx2.296\ \mathrm{eV}\)，入射光子能量 \(E_\gamma=2.296+1.2=3.496\ \mathrm{eV}\)，\(\lambda=1240/3.496\approx355\ \mathrm{nm}\)（中间多留一位，避免舍入成 354）。</p>
 <p><b>计算题 7：</b>可见光光子能量 \(1.61\sim3.10\ \mathrm{eV}\)，只有铯的逸出功 \(1.9\ \mathrm{eV}\) 落在其中；其截止频率约 \(4.59\times10^{14}\ \mathrm{Hz}\)。</p>
 
       <div class="hook"><b>一句话记忆</b>黑体峰值：\(\lambda_mT=b\)；光子：\(E=hc/\lambda\approx1240/\lambda(\mathrm{nm})\ \mathrm{eV}\)；光电：\(h\nu=W+E_k\)，红限只对应逸出功。</div>
@@ -3063,10 +3303,10 @@ p&=\gamma m_0v,\qquad E^2=(m_0c^2)^2+(pc)^2
       <div class="section-kicker">04 / CHEAT SHEET</div>
       <div class="section-head-grid">
         <h2>进考场前，<br>最后看这一页。</h2>
-        <p class="lead">上面 10 条是这份卷子最高频的“保命结论”；下面是按章节整理的<strong>公式速查表</strong>。不用背推导，先把“看到什么 → 写什么公式”对应起来。</p>
+        <p class="lead">上面 12 条是这份卷子最高频的“保命结论”；下面是按章节整理的<strong>公式速查表</strong>。不用背推导，先把“看到什么 → 写什么公式”对应起来。</p>
       </div>
     </header>
-    <div class="lifesaver-grid"><div class="lifesaver"><span>01</span><p><b>\(f(v)\) 不是 \(v_p\)。</b>它是概率密度；峰值横坐标才是 \(v_p\)，曲线下面积为 1。</p></div><div class="lifesaver"><span>02</span><p><b>同温度只保证平均平动动能相同。</b>速率比要开摩尔质量；压强比要平方方均根速率。</p></div><div class="lifesaver"><span>03</span><p><b>第二定律别漏前提。</b>“单一热源全部变功”必须加“循环、无其他影响”；“热量不能自动从低温到高温”。</p></div><div class="lifesaver"><span>04</span><p><b>旋转矢量三句话。</b>长度 \(A\)，\(t=0\) 夹角是初相，逆时针转 \(\omega t\)；平衡向正初相 \(-\pi/2\)，到 \(A/2\) 用 \(T/12\)。</p></div><div class="lifesaver"><span>05</span><p><b>反相合成相减。</b>合初相跟振幅大的走；同相才相加。</p></div><div class="lifesaver"><span>06</span><p><b>波向哪边走，相位就往哪退。</b>\(+x\) 用 \(\omega t-kx\)，\(-x\) 用 \(\omega t+kx\)；已知点振动就换时间。</p></div><div class="lifesaver"><span>07</span><p><b>行波能量在平衡位置最大。</b>动能和势能同相，不是相互转化。</p></div><div class="lifesaver"><span>08</span><p><b>双缝间距要除 \(n\)。</b>薄膜先数半波损失；单缝第 \(k\) 级暗纹是 \(2k\) 个半波带；光栅最高级次再删缺级。</p></div><div class="lifesaver"><span>09</span><p><b>偏振先减半再平方。</b>布儒斯特角反射完全偏振、折射部分偏振，\(i_B+r=90^\circ\)。</p></div><div class="lifesaver"><span>10</span><p><b>相对论动能要减 1。</b>\(E_k=(\gamma-1)m_0c^2\)；固有时间最短、固有长度最长。</p></div></div>
+    <div class="lifesaver-grid"><div class="lifesaver"><span>01</span><p><b>\(f(v)\) 不是 \(v_p\)。</b>它是概率密度；峰值横坐标才是 \(v_p\)，曲线下面积为 1。</p></div><div class="lifesaver"><span>02</span><p><b>同温度只保证平均平动动能相同。</b>速率比要开摩尔质量；压强比要平方方均根速率。</p></div><div class="lifesaver"><span>03</span><p><b>第二定律别漏前提。</b>“单一热源全部变功”必须加“循环、无其他影响”；“热量不能自动从低温到高温”。</p></div><div class="lifesaver"><span>04</span><p><b>旋转矢量三句话。</b>长度 \(A\)，\(t=0\) 夹角是初相，逆时针转 \(\omega t\)；平衡向正初相 \(-\pi/2\)，到 \(A/2\) 用 \(T/12\)。</p></div><div class="lifesaver"><span>05</span><p><b>反相合成相减。</b>合初相跟振幅大的走；同相才相加。</p></div><div class="lifesaver"><span>06</span><p><b>波向哪边走，相位就往哪退。</b>\(+x\) 用 \(\omega t-kx\)，\(-x\) 用 \(\omega t+kx\)；已知点振动就换时间。</p></div><div class="lifesaver"><span>07</span><p><b>行波能量在平衡位置最大。</b>动能和势能同相，不是相互转化。</p></div><div class="lifesaver"><span>08</span><p><b>双缝间距要除 \(n\)。</b>薄膜先数半波损失；单缝第 \(k\) 级暗纹是 \(2k\) 个半波带；光栅最高级次再删缺级。</p></div><div class="lifesaver"><span>09</span><p><b>反射镜题：</b>垂直平分面内的镜面把 \(S_1\) 成像到 \(S_2\)，路程直接照搬原 \(r_2\)；光疏→光密反射再加 \(\lambda/2\)，原来明就变暗。</p></div><div class="lifesaver"><span>10</span><p><b>光栅缺级：</b>\(k=\dfrac da k'\)，\(k\) 是主极大级次，\(k'\) 是单缝暗纹级次；\(d/a=2\) 时缺 \(2,4,6\cdots\)。</p></div><div class="lifesaver"><span>11</span><p><b>偏振先减半再平方。</b>布儒斯特角反射完全偏振、折射部分偏振，\(i_B+r=90^\circ\)。</p></div><div class="lifesaver"><span>12</span><p><b>相对论动能要减 1。</b>\(E_k=(\gamma-1)m_0c^2\)；固有时间最短、固有长度最长。</p></div></div>
     <div class="formula-sheet">
 <div class="formula-group" style="--fg:#2457d6">
   <h3><span></span>气体动理论</h3>
@@ -3090,17 +3330,17 @@ p&=\gamma m_0v,\qquad E^2=(m_0c^2)^2+(pc)^2
 
 <div class="formula-group" style="--fg:#7357d8">
   <h3><span></span>波动光学</h3>
-  <div class="formula-list"><div class="formula-item"><div class="fi-trigger">双缝间距</div><div class="fi-math">\(\Delta x=\dfrac{D\lambda'}{d}=\dfrac{D\lambda}{nd}\)</div><div class="fi-note">介质中波长 \(\lambda'=\lambda/n\)</div></div><div class="formula-item"><div class="fi-trigger">增透膜</div><div class="fi-math">\(2n_2d=(k+\tfrac12)\lambda,\quad d_{\min}=\dfrac{\lambda}{4n_2}\)</div><div class="fi-note">先数两个界面的半波损失</div></div><div class="formula-item"><div class="fi-trigger">空气劈尖</div><div class="fi-math">\(\Delta x\approx\dfrac{\lambda}{2\alpha}\)</div><div class="fi-note">等厚条纹；\(\alpha\) 变大，条纹变密</div></div><div class="formula-item"><div class="fi-trigger">单缝暗纹</div><div class="fi-math">\(a\sin\theta=k\lambda\)，半波带数 \(N=2k\)</div><div class="fi-note">第 2 级暗纹 = 4 个半波带</div></div><div class="formula-item"><div class="fi-trigger">光栅主极大</div><div class="fi-math">\(d\sin\theta=k\lambda\)，缺级 \(\dfrac da=\dfrac km\)</div><div class="fi-note">最高级次先看 \(|k|\lt d/\lambda\)，再删缺级</div></div><div class="formula-item"><div class="fi-trigger">偏振</div><div class="fi-math">\(I_2=\dfrac{I_0}{2}\cos^2\theta\)；\(\tan i_B=\dfrac{n_2}{n_1}\)</div><div class="fi-note">自然光先减半；布儒斯特 \(i_B+r=90^\circ\)</div></div></div>
+  <div class="formula-list"><div class="formula-item"><div class="fi-trigger">双缝间距</div><div class="fi-math">\(\Delta x=\dfrac{D\lambda'}{d}=\dfrac{D\lambda}{nd}\)</div><div class="fi-note">介质中波长 \(\lambda'=\lambda/n\)</div></div><div class="formula-item"><div class="fi-trigger">薄膜光程差</div><div class="fi-math">\(\delta=2n_2d\cos r+\delta_{\text{附}}\)；正入射 \(2n_2d+\delta_{\text{附}}\)</div><div class="fi-note">阶梯型 \(\delta_{\text{附}}=0\)；夹心型 \(\delta_{\text{附}}=\lambda/2\)</div></div><div class="formula-item"><div class="fi-trigger">增透膜</div><div class="fi-math">\(2n_2d=(k+\tfrac12)\lambda,\quad d_{\min}=\dfrac{\lambda}{4n_2}\)</div><div class="fi-note">先数两个界面的半波损失</div></div><div class="formula-item"><div class="fi-trigger">空气劈尖</div><div class="fi-math">\(\Delta x\approx\dfrac{\lambda}{2n\theta}\approx\dfrac{\lambda}{2\theta}\)</div><div class="fi-note">等厚条纹；\(\theta\) 变大，条纹变密；向棱边凸=工件凹</div></div><div class="formula-item"><div class="fi-trigger">单缝暗纹</div><div class="fi-math">\(a\sin\theta=k\lambda\)，半波带数 \(N=2k\)</div><div class="fi-note">第 2 级暗纹 = 4 个半波带</div></div><div class="formula-item"><div class="fi-trigger">光栅主极大</div><div class="fi-math">\(d\sin\theta=k\lambda\)，缺级 \(k=\dfrac da k'\)</div><div class="fi-note">最高级次先看 \(|k|\lt d/\lambda\)，再删缺级</div></div><div class="formula-item"><div class="fi-trigger">偏振</div><div class="fi-math">\(I_2=\dfrac{I_0}{2}\cos^2\theta\)；\(\tan i_B=\dfrac{n_2}{n_1}\)</div><div class="fi-note">自然光先减半；布儒斯特 \(i_B+r=90^\circ\)</div></div></div>
 </div>
 
 <div class="formula-group" style="--fg:#5b7c1e">
   <h3><span></span>狭义相对论</h3>
-  <div class="formula-list"><div class="formula-item"><div class="fi-trigger">洛伦兹因子</div><div class="fi-math">\(\gamma=\dfrac{1}{\sqrt{1-v^2/c^2}}\)</div><div class="fi-note">\(0.8c\Rightarrow\gamma=5/3\)，\(0.6c\Rightarrow1.25\)</div></div><div class="formula-item"><div class="fi-trigger">时间与长度</div><div class="fi-math">\(\Delta t=\gamma\Delta\tau,\quad L=\dfrac{L_0}{\gamma}\)</div><div class="fi-note">固有时间最短，固有长度最长</div></div><div class="formula-item"><div class="fi-trigger">能量</div><div class="fi-math">\(E=\gamma m_0c^2,\quad E_k=(\gamma-1)m_0c^2\)</div><div class="fi-note">动能要减静止能量</div></div><div class="formula-item"><div class="fi-trigger">质能方程</div><div class="fi-math">\(E=mc^2,\quad \Delta E=\Delta mc^2\)</div><div class="fi-note">\(1\ \mathrm{kg}\) 对应 \(9\times10^{16}\ \mathrm J\)</div></div></div>
+  <div class="formula-list"><div class="formula-item"><div class="fi-trigger">洛伦兹因子</div><div class="fi-math">\(\gamma=\dfrac{1}{\sqrt{1-v^2/c^2}}\)</div><div class="fi-note">\(0.8c\Rightarrow\gamma=5/3\)，\(0.6c\Rightarrow1.25\)</div></div><div class="formula-item"><div class="fi-trigger">时间与长度</div><div class="fi-math">\(\Delta t=\gamma\Delta\tau,\quad L=\dfrac{L_0}{\gamma}\)</div><div class="fi-note">固有时间最短，固有长度最长</div></div><div class="formula-item"><div class="fi-trigger">质量与能量</div><div class="fi-math">\(m=\gamma m_0,\quad E=mc^2=\gamma m_0c^2,\quad E_k=(m-m_0)c^2\)</div><div class="fi-note">动能要减静止能量；静质量 \(m_0\) 不变</div></div><div class="formula-item"><div class="fi-trigger">质能方程</div><div class="fi-math">\(E=mc^2,\quad \Delta E=\Delta mc^2\)</div><div class="fi-note">\(1\ \mathrm{kg}\) 对应 \(9\times10^{16}\ \mathrm J\)</div></div></div>
 </div>
 
 <div class="formula-group" style="--fg:#c64b7a">
   <h3><span></span>量子基础</h3>
-  <div class="formula-list"><div class="formula-item"><div class="fi-trigger">维恩位移</div><div class="fi-math">\(\lambda_mT=b\approx2.898\times10^{-3}\ \mathrm{m\cdot K}\)</div><div class="fi-note">峰值波长与温度成反比</div></div><div class="formula-item"><div class="fi-trigger">光子能量</div><div class="fi-math">\(E=h\nu=\dfrac{hc}{\lambda},\quad hc\approx1240\ \mathrm{eV\cdot nm}\)</div><div class="fi-note">波长用 nm，能量直接得 eV</div></div><div class="formula-item"><div class="fi-trigger">光电效应</div><div class="fi-math">\(h\nu=W+E_{k\max}\)，红限 \(hc/\lambda_0=W\)</div><div class="fi-note">能否发生看频率，不看光强</div></div></div>
+  <div class="formula-list"><div class="formula-item"><div class="fi-trigger">维恩位移</div><div class="fi-math">\(\lambda_mT=b\approx2.898\times10^{-3}\ \mathrm{m\cdot K}\)</div><div class="fi-note">峰值波长与温度成反比</div></div><div class="formula-item"><div class="fi-trigger">光子能量</div><div class="fi-math">\(E=h\nu=\dfrac{hc}{\lambda},\quad hc\approx1240\ \mathrm{eV\cdot nm}\)</div><div class="fi-note">波长用 nm，能量直接得 eV</div></div><div class="formula-item"><div class="fi-trigger">光电效应</div><div class="fi-math">\(h\nu=W+E_{k\max}\)，红限 \(hc/\lambda_0=W\)</div><div class="fi-note">能否发生看频率，不看光强</div></div><div class="formula-item"><div class="fi-trigger">笔记补充</div><div class="fi-math">\(\Delta\lambda=\lambda_C(1-\cos\varphi)\)；\(\lambda=h/p\)；\(\Delta x\Delta p_x\ge h/(4\pi)\)</div><div class="fi-note">康普顿 \(\lambda_C=2.43\times10^{-3}\ \mathrm{nm}\)</div></div></div>
 </div></div>
   </div>
 </section>
@@ -3109,7 +3349,7 @@ p&=\gamma m_0v,\qquad E^2=(m_0c^2)^2+(pc)^2
 <footer class="footer">
   <div class="wrap footer-inner">
     <b>大学物理 A 下 · 考前复习站</b>
-    <span>52 道复习题全解 · 7 个知识模块 · 题目与解析一一对应</span>
+    <span>52 道复习题全解（按新笔记复核）· 7 个知识模块 · 题目与解析一一对应</span>
   </div>
 </footer>
 <button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
