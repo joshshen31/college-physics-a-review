@@ -289,7 +289,93 @@ ul,ol{margin:0; padding:0}
 body.selftest .q-card:not(.revealed) .q-answer{display:none}
 body.selftest .q-card:not(.revealed) .q-grid{grid-template-columns:1fr}
 body.selftest .q-card:not(.revealed) .q-prompt{border-right:0}
-body.selftest .q-card:not(.revealed) .reveal-btn{display:flex}
+body.selftest .q-card:not(.revealed) .reveal-btn{display:none}
+body.selftest .q-card[data-type="essay"]:not(.revealed) .reveal-btn{display:flex}
+body.selftest .bank-toolbar,
+body.selftest .key-sheet,
+body.selftest .bank-status{display:none!important}
+body:not(.selftest) .quiz-bar,
+body:not(.selftest) .quiz-ui,
+body:not(.selftest) .quiz-panel,
+body:not(.selftest) .quiz-feedback{display:none!important}
+
+/* ===== Self-test quiz ===== */
+.quiz-bar{position:sticky; top:68px; z-index:62; margin:0 -10px 18px; padding:12px 10px; background:rgba(239,233,221,.96); backdrop-filter:blur(12px); border-bottom:1px solid rgba(18,32,51,.09)}
+.quiz-bar-inner{display:flex; align-items:center; gap:14px; flex-wrap:wrap}
+.quiz-bar-title{display:flex; flex-direction:column; line-height:1.35; margin-right:auto}
+.quiz-bar-title span{font-family:var(--mono); font-size:10px; font-weight:800; letter-spacing:.12em; color:var(--blue)}
+.quiz-bar-title b{font-size:12.5px; color:var(--ink-3)}
+.quiz-tabs{display:flex; gap:6px; flex-wrap:wrap}
+.quiz-tab{display:inline-flex; align-items:center; gap:6px; padding:9px 13px; border:1px solid var(--line); border-radius:999px; background:rgba(255,253,248,.8); cursor:pointer; font-size:13px; font-weight:800; color:var(--ink-3); transition:.18s}
+.quiz-tab em{font-family:var(--mono); font-size:10px; font-style:normal; opacity:.65}
+.quiz-tab i{font-style:normal; font-size:10px; font-weight:800; padding:2px 6px; border-radius:999px; background:rgba(18,32,51,.07); color:var(--muted)}
+.quiz-tab:hover{background:#fff; border-color:var(--line-strong)}
+.quiz-tab.active{background:var(--ink); color:#fff; border-color:var(--ink)}
+.quiz-tab.active em{opacity:.85; color:var(--lime)}
+.quiz-tab.active i{background:rgba(255,255,255,.14); color:#fff}
+.quiz-tab.done i{background:#dcf2e9; color:#0b6b59}
+.quiz-tab.done.active i{background:var(--lime); color:var(--ink)}
+.quiz-exit{height:36px; padding:0 13px; border-radius:999px; border:1px solid var(--line); background:#fff; cursor:pointer; font-size:12px; font-weight:800; color:var(--ink-3)}
+.quiz-exit:hover{border-color:var(--coral); color:var(--coral)}
+.quiz-panel{margin:0 0 16px; padding:15px 17px; border:1px solid rgba(36,87,214,.2); border-radius:16px; background:linear-gradient(115deg,#eef3ff,#fffdf8 72%); box-shadow:0 6px 20px rgba(18,32,51,.045)}
+.quiz-panel-head{display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap}
+.quiz-panel-head > div:first-child{display:flex; flex-direction:column; line-height:1.45}
+.quiz-panel-head b{font-size:14px; color:var(--ink)}
+.quiz-panel-head span{font-size:12px; color:var(--muted)}
+.quiz-panel-actions{display:flex; gap:8px; flex-wrap:wrap}
+.quiz-submit,.quiz-reset{height:38px; padding:0 16px; border-radius:999px; cursor:pointer; font-size:13px; font-weight:800; transition:.18s}
+.quiz-submit{border:0; background:var(--blue); color:#fff; box-shadow:0 8px 18px rgba(36,87,214,.2)}
+.quiz-submit:hover{background:#1b45b8}
+.quiz-reset{border:1px solid var(--line-strong); background:#fff; color:var(--ink-3)}
+.quiz-reset:hover{border-color:var(--blue); color:var(--blue)}
+.quiz-result{margin-top:14px; padding-top:14px; border-top:1px dashed var(--line)}
+.quiz-score{display:flex; align-items:center; gap:16px; flex-wrap:wrap}
+.quiz-score-num{font-family:var(--serif); font-size:42px; font-weight:900; line-height:1; color:var(--blue); letter-spacing:-.04em}
+.quiz-score-info{flex:1 1 220px; min-width:0}
+.quiz-score-info b{display:block; font-size:14px; color:var(--ink)}
+.quiz-score-info span{display:block; font-size:12px; color:var(--muted); margin-top:2px}
+.quiz-score-track{height:8px; border-radius:99px; background:rgba(18,32,51,.1); overflow:hidden; margin-top:7px}
+.quiz-score-track i{display:block; height:100%; border-radius:inherit; background:linear-gradient(90deg,var(--blue),var(--teal))}
+.quiz-review{margin-top:12px; display:grid; gap:6px}
+.quiz-review-title{font-size:12px; font-weight:800; color:var(--ink-3); margin-bottom:2px}
+.quiz-review-item{display:flex; align-items:center; gap:8px; flex-wrap:wrap; width:100%; text-align:left; padding:7px 10px; border:1px solid rgba(242,95,58,.18); border-radius:9px; background:#fff7f3; cursor:pointer; font-size:12px; color:var(--ink-3)}
+.quiz-review-item:hover{border-color:var(--coral)}
+.quiz-review-item b{font-family:var(--mono); font-size:11px; color:var(--ink)}
+.quiz-review-item span{color:var(--coral)}
+.quiz-review-item em{font-style:normal; font-weight:800; color:var(--teal); margin-left:auto}
+.quiz-ui{margin-top:14px; padding:12px 13px; border:1px solid rgba(36,87,214,.2); border-radius:12px; background:rgba(36,87,214,.045)}
+.quiz-ui-label{font-size:11px; font-weight:800; letter-spacing:.05em; color:var(--blue); margin-bottom:8px}
+.quiz-opts{display:flex; flex-wrap:wrap; gap:8px}
+.quiz-opt{min-width:58px; padding:8px 14px; border:1.5px solid rgba(18,32,51,.16); border-radius:10px; background:#fff; cursor:pointer; font-size:13px; font-weight:800; color:var(--ink-3); transition:.16s}
+.quiz-opt:hover{border-color:var(--blue); color:var(--blue); transform:translateY(-1px)}
+.quiz-opt.selected{border-color:var(--blue); background:var(--blue); color:#fff; box-shadow:0 6px 14px rgba(36,87,214,.2)}
+.quiz-opt.answer-key{border-color:var(--teal); box-shadow:inset 0 0 0 2px rgba(22,137,123,.25)}
+.quiz-opt.selected.answer-key{border-color:var(--teal); background:var(--teal); color:#fff; box-shadow:0 6px 14px rgba(22,137,123,.2)}
+.quiz-opt.wrong-pick{border-color:var(--coral); background:var(--coral); color:#fff}
+.quiz-opt:disabled{cursor:default; transform:none}
+.quiz-opt:disabled:not(.selected):not(.answer-key){opacity:.62}
+body.selftest .q-card[data-type="mc"] .option{cursor:pointer; transition:.16s}
+body.selftest .q-card[data-type="mc"]:not(.graded) .option:hover{border-color:var(--blue); background:#f4f7ff}
+.option.selected{border-color:var(--blue); background:var(--blue-2); box-shadow:inset 0 0 0 1px rgba(36,87,214,.25)}
+.option.answer-key{border-color:var(--teal); background:#e8f7f2}
+.option.wrong-pick{border-color:var(--coral); background:#fff0eb}
+.fib-list{display:grid; gap:8px}
+.fib-row{display:grid; grid-template-columns:minmax(130px,.85fr) minmax(0,1.15fr); gap:10px; align-items:center}
+.fib-row label{font-size:12.5px; font-weight:800; color:var(--ink-3); line-height:1.5}
+.fib-input{width:100%; height:38px; padding:0 12px; border:1.5px solid rgba(18,32,51,.18); border-radius:9px; background:#fff; outline:none; font-size:13px; color:var(--ink); font-family:var(--mono)}
+.fib-input:focus{border-color:var(--blue); box-shadow:0 0 0 3px rgba(36,87,214,.12)}
+.fib-input.blank-ok{border-color:var(--teal); background:#effaf6}
+.fib-input.blank-bad{border-color:var(--coral); background:#fff4ef}
+.fib-input:disabled{opacity:.92; color:var(--ink)}
+.quiz-feedback{margin-top:11px; padding:9px 11px; border-radius:10px; font-size:12.5px; font-weight:800; line-height:1.65}
+.quiz-feedback.ok{background:#dcf2e9; color:#0b6b59; border:1px solid rgba(22,137,123,.22)}
+.quiz-feedback.bad{background:#ffe6dd; color:#a6341a; border:1px solid rgba(242,95,58,.22)}
+.quiz-feedback.neutral{background:#fff5dd; color:#6b4a09; border:1px solid rgba(217,149,20,.24)}
+.quiz-feedback small{display:block; font-weight:600; font-size:11.5px; opacity:.9; margin-top:2px}
+.essay-hint{font-size:12.5px; line-height:1.75; color:var(--ink-3); background:#fff8e8; border-color:rgba(217,149,20,.22)}
+.essay-hint span{display:inline-block; margin-right:6px; padding:1px 7px; border-radius:999px; background:var(--amber); color:#fff; font-size:10.5px; font-weight:800}
+.q-card.graded.correct{border-color:rgba(22,137,123,.45)}
+.q-card.graded.wrong{border-color:rgba(242,95,58,.4)}
 .empty-state{text-align:center; padding:48px 20px; border:1px dashed var(--line-strong); border-radius:18px; color:var(--muted); font-size:14px; background:rgba(255,255,255,.45)}
 .empty-state[hidden]{display:none}
 .empty-state b{display:block; font-family:var(--serif); font-size:24px; color:var(--ink); margin-bottom:4px}
@@ -401,6 +487,8 @@ body.selftest .q-card:not(.revealed) .reveal-btn{display:flex}
   .section{padding:64px 0}
   .section-head-grid{grid-template-columns:1fr; gap:16px}
   .bank-toolbar{position:static; margin-left:-6px; margin-right:-6px; padding:10px 6px}
+  .quiz-bar{position:static; margin-left:-6px; margin-right:-6px; padding:10px 6px}
+  .quiz-bar-title{flex:1 1 100%}
   .km-nav{position:static; margin-left:-4px; margin-right:-4px}
   .q-grid{grid-template-columns:1fr}
   .key-grid{grid-template-columns:1fr}
@@ -444,6 +532,14 @@ body.selftest .q-card:not(.revealed) .reveal-btn{display:flex}
   .toggle-btn,.icon-btn{flex:1 1 auto}
   .bank-status{flex-direction:column; align-items:flex-start; gap:4px}
   .status-hint{text-align:left}
+  .quiz-tabs{width:100%}
+  .quiz-tab{flex:1 1 calc(50% - 6px); justify-content:center; padding:8px 9px; font-size:12px}
+  .quiz-exit{width:100%}
+  .quiz-panel{padding:13px 12px}
+  .quiz-panel-actions{width:100%}
+  .quiz-submit,.quiz-reset{flex:1 1 auto; padding:0 10px}
+  .fib-row{grid-template-columns:1fr; gap:4px}
+  .quiz-score-num{font-size:36px}
   .q-head{padding:10px 12px; flex-wrap:wrap; gap:7px}
   .q-tags{order:3; flex:1 1 100%}
   .q-prompt,.q-answer{padding:17px 15px 18px}
@@ -506,7 +602,7 @@ body.selftest .q-card:not(.revealed) .reveal-btn{display:flex}
       <ol class="hero-steps">
         <li><span class="step-check">01</span><div><b>先扫知识点</b><p>每个模块只抓“先懂一句 + 核心公式 + 高频易错”，不用一开始就推导。</p></div></li>
         <li><span class="step-check">02</span><div><b>对着题号做一遍</b><p>题目和解析写在同一张卡片里；先自己写关键式，再对照答案。</p></div></li>
-        <li><span class="step-check">03</span><div><b>只回刷没掌握的</b><p>点“标记会了”记录进度；考前打开自测模式，遮住解析重新过一遍。</p></div></li>
+        <li><span class="step-check">03</span><div><b>自测交卷查漏</b><p>点“标记会了”记录进度；考前开自测模式，按题型直接做题，交卷立即看正确率、正确答案和解析。</p></div></li>
       </ol>
       <div class="board-note"><span class="note-mark">!</span><p>判断题最爱考“少了半句话就错”：漏了“循环”“无其他影响”“真空波长”都会翻车，解析里已逐条标出。</p></div>
       <svg class="board-wave" viewBox="0 0 460 60" aria-hidden="true"><path d="M0 32 C38 32 38 8 76 8 S114 52 152 52 S190 8 228 8 S266 52 304 52 S342 8 380 8 S418 32 460 32" fill="none" stroke="#2457d6" stroke-width="2.2" opacity=".7"/><circle cx="76" cy="8" r="4" fill="#f25f3a"/><circle cx="228" cy="8" r="4" fill="#f25f3a"/><circle cx="380" cy="8" r="4" fill="#f25f3a"/></svg>
@@ -603,8 +699,8 @@ body.selftest .q-card:not(.revealed) .reveal-btn{display:flex}
 <a class="route-card route-final" href="#bank" data-open-all="1">
   <div class="route-top"><span class="route-num">08</span><span class="route-time">30 min</span></div>
   <h3>回刷错题</h3>
-  <p>打开“自测模式 + 只看未掌握”，遮住解析重做一遍；计算题只写关键步骤也算过关。</p>
-  <div class="route-tags"><span>52 题全库</span><span>自测</span><span>错题回刷</span></div>
+  <p>打开“自测模式”，判断题、选择题、计算题直接作答，每个部分单独交卷；简答题保留思考，交卷后看正确率、正确答案与解析。</p>
+  <div class="route-tags"><span>52 题全库</span><span>分部分自测</span><span>错题回刷</span></div>
   <span class="route-link">去题库开刷 <i>↗</i></span>
 </a></div>
     <div class="route-tip">
@@ -620,7 +716,7 @@ body.selftest .q-card:not(.revealed) .reveal-btn{display:flex}
       <div class="section-kicker">02 / QUESTION BANK</div>
       <div class="section-head-grid">
         <h2>52 道原题，<br>题目和解析写在一起。</h2>
-        <p class="lead">默认直接展示答案与解析。想自测时打开右上角<strong>“自测模式”</strong>，解析会被遮住；先自己在草稿纸上写关键式，再点开对照。答对的点“标记会了”，进度会保存在当前浏览器。</p>
+        <p class="lead">默认直接展示答案与解析。考前想真练一遍，打开<strong>“自测模式”</strong>：判断题点√/×、选择题点选项、计算题直接填答案，<strong>每个题型可以单独做、单独交卷</strong>；交卷后立刻出正确率、正确答案和解析。</p>
       </div>
     </header>
 
@@ -685,6 +781,14 @@ body.selftest .q-card:not(.revealed) .reveal-btn{display:flex}
 </details>
 
 
+    
+<div class="quiz-bar" id="quizBar" hidden>
+  <div class="quiz-bar-inner">
+    <div class="quiz-bar-title"><span>自测答题台</span><b>任选一部分单独作答；提交后当场出正确率、正确答案和解析</b></div>
+    <div class="quiz-tabs" role="tablist" aria-label="自测题型"><button class="quiz-tab active" type="button" role="tab" aria-selected="true" data-quiz-tab="judge">判断题 <em>21</em><i data-tab-status="judge">未做</i></button><button class="quiz-tab" type="button" role="tab" aria-selected="false" data-quiz-tab="mc">选择题 <em>21</em><i data-tab-status="mc">未做</i></button><button class="quiz-tab" type="button" role="tab" aria-selected="false" data-quiz-tab="calc">计算题 <em>7</em><i data-tab-status="calc">未做</i></button><button class="quiz-tab" type="button" role="tab" aria-selected="false" data-quiz-tab="essay">问答题 <em>3</em><i data-tab-status="essay">未做</i></button></div>
+    <button class="quiz-exit" id="exitQuizBtn" type="button">退出自测</button>
+  </div>
+</div>
     <div class="bank-toolbar" id="toolbar">
       <div class="toolbar-row">
         <div class="filters" role="group" aria-label="按题型筛选">
@@ -715,8 +819,19 @@ body.selftest .q-card:not(.revealed) .reveal-btn{display:flex}
     <div><span class="group-kicker">JUDGE · 21</span><h3>一、判断题</h3></div>
     <p>21 题 · 先辨概念，再下笔</p>
   </div>
+  
+  <div class="quiz-panel" data-quiz-panel="judge">
+    <div class="quiz-panel-head">
+      <div><b>判断题自测</b><span>共 21 题 · 点选“√ 正确 / × 错误”，完成后交卷</span></div>
+      <div class="quiz-panel-actions">
+        <button class="quiz-submit" type="button" data-submit="judge">提交本部分并批改</button>
+        <button class="quiz-reset" type="button" data-reset="judge" hidden>重做本部分</button>
+      </div>
+    </div>
+    <div class="quiz-result" data-result="judge" hidden></div>
+  </div>
   <div class="group-cards">
-<article class="q-card" id="q-judge-1" data-id="judge-1" data-type="judge" data-search="判断题 判 01 1 气体动理论 麦克斯韦分布  图示曲线分别表示了氢气和氦气在同一温度下的分子速率分布情况。由图可知，氢气分子的最概然速率为 \(1000\)。 图 1 同温度下氢气与氦气的速率分布（示意） 先认曲线： 同温度下，轻分子的最概然速率更大。由 \(v_p=\sqrt{2rt/m}\)，氢气的摩尔质量 \(2\ \mathrm{g/mol}\) 小于氦气的 \(4\ \mathrm{g/mol}\)，所以氢气的峰位更靠右、曲线更矮更宽，对应曲线 ⅱ；又高又窄的曲线 ⅰ 是氦气。 图中 \(1000\) 是曲线 ⅰ 的峰值，即氦气的 \(v_{p,\mathrm{he}}\)。于是 \[ v_{p,\mathrm{h_2}}=\sqrt{\frac{m_{\mathrm{he}}}{m_{\mathrm{h_2}}}}\,v_{p,\mathrm{he}} =\sqrt{\frac{4}{2}}\times1000\approx1.41\times10^3. \] 易错点： 不要把“峰高”当成“峰位”。同温度下，曲线下的总面积都为 1；轻分子的峰更低、更靠右。">
+<article class="q-card" id="q-judge-1" data-id="judge-1" data-type="judge" data-num="1" data-search="判断题 判 01 1 气体动理论 麦克斯韦分布  图示曲线分别表示了氢气和氦气在同一温度下的分子速率分布情况。由图可知，氢气分子的最概然速率为 \(1000\)。 图 1 同温度下氢气与氦气的速率分布（示意） 先认曲线： 同温度下，轻分子的最概然速率更大。由 \(v_p=\sqrt{2rt/m}\)，氢气的摩尔质量 \(2\ \mathrm{g/mol}\) 小于氦气的 \(4\ \mathrm{g/mol}\)，所以氢气的峰位更靠右、曲线更矮更宽，对应曲线 ⅱ；又高又窄的曲线 ⅰ 是氦气。 图中 \(1000\) 是曲线 ⅰ 的峰值，即氦气的 \(v_{p,\mathrm{he}}\)。于是 \[ v_{p,\mathrm{h_2}}=\sqrt{\frac{m_{\mathrm{he}}}{m_{\mathrm{h_2}}}}\,v_{p,\mathrm{he}} =\sqrt{\frac{4}{2}}\times1000\approx1.41\times10^3. \] 易错点： 不要把“峰高”当成“峰位”。同温度下，曲线下的总面积都为 1；轻分子的峰更低、更靠右。">
   <div class="q-head">
     <div class="q-label"><span class="q-no">判 01</span><span class="q-type">判断题</span></div>
     <div class="q-tags"><span class="qt">气体动理论</span><span class="qt">麦克斯韦分布</span></div>
@@ -753,6 +868,15 @@ body.selftest .q-card:not(.revealed) .reveal-btn{display:flex}
 </svg>
 <figcaption>图 1　同温度下氢气与氦气的速率分布（示意）</figcaption>
 </figure>
+      
+      <div class="quiz-ui" data-quiz-ui="judge">
+        <div class="quiz-ui-label">自测作答 · 点选你的判断</div>
+        <div class="quiz-opts">
+          <button class="quiz-opt judge-opt" type="button" data-val="true">√ 正确</button>
+          <button class="quiz-opt judge-opt" type="button" data-val="false">× 错误</button>
+        </div>
+      </div>
+      <div class="quiz-feedback" hidden></div>
     </div>
     <div class="q-answer">
       <div class="pane-label">答案与解析</div>
@@ -765,11 +889,11 @@ v_{p,\mathrm{H_2}}=\sqrt{\frac{M_{\mathrm{He}}}{M_{\mathrm{H_2}}}}\,v_{p,\mathrm
 \]</div>
 <div class="trap"><b>易错点：</b>不要把“峰高”当成“峰位”。同温度下，曲线下的总面积都为 1；轻分子的峰更低、更靠右。</div></div>
     </div>
-    <button class="reveal-btn" type="button"><span>先想 10 秒</span> 点开解析 ↓</button>
+    <button class="reveal-btn" type="button"><span>先想 10 秒，点开解析 ↓</span></button>
   </div>
 </article>
 
-<article class="q-card" id="q-judge-2" data-id="judge-2" data-type="judge" data-search="判断题 判 02 2 气体动理论 麦克斯韦分布  在平衡状态下，理想气体分子的麦克斯韦速率分布函数为 \(f(v)\)，其物理意义是表示气体分子的最概然速率。 \(f(v)\) 是 速率概率密度 。它的含义是：速率落在 \(v\) 到 \(v+\mathrm{d}v\) 之间的分子数占总分子数的比例为 \[ \frac{\mathrm{d}n}{n}=f(v)\,\mathrm{d}v,\qquad \int_0^\infty f(v)\,\mathrm{d}v=1. \] 使 \(f(v)\) 取最大值的那个速率才叫最概然速率 \(v_p\)。所以 \(f(v)\) 本身不是 \(v_p\)，\(f(v)\mathrm{d}v\) 也不是 \(v_p\)。 易错点： 看到“分布函数”先想到“概率密度”；看到“最概然速率”要去找曲线的 峰位横坐标 。">
+<article class="q-card" id="q-judge-2" data-id="judge-2" data-type="judge" data-num="2" data-search="判断题 判 02 2 气体动理论 麦克斯韦分布  在平衡状态下，理想气体分子的麦克斯韦速率分布函数为 \(f(v)\)，其物理意义是表示气体分子的最概然速率。 \(f(v)\) 是 速率概率密度 。它的含义是：速率落在 \(v\) 到 \(v+\mathrm{d}v\) 之间的分子数占总分子数的比例为 \[ \frac{\mathrm{d}n}{n}=f(v)\,\mathrm{d}v,\qquad \int_0^\infty f(v)\,\mathrm{d}v=1. \] 使 \(f(v)\) 取最大值的那个速率才叫最概然速率 \(v_p\)。所以 \(f(v)\) 本身不是 \(v_p\)，\(f(v)\mathrm{d}v\) 也不是 \(v_p\)。 易错点： 看到“分布函数”先想到“概率密度”；看到“最概然速率”要去找曲线的 峰位横坐标 。">
   <div class="q-head">
     <div class="q-label"><span class="q-no">判 02</span><span class="q-type">判断题</span></div>
     <div class="q-tags"><span class="qt">气体动理论</span><span class="qt">麦克斯韦分布</span></div>
@@ -781,6 +905,15 @@ v_{p,\mathrm{H_2}}=\sqrt{\frac{M_{\mathrm{He}}}{M_{\mathrm{H_2}}}}\,v_{p,\mathrm
     <div class="q-prompt">
       <div class="pane-label">题目</div>
       <p>在平衡状态下，理想气体分子的麦克斯韦速率分布函数为 \(f(v)\)，其物理意义是表示气体分子的最概然速率。</p>
+      
+      <div class="quiz-ui" data-quiz-ui="judge">
+        <div class="quiz-ui-label">自测作答 · 点选你的判断</div>
+        <div class="quiz-opts">
+          <button class="quiz-opt judge-opt" type="button" data-val="true">√ 正确</button>
+          <button class="quiz-opt judge-opt" type="button" data-val="false">× 错误</button>
+        </div>
+      </div>
+      <div class="quiz-feedback" hidden></div>
     </div>
     <div class="q-answer">
       <div class="pane-label">答案与解析</div>
@@ -792,11 +925,11 @@ v_{p,\mathrm{H_2}}=\sqrt{\frac{M_{\mathrm{He}}}{M_{\mathrm{H_2}}}}\,v_{p,\mathrm
 <p>使 \(f(v)\) 取最大值的那个速率才叫最概然速率 \(v_p\)。所以 \(f(v)\) 本身不是 \(v_p\)，\(f(v)\mathrm{d}v\) 也不是 \(v_p\)。</p>
 <div class="trap"><b>易错点：</b>看到“分布函数”先想到“概率密度”；看到“最概然速率”要去找曲线的<strong>峰位横坐标</strong>。</div></div>
     </div>
-    <button class="reveal-btn" type="button"><span>先想 10 秒</span> 点开解析 ↓</button>
+    <button class="reveal-btn" type="button"><span>先想 10 秒，点开解析 ↓</span></button>
   </div>
 </article>
 
-<article class="q-card" id="q-judge-3" data-id="judge-3" data-type="judge" data-search="判断题 判 03 3 气体动理论 压强公式  从分子动理论观点可知，气体压强与分子数密度和分子平均平动动能有关。 理想气体的压强公式为 \[ p=\frac{2}{3}n\bar{\varepsilon}_k,\qquad \bar{\varepsilon}_k=\frac{3}{2}kt. \] 压强由“单位体积内有多少分子”和“每个分子平均撞得多猛”共同决定，前者就是分子数密度 \(n\)，后者由平均平动动能 \(\bar{\varepsilon}_k\) 量度。 联立还可得到 \(p=nkt\)，温度只与平均平动动能有关，而不是与分子的总动能（含转动）直接画等号。">
+<article class="q-card" id="q-judge-3" data-id="judge-3" data-type="judge" data-num="3" data-search="判断题 判 03 3 气体动理论 压强公式  从分子动理论观点可知，气体压强与分子数密度和分子平均平动动能有关。 理想气体的压强公式为 \[ p=\frac{2}{3}n\bar{\varepsilon}_k,\qquad \bar{\varepsilon}_k=\frac{3}{2}kt. \] 压强由“单位体积内有多少分子”和“每个分子平均撞得多猛”共同决定，前者就是分子数密度 \(n\)，后者由平均平动动能 \(\bar{\varepsilon}_k\) 量度。 联立还可得到 \(p=nkt\)，温度只与平均平动动能有关，而不是与分子的总动能（含转动）直接画等号。">
   <div class="q-head">
     <div class="q-label"><span class="q-no">判 03</span><span class="q-type">判断题</span></div>
     <div class="q-tags"><span class="qt">气体动理论</span><span class="qt">压强公式</span></div>
@@ -808,6 +941,15 @@ v_{p,\mathrm{H_2}}=\sqrt{\frac{M_{\mathrm{He}}}{M_{\mathrm{H_2}}}}\,v_{p,\mathrm
     <div class="q-prompt">
       <div class="pane-label">题目</div>
       <p>从分子动理论观点可知，气体压强与分子数密度和分子平均平动动能有关。</p>
+      
+      <div class="quiz-ui" data-quiz-ui="judge">
+        <div class="quiz-ui-label">自测作答 · 点选你的判断</div>
+        <div class="quiz-opts">
+          <button class="quiz-opt judge-opt" type="button" data-val="true">√ 正确</button>
+          <button class="quiz-opt judge-opt" type="button" data-val="false">× 错误</button>
+        </div>
+      </div>
+      <div class="quiz-feedback" hidden></div>
     </div>
     <div class="q-answer">
       <div class="pane-label">答案与解析</div>
@@ -819,11 +961,11 @@ p=\frac{2}{3}n\bar{\varepsilon}_k,\qquad \bar{\varepsilon}_k=\frac{3}{2}kT.
 <p>压强由“单位体积内有多少分子”和“每个分子平均撞得多猛”共同决定，前者就是分子数密度 \(n\)，后者由平均平动动能 \(\bar{\varepsilon}_k\) 量度。</p>
 <p>联立还可得到 \(p=nkT\)，温度只与平均平动动能有关，而不是与分子的总动能（含转动）直接画等号。</p></div>
     </div>
-    <button class="reveal-btn" type="button"><span>先想 10 秒</span> 点开解析 ↓</button>
+    <button class="reveal-btn" type="button"><span>先想 10 秒，点开解析 ↓</span></button>
   </div>
 </article>
 
-<article class="q-card" id="q-judge-4" data-id="judge-4" data-type="judge" data-search="判断题 判 04 4 热力学 等体过程  在理想气体等体积加热时，内能减少，同时压强升高。该过程是可以发生的。 等体积加热，体积不变，气体不做功（\(w=0\)），由热力学第一定律 \[ q=\delta u+w=\delta u. \] 加热意味着 \(q&gt;0\)，所以 \(\delta u&gt;0\)，内能应 增加 ；温度升高，由 \(pv=\nu rt\)，体积不变时压强升高。前半句“内能减少”把方向说反了。 易错点： 等体过程 \(w=0\)，吸收的热全部变成内能；压强升高与内能增加是配套发生的。">
+<article class="q-card" id="q-judge-4" data-id="judge-4" data-type="judge" data-num="4" data-search="判断题 判 04 4 热力学 等体过程  在理想气体等体积加热时，内能减少，同时压强升高。该过程是可以发生的。 等体积加热，体积不变，气体不做功（\(w=0\)），由热力学第一定律 \[ q=\delta u+w=\delta u. \] 加热意味着 \(q&gt;0\)，所以 \(\delta u&gt;0\)，内能应 增加 ；温度升高，由 \(pv=\nu rt\)，体积不变时压强升高。前半句“内能减少”把方向说反了。 易错点： 等体过程 \(w=0\)，吸收的热全部变成内能；压强升高与内能增加是配套发生的。">
   <div class="q-head">
     <div class="q-label"><span class="q-no">判 04</span><span class="q-type">判断题</span></div>
     <div class="q-tags"><span class="qt">热力学</span><span class="qt">等体过程</span></div>
@@ -835,6 +977,15 @@ p=\frac{2}{3}n\bar{\varepsilon}_k,\qquad \bar{\varepsilon}_k=\frac{3}{2}kT.
     <div class="q-prompt">
       <div class="pane-label">题目</div>
       <p>在理想气体等体积加热时，内能减少，同时压强升高。该过程是可以发生的。</p>
+      
+      <div class="quiz-ui" data-quiz-ui="judge">
+        <div class="quiz-ui-label">自测作答 · 点选你的判断</div>
+        <div class="quiz-opts">
+          <button class="quiz-opt judge-opt" type="button" data-val="true">√ 正确</button>
+          <button class="quiz-opt judge-opt" type="button" data-val="false">× 错误</button>
+        </div>
+      </div>
+      <div class="quiz-feedback" hidden></div>
     </div>
     <div class="q-answer">
       <div class="pane-label">答案与解析</div>
@@ -846,11 +997,11 @@ Q=\Delta U+W=\Delta U.
 <p>加热意味着 \(Q>0\)，所以 \(\Delta U>0\)，内能应<strong>增加</strong>；温度升高，由 \(pV=\nu RT\)，体积不变时压强升高。前半句“内能减少”把方向说反了。</p>
 <div class="trap"><b>易错点：</b>等体过程 \(W=0\)，吸收的热全部变成内能；压强升高与内能增加是配套发生的。</div></div>
     </div>
-    <button class="reveal-btn" type="button"><span>先想 10 秒</span> 点开解析 ↓</button>
+    <button class="reveal-btn" type="button"><span>先想 10 秒，点开解析 ↓</span></button>
   </div>
 </article>
 
-<article class="q-card" id="q-judge-5" data-id="judge-5" data-type="judge" data-search="判断题 判 05 5 热力学 热力学第二定律  由热力学第二定律，可以得到下列结论： 不可能从单一热源吸收热量，使之全部变为有用的功。 热量不可能从温度低的物体传到温度高的物体。 功可以完全变为热量，而热量不能完全变为功。 一切热机的效率都只能够小于 1。 整句判错：只有（4）成立。 前三条都少了关键前提。 （1）× ：应补上“ 在不产生其他影响的情况下 ”。理想气体等温膨胀时，就可以从单一热源吸热并把它全部变成功，但气体体积变大了，系统没有回到初态。 （2）× ：应补上“ 不发生其他变化 ”。冰箱、空调消耗电能，可以把热量从低温处搬到高温处。 （3）× ：等温膨胀可以把热量全部变成功；错误的是“循环地、无其他影响地”全部变成功。 （4）√ ：热机工作于两个热源之间，\(t_2&gt;0\)，效率 \(\eta=1-t_2/t_1\lt 1\)。 易错点： 热力学第二定律的表述题，十有八九在考“是否循环”“是否无其他影响”。看到绝对化的“不可能”“不能完全”要警惕。">
+<article class="q-card" id="q-judge-5" data-id="judge-5" data-type="judge" data-num="5" data-search="判断题 判 05 5 热力学 热力学第二定律  由热力学第二定律，可以得到下列结论： 不可能从单一热源吸收热量，使之全部变为有用的功。 热量不可能从温度低的物体传到温度高的物体。 功可以完全变为热量，而热量不能完全变为功。 一切热机的效率都只能够小于 1。 整句判错：只有（4）成立。 前三条都少了关键前提。 （1）× ：应补上“ 在不产生其他影响的情况下 ”。理想气体等温膨胀时，就可以从单一热源吸热并把它全部变成功，但气体体积变大了，系统没有回到初态。 （2）× ：应补上“ 不发生其他变化 ”。冰箱、空调消耗电能，可以把热量从低温处搬到高温处。 （3）× ：等温膨胀可以把热量全部变成功；错误的是“循环地、无其他影响地”全部变成功。 （4）√ ：热机工作于两个热源之间，\(t_2&gt;0\)，效率 \(\eta=1-t_2/t_1\lt 1\)。 易错点： 热力学第二定律的表述题，十有八九在考“是否循环”“是否无其他影响”。看到绝对化的“不可能”“不能完全”要警惕。">
   <div class="q-head">
     <div class="q-label"><span class="q-no">判 05</span><span class="q-type">判断题</span></div>
     <div class="q-tags"><span class="qt">热力学</span><span class="qt">热力学第二定律</span></div>
@@ -868,6 +1019,15 @@ Q=\Delta U+W=\Delta U.
 <li>功可以完全变为热量，而热量不能完全变为功。</li>
 <li>一切热机的效率都只能够小于 1。</li>
 </ol>
+      
+      <div class="quiz-ui" data-quiz-ui="judge">
+        <div class="quiz-ui-label">自测作答 · 点选你的判断</div>
+        <div class="quiz-opts">
+          <button class="quiz-opt judge-opt" type="button" data-val="true">√ 正确</button>
+          <button class="quiz-opt judge-opt" type="button" data-val="false">× 错误</button>
+        </div>
+      </div>
+      <div class="quiz-feedback" hidden></div>
     </div>
     <div class="q-answer">
       <div class="pane-label">答案与解析</div>
@@ -881,11 +1041,11 @@ Q=\Delta U+W=\Delta U.
 </ul>
 <div class="trap"><b>易错点：</b>热力学第二定律的表述题，十有八九在考“是否循环”“是否无其他影响”。看到绝对化的“不可能”“不能完全”要警惕。</div></div>
     </div>
-    <button class="reveal-btn" type="button"><span>先想 10 秒</span> 点开解析 ↓</button>
+    <button class="reveal-btn" type="button"><span>先想 10 秒，点开解析 ↓</span></button>
   </div>
 </article>
 
-<article class="q-card" id="q-judge-6" data-id="judge-6" data-type="judge" data-search="判断题 判 06 6 机械振动 旋转矢量  一简谐振动的旋转矢量图如图所示，振幅矢量长 \(2\ \mathrm{cm}\)，则该简谐振动的初相为 \(\pi\)。 原卷图：旋转矢量图（振幅矢量长 2 cm） 旋转矢量法中，\(t=0\) 时刻矢量与 \(x\) 轴正方向的夹角就是初相 \(\varphi_0\)。图中 \(t=0\) 的矢量在第一象限，与 \(x\) 轴夹角为 \(\frac{\pi}{4}\)，所以初相是 \[ \varphi_0=\frac{\pi}{4}, \] 而不是 \(\pi\)。经过时间 \(t\)，矢量逆时针转过 \(\pi t\)，到达图中 \(t=t\) 的位置（与 \(x\) 轴夹角为 \(\frac{3\pi}{4}\)）。 易错点： 初相看 \(t=0\) 时的矢量，不看振幅大小；振幅 \(2\ \mathrm{cm}\) 与初相无关。">
+<article class="q-card" id="q-judge-6" data-id="judge-6" data-type="judge" data-num="6" data-search="判断题 判 06 6 机械振动 旋转矢量  一简谐振动的旋转矢量图如图所示，振幅矢量长 \(2\ \mathrm{cm}\)，则该简谐振动的初相为 \(\pi\)。 原卷图：旋转矢量图（振幅矢量长 2 cm） 旋转矢量法中，\(t=0\) 时刻矢量与 \(x\) 轴正方向的夹角就是初相 \(\varphi_0\)。图中 \(t=0\) 的矢量在第一象限，与 \(x\) 轴夹角为 \(\frac{\pi}{4}\)，所以初相是 \[ \varphi_0=\frac{\pi}{4}, \] 而不是 \(\pi\)。经过时间 \(t\)，矢量逆时针转过 \(\pi t\)，到达图中 \(t=t\) 的位置（与 \(x\) 轴夹角为 \(\frac{3\pi}{4}\)）。 易错点： 初相看 \(t=0\) 时的矢量，不看振幅大小；振幅 \(2\ \mathrm{cm}\) 与初相无关。">
   <div class="q-head">
     <div class="q-label"><span class="q-no">判 06</span><span class="q-type">判断题</span></div>
     <div class="q-tags"><span class="qt">机械振动</span><span class="qt">旋转矢量</span></div>
@@ -902,6 +1062,15 @@ Q=\Delta U+W=\Delta U.
 <img src="assets/judge-6-original.png" width="901" height="694" loading="lazy" alt="原卷判断6旋转矢量图：t=0 时矢量与 x 轴夹角为 π/4，经时间 t 逆时针转过 πt">
 <figcaption>原卷图：旋转矢量图（振幅矢量长 2 cm）</figcaption>
 </figure>
+      
+      <div class="quiz-ui" data-quiz-ui="judge">
+        <div class="quiz-ui-label">自测作答 · 点选你的判断</div>
+        <div class="quiz-opts">
+          <button class="quiz-opt judge-opt" type="button" data-val="true">√ 正确</button>
+          <button class="quiz-opt judge-opt" type="button" data-val="false">× 错误</button>
+        </div>
+      </div>
+      <div class="quiz-feedback" hidden></div>
     </div>
     <div class="q-answer">
       <div class="pane-label">答案与解析</div>
@@ -913,11 +1082,11 @@ Q=\Delta U+W=\Delta U.
 <p>而不是 \(\pi\)。经过时间 \(t\)，矢量逆时针转过 \(\pi t\)，到达图中 \(t=t\) 的位置（与 \(x\) 轴夹角为 \(\frac{3\pi}{4}\)）。</p>
 <div class="trap"><b>易错点：</b>初相看 \(t=0\) 时的矢量，不看振幅大小；振幅 \(2\ \mathrm{cm}\) 与初相无关。</div></div>
     </div>
-    <button class="reveal-btn" type="button"><span>先想 10 秒</span> 点开解析 ↓</button>
+    <button class="reveal-btn" type="button"><span>先想 10 秒，点开解析 ↓</span></button>
   </div>
 </article>
 
-<article class="q-card" id="q-judge-7" data-id="judge-7" data-type="judge" data-search="判断题 判 07 7 机械振动 旋转矢量 简谐运动  一质点作简谐振动，周期为 \(t\)。当它由平衡位置向 \(x\) 轴正方向运动时，用旋转矢量法求得其由平衡位置到二分之一最大位移这段路程所需要的最短时间为 \(t/6\)。 设 \(x=a\cos(\omega t+\varphi_0)\)。平衡位置且向 \(+x\) 运动，对应旋转矢量在 \(-y\) 方向，初相为 \(-\frac{\pi}{2}\)。到达 \(x=\frac{a}{2}\) 且仍向 \(+x\) 运动时，对应相位为 \(-\frac{\pi}{3}\)。 这段时间内矢量转过 \[ \delta\varphi=-\frac{\pi}{3}-\left(-\frac{\pi}{2}\right)=\frac{\pi}{6}. \qquad t=\frac{\delta\varphi}{\omega}=\frac{\pi/6}{2\pi/t}=\frac{t}{12}. \] 所以最短时间是 \(t/12\)，不是 \(t/6\)。也可记：从 \(x=0\) 到 \(x=a/2\)，相当于 \(\sin\omega t=\frac12\)，即 \(\omega t=\frac{\pi}{6}\)。 易错点： 从平衡位置到最大位移四分之一周期；到一半位移不是一半时间，而是 \(t/12\)。">
+<article class="q-card" id="q-judge-7" data-id="judge-7" data-type="judge" data-num="7" data-search="判断题 判 07 7 机械振动 旋转矢量 简谐运动  一质点作简谐振动，周期为 \(t\)。当它由平衡位置向 \(x\) 轴正方向运动时，用旋转矢量法求得其由平衡位置到二分之一最大位移这段路程所需要的最短时间为 \(t/6\)。 设 \(x=a\cos(\omega t+\varphi_0)\)。平衡位置且向 \(+x\) 运动，对应旋转矢量在 \(-y\) 方向，初相为 \(-\frac{\pi}{2}\)。到达 \(x=\frac{a}{2}\) 且仍向 \(+x\) 运动时，对应相位为 \(-\frac{\pi}{3}\)。 这段时间内矢量转过 \[ \delta\varphi=-\frac{\pi}{3}-\left(-\frac{\pi}{2}\right)=\frac{\pi}{6}. \qquad t=\frac{\delta\varphi}{\omega}=\frac{\pi/6}{2\pi/t}=\frac{t}{12}. \] 所以最短时间是 \(t/12\)，不是 \(t/6\)。也可记：从 \(x=0\) 到 \(x=a/2\)，相当于 \(\sin\omega t=\frac12\)，即 \(\omega t=\frac{\pi}{6}\)。 易错点： 从平衡位置到最大位移四分之一周期；到一半位移不是一半时间，而是 \(t/12\)。">
   <div class="q-head">
     <div class="q-label"><span class="q-no">判 07</span><span class="q-type">判断题</span></div>
     <div class="q-tags"><span class="qt">机械振动</span><span class="qt">旋转矢量</span><span class="qt">简谐运动</span></div>
@@ -929,6 +1098,15 @@ Q=\Delta U+W=\Delta U.
     <div class="q-prompt">
       <div class="pane-label">题目</div>
       <p>一质点作简谐振动，周期为 \(T\)。当它由平衡位置向 \(x\) 轴正方向运动时，用旋转矢量法求得其由平衡位置到二分之一最大位移这段路程所需要的最短时间为 \(T/6\)。</p>
+      
+      <div class="quiz-ui" data-quiz-ui="judge">
+        <div class="quiz-ui-label">自测作答 · 点选你的判断</div>
+        <div class="quiz-opts">
+          <button class="quiz-opt judge-opt" type="button" data-val="true">√ 正确</button>
+          <button class="quiz-opt judge-opt" type="button" data-val="false">× 错误</button>
+        </div>
+      </div>
+      <div class="quiz-feedback" hidden></div>
     </div>
     <div class="q-answer">
       <div class="pane-label">答案与解析</div>
@@ -943,11 +1121,11 @@ t=\frac{\Delta\varphi}{\omega}=\frac{\pi/6}{2\pi/T}=\frac{T}{12}.
 <p>所以最短时间是 \(T/12\)，不是 \(T/6\)。也可记：从 \(x=0\) 到 \(x=A/2\)，相当于 \(\sin\omega t=\frac12\)，即 \(\omega t=\frac{\pi}{6}\)。</p>
 <div class="trap"><b>易错点：</b>从平衡位置到最大位移四分之一周期；到一半位移不是一半时间，而是 \(T/12\)。</div></div>
     </div>
-    <button class="reveal-btn" type="button"><span>先想 10 秒</span> 点开解析 ↓</button>
+    <button class="reveal-btn" type="button"><span>先想 10 秒，点开解析 ↓</span></button>
   </div>
 </article>
 
-<article class="q-card" id="q-judge-8" data-id="judge-8" data-type="judge" data-search="判断题 判 08 8 机械振动 振动合成  一个质点同时参与两个在同一直线上的简谐振动，其表达式分别为 \[ x_1=4\times10^{-2}\cos\left(2t+\frac{\pi}{6}\right),\qquad x_2=3\times10^{-2}\cos\left(2t-\frac{5\pi}{6}\right)\quad(\mathrm{si}) \] 则其合成振动的振幅为 \(1\times10^{-2}\ \mathrm{m}\)，初相为 \(\pi/6\)。 两个振动频率相同、方向相同，可以合成。先看相位差： \[ \delta\varphi=\frac{\pi}{6}-\left(-\frac{5\pi}{6}\right)=\pi. \] 相位差为 \(\pi\)，说明两者 反相 。注意 \[ x_2=3\times10^{-2}\cos\left(2t+\frac{\pi}{6}-\pi\right) =-3\times10^{-2}\cos\left(2t+\frac{\pi}{6}\right). \] 所以 \[ x=x_1+x_2=(4-3)\times10^{-2}\cos\left(2t+\frac{\pi}{6}\right) =1\times10^{-2}\cos\left(2t+\frac{\pi}{6}\right). \] 振幅 \(a=1\times10^{-2}\ \mathrm{m}\)，初相为 \(\pi/6\)，与题述一致。 易错点： 反相时振幅相减，合成初相取 振幅较大者 的初相；不能把 \(4\) 和 \(3\) 直接相加得到 \(7\)。">
+<article class="q-card" id="q-judge-8" data-id="judge-8" data-type="judge" data-num="8" data-search="判断题 判 08 8 机械振动 振动合成  一个质点同时参与两个在同一直线上的简谐振动，其表达式分别为 \[ x_1=4\times10^{-2}\cos\left(2t+\frac{\pi}{6}\right),\qquad x_2=3\times10^{-2}\cos\left(2t-\frac{5\pi}{6}\right)\quad(\mathrm{si}) \] 则其合成振动的振幅为 \(1\times10^{-2}\ \mathrm{m}\)，初相为 \(\pi/6\)。 两个振动频率相同、方向相同，可以合成。先看相位差： \[ \delta\varphi=\frac{\pi}{6}-\left(-\frac{5\pi}{6}\right)=\pi. \] 相位差为 \(\pi\)，说明两者 反相 。注意 \[ x_2=3\times10^{-2}\cos\left(2t+\frac{\pi}{6}-\pi\right) =-3\times10^{-2}\cos\left(2t+\frac{\pi}{6}\right). \] 所以 \[ x=x_1+x_2=(4-3)\times10^{-2}\cos\left(2t+\frac{\pi}{6}\right) =1\times10^{-2}\cos\left(2t+\frac{\pi}{6}\right). \] 振幅 \(a=1\times10^{-2}\ \mathrm{m}\)，初相为 \(\pi/6\)，与题述一致。 易错点： 反相时振幅相减，合成初相取 振幅较大者 的初相；不能把 \(4\) 和 \(3\) 直接相加得到 \(7\)。">
   <div class="q-head">
     <div class="q-label"><span class="q-no">判 08</span><span class="q-type">判断题</span></div>
     <div class="q-tags"><span class="qt">机械振动</span><span class="qt">振动合成</span></div>
@@ -964,6 +1142,15 @@ x_1=4\times10^{-2}\cos\left(2t+\frac{\pi}{6}\right),\qquad
 x_2=3\times10^{-2}\cos\left(2t-\frac{5\pi}{6}\right)\quad(\mathrm{SI})
 \]</div>
 <p>则其合成振动的振幅为 \(1\times10^{-2}\ \mathrm{m}\)，初相为 \(\pi/6\)。</p>
+      
+      <div class="quiz-ui" data-quiz-ui="judge">
+        <div class="quiz-ui-label">自测作答 · 点选你的判断</div>
+        <div class="quiz-opts">
+          <button class="quiz-opt judge-opt" type="button" data-val="true">√ 正确</button>
+          <button class="quiz-opt judge-opt" type="button" data-val="false">× 错误</button>
+        </div>
+      </div>
+      <div class="quiz-feedback" hidden></div>
     </div>
     <div class="q-answer">
       <div class="pane-label">答案与解析</div>
@@ -985,11 +1172,11 @@ x=x_1+x_2=(4-3)\times10^{-2}\cos\left(2t+\frac{\pi}{6}\right)
 <p>振幅 \(A=1\times10^{-2}\ \mathrm{m}\)，初相为 \(\pi/6\)，与题述一致。</p>
 <div class="trap"><b>易错点：</b>反相时振幅相减，合成初相取<strong>振幅较大者</strong>的初相；不能把 \(4\) 和 \(3\) 直接相加得到 \(7\)。</div></div>
     </div>
-    <button class="reveal-btn" type="button"><span>先想 10 秒</span> 点开解析 ↓</button>
+    <button class="reveal-btn" type="button"><span>先想 10 秒，点开解析 ↓</span></button>
   </div>
 </article>
 
-<article class="q-card" id="q-judge-9" data-id="judge-9" data-type="judge" data-search="判断题 判 09 9 机械波 波动方程  已知一平面简谐波的表达式为 \(y=a\cos(at-bx)\)（\(a,b\) 为正值常量），则波的角频率为 \(a\)；波的频率为 \(2\pi a\)；波的传播速度为 \(b/a\)；波长为 \(2\pi b\)；波的周期为 \(2\pi a\)。 把 \(y=a\cos(at-bx)\) 与标准形式 \(y=a\cos(\omega t-kx+\varphi_0)\) 对照： \[ \omega=a,\qquad k=b. \] 于是： 角频率 \(\omega=a\)：√ 频率 \(\nu=\dfrac{\omega}{2\pi}=\dfrac{a}{2\pi}\)，不是 \(2\pi a\)：× 波速 \(u=\dfrac{\omega}{k}=\dfrac{a}{b}\)，不是 \(b/a\)：× 波长 \(\lambda=\dfrac{2\pi}{k}=\dfrac{2\pi}{b}\)：√ 周期 \(t=\dfrac{2\pi}{\omega}=\dfrac{2\pi}{a}\)：√ 因为其中两条错误，整句判错。 易错点： 记住“\(\omega\) 对 \(t\) 的系数，\(k\) 对 \(x\) 的系数，波速 \(u=\omega/k\)”；别把 \(k\) 和波速混在一起。">
+<article class="q-card" id="q-judge-9" data-id="judge-9" data-type="judge" data-num="9" data-search="判断题 判 09 9 机械波 波动方程  已知一平面简谐波的表达式为 \(y=a\cos(at-bx)\)（\(a,b\) 为正值常量），则波的角频率为 \(a\)；波的频率为 \(2\pi a\)；波的传播速度为 \(b/a\)；波长为 \(2\pi b\)；波的周期为 \(2\pi a\)。 把 \(y=a\cos(at-bx)\) 与标准形式 \(y=a\cos(\omega t-kx+\varphi_0)\) 对照： \[ \omega=a,\qquad k=b. \] 于是： 角频率 \(\omega=a\)：√ 频率 \(\nu=\dfrac{\omega}{2\pi}=\dfrac{a}{2\pi}\)，不是 \(2\pi a\)：× 波速 \(u=\dfrac{\omega}{k}=\dfrac{a}{b}\)，不是 \(b/a\)：× 波长 \(\lambda=\dfrac{2\pi}{k}=\dfrac{2\pi}{b}\)：√ 周期 \(t=\dfrac{2\pi}{\omega}=\dfrac{2\pi}{a}\)：√ 因为其中两条错误，整句判错。 易错点： 记住“\(\omega\) 对 \(t\) 的系数，\(k\) 对 \(x\) 的系数，波速 \(u=\omega/k\)”；别把 \(k\) 和波速混在一起。">
   <div class="q-head">
     <div class="q-label"><span class="q-no">判 09</span><span class="q-type">判断题</span></div>
     <div class="q-tags"><span class="qt">机械波</span><span class="qt">波动方程</span></div>
@@ -1001,6 +1188,15 @@ x=x_1+x_2=(4-3)\times10^{-2}\cos\left(2t+\frac{\pi}{6}\right)
     <div class="q-prompt">
       <div class="pane-label">题目</div>
       <p>已知一平面简谐波的表达式为 \(y=A\cos(at-bx)\)（\(a,b\) 为正值常量），则波的角频率为 \(a\)；波的频率为 \(2\pi a\)；波的传播速度为 \(b/a\)；波长为 \(2\pi b\)；波的周期为 \(2\pi a\)。</p>
+      
+      <div class="quiz-ui" data-quiz-ui="judge">
+        <div class="quiz-ui-label">自测作答 · 点选你的判断</div>
+        <div class="quiz-opts">
+          <button class="quiz-opt judge-opt" type="button" data-val="true">√ 正确</button>
+          <button class="quiz-opt judge-opt" type="button" data-val="false">× 错误</button>
+        </div>
+      </div>
+      <div class="quiz-feedback" hidden></div>
     </div>
     <div class="q-answer">
       <div class="pane-label">答案与解析</div>
@@ -1020,11 +1216,11 @@ x=x_1+x_2=(4-3)\times10^{-2}\cos\left(2t+\frac{\pi}{6}\right)
 <p>因为其中两条错误，整句判错。</p>
 <div class="trap"><b>易错点：</b>记住“\(\omega\) 对 \(t\) 的系数，\(k\) 对 \(x\) 的系数，波速 \(u=\omega/k\)”；别把 \(k\) 和波速混在一起。</div></div>
     </div>
-    <button class="reveal-btn" type="button"><span>先想 10 秒</span> 点开解析 ↓</button>
+    <button class="reveal-btn" type="button"><span>先想 10 秒，点开解析 ↓</span></button>
   </div>
 </article>
 
-<article class="q-card" id="q-judge-10" data-id="judge-10" data-type="judge" data-search="判断题 判 10 10 机械波 波的干涉  如图所示，两列波长为 \(\lambda\) 的相干波在 \(p\) 点相遇。波在 \(s_1\) 点振动的初相是 \(\varphi_1\)，\(s_1\) 到 \(p\) 点的距离是 \(r_1\)；波在 \(s_2\) 点的初相是 \(\varphi_2\)，\(s_2\) 到 \(p\) 点的距离是 \(r_2\)。以 \(k\) 代表零或正、负整数，则 \(p\) 点是干涉极大的条件为 \(\varphi_1=\varphi_2\)。 图 3 两列相干波在 p 点相遇 两列波到达 \(p\) 点时的相位差为 \[ \delta\varphi=(\varphi_2-\varphi_1)-\frac{2\pi}{\lambda}(r_2-r_1). \] 干涉极大的条件是 \(\delta\varphi=2k\pi\)，即 \[ (\varphi_2-\varphi_1)-\frac{2\pi}{\lambda}(r_2-r_1)=2k\pi. \] 即使两波源初相相同（\(\varphi_1=\varphi_2\)），也只能得到 \(r_2-r_1=m\lambda\)（波程差为波长整数倍），并不是任意 \(r_1,r_2\) 都干涉极大。所以“\(\varphi_1=\varphi_2\)”只是条件的一部分。 易错点： 干涉极大看的是到达 \(p\) 点的 总相位差 ，由“初相差”和“波程差”两部分共同决定。">
+<article class="q-card" id="q-judge-10" data-id="judge-10" data-type="judge" data-num="10" data-search="判断题 判 10 10 机械波 波的干涉  如图所示，两列波长为 \(\lambda\) 的相干波在 \(p\) 点相遇。波在 \(s_1\) 点振动的初相是 \(\varphi_1\)，\(s_1\) 到 \(p\) 点的距离是 \(r_1\)；波在 \(s_2\) 点的初相是 \(\varphi_2\)，\(s_2\) 到 \(p\) 点的距离是 \(r_2\)。以 \(k\) 代表零或正、负整数，则 \(p\) 点是干涉极大的条件为 \(\varphi_1=\varphi_2\)。 图 3 两列相干波在 p 点相遇 两列波到达 \(p\) 点时的相位差为 \[ \delta\varphi=(\varphi_2-\varphi_1)-\frac{2\pi}{\lambda}(r_2-r_1). \] 干涉极大的条件是 \(\delta\varphi=2k\pi\)，即 \[ (\varphi_2-\varphi_1)-\frac{2\pi}{\lambda}(r_2-r_1)=2k\pi. \] 即使两波源初相相同（\(\varphi_1=\varphi_2\)），也只能得到 \(r_2-r_1=m\lambda\)（波程差为波长整数倍），并不是任意 \(r_1,r_2\) 都干涉极大。所以“\(\varphi_1=\varphi_2\)”只是条件的一部分。 易错点： 干涉极大看的是到达 \(p\) 点的 总相位差 ，由“初相差”和“波程差”两部分共同决定。">
   <div class="q-head">
     <div class="q-label"><span class="q-no">判 10</span><span class="q-type">判断题</span></div>
     <div class="q-tags"><span class="qt">机械波</span><span class="qt">波的干涉</span></div>
@@ -1052,6 +1248,15 @@ x=x_1+x_2=(4-3)\times10^{-2}\cos\left(2t+\frac{\pi}{6}\right)
 </svg>
 <figcaption>图 3　两列相干波在 P 点相遇</figcaption>
 </figure>
+      
+      <div class="quiz-ui" data-quiz-ui="judge">
+        <div class="quiz-ui-label">自测作答 · 点选你的判断</div>
+        <div class="quiz-opts">
+          <button class="quiz-opt judge-opt" type="button" data-val="true">√ 正确</button>
+          <button class="quiz-opt judge-opt" type="button" data-val="false">× 错误</button>
+        </div>
+      </div>
+      <div class="quiz-feedback" hidden></div>
     </div>
     <div class="q-answer">
       <div class="pane-label">答案与解析</div>
@@ -1067,11 +1272,11 @@ x=x_1+x_2=(4-3)\times10^{-2}\cos\left(2t+\frac{\pi}{6}\right)
 <p>即使两波源初相相同（\(\varphi_1=\varphi_2\)），也只能得到 \(r_2-r_1=m\lambda\)（波程差为波长整数倍），并不是任意 \(r_1,r_2\) 都干涉极大。所以“\(\varphi_1=\varphi_2\)”只是条件的一部分。</p>
 <div class="trap"><b>易错点：</b>干涉极大看的是到达 \(P\) 点的<strong>总相位差</strong>，由“初相差”和“波程差”两部分共同决定。</div></div>
     </div>
-    <button class="reveal-btn" type="button"><span>先想 10 秒</span> 点开解析 ↓</button>
+    <button class="reveal-btn" type="button"><span>先想 10 秒，点开解析 ↓</span></button>
   </div>
 </article>
 
-<article class="q-card" id="q-judge-11" data-id="judge-11" data-type="judge" data-search="判断题 判 11 11 机械波 光的干涉 相干条件  相干光满足的条件就是光波长相同。 两束光相干，需要满足三个条件： 频率相同 （同色光）； 振动方向相同 （偏振方向一致）； 相位差恒定 （不随时间随机变化）。 “波长相同”只保证了频率相同，还缺少偏振方向和相位差恒定的要求；普通两个独立光源即使颜色相同，相位差也会随机变化，不能形成稳定干涉条纹。 易错点： 相干条件背成“同频率、同偏振、恒相差”，只写波长相同不完整。">
+<article class="q-card" id="q-judge-11" data-id="judge-11" data-type="judge" data-num="11" data-search="判断题 判 11 11 机械波 光的干涉 相干条件  相干光满足的条件就是光波长相同。 两束光相干，需要满足三个条件： 频率相同 （同色光）； 振动方向相同 （偏振方向一致）； 相位差恒定 （不随时间随机变化）。 “波长相同”只保证了频率相同，还缺少偏振方向和相位差恒定的要求；普通两个独立光源即使颜色相同，相位差也会随机变化，不能形成稳定干涉条纹。 易错点： 相干条件背成“同频率、同偏振、恒相差”，只写波长相同不完整。">
   <div class="q-head">
     <div class="q-label"><span class="q-no">判 11</span><span class="q-type">判断题</span></div>
     <div class="q-tags"><span class="qt">机械波</span><span class="qt">光的干涉</span><span class="qt">相干条件</span></div>
@@ -1083,6 +1288,15 @@ x=x_1+x_2=(4-3)\times10^{-2}\cos\left(2t+\frac{\pi}{6}\right)
     <div class="q-prompt">
       <div class="pane-label">题目</div>
       <p>相干光满足的条件就是光波长相同。</p>
+      
+      <div class="quiz-ui" data-quiz-ui="judge">
+        <div class="quiz-ui-label">自测作答 · 点选你的判断</div>
+        <div class="quiz-opts">
+          <button class="quiz-opt judge-opt" type="button" data-val="true">√ 正确</button>
+          <button class="quiz-opt judge-opt" type="button" data-val="false">× 错误</button>
+        </div>
+      </div>
+      <div class="quiz-feedback" hidden></div>
     </div>
     <div class="q-answer">
       <div class="pane-label">答案与解析</div>
@@ -1096,11 +1310,11 @@ x=x_1+x_2=(4-3)\times10^{-2}\cos\left(2t+\frac{\pi}{6}\right)
 <p>“波长相同”只保证了频率相同，还缺少偏振方向和相位差恒定的要求；普通两个独立光源即使颜色相同，相位差也会随机变化，不能形成稳定干涉条纹。</p>
 <div class="trap"><b>易错点：</b>相干条件背成“同频率、同偏振、恒相差”，只写波长相同不完整。</div></div>
     </div>
-    <button class="reveal-btn" type="button"><span>先想 10 秒</span> 点开解析 ↓</button>
+    <button class="reveal-btn" type="button"><span>先想 10 秒，点开解析 ↓</span></button>
   </div>
 </article>
 
-<article class="q-card" id="q-judge-12" data-id="judge-12" data-type="judge" data-search="判断题 判 12 12 波动光学 双缝干涉  把双缝干涉实验装置放在折射率为 \(n\) 的媒质中，双缝到观察屏的距离为 \(d\)，两缝之间的距离为 \(d\)（\(d\ll d\)），入射光在真空中的波长为 \(\lambda\)，则屏上干涉条纹中相邻明纹的间距和相邻暗纹的间距相等，都等于 \(d\lambda/d\)。 光进入折射率为 \(n\) 的媒质后，频率不变、波速变为 \(c/n\)，波长变为 \[ \lambda&#x27;=\frac{\lambda}{n}. \] 双缝干涉的条纹间距要用 媒质中的波长 ： \[ \delta x=\frac{d\lambda&#x27;}{d}=\frac{d\lambda}{nd}. \] 相邻明纹和相邻暗纹的间距确实相等，但都等于 \(\dfrac{d\lambda}{nd}\)，不是 \(\dfrac{d\lambda}{d}\)（后者是真空中的结果）。 易错点： 题目给的是“真空中的波长 \(\lambda\)”，在媒质中一定要先除以 \(n\)。">
+<article class="q-card" id="q-judge-12" data-id="judge-12" data-type="judge" data-num="12" data-search="判断题 判 12 12 波动光学 双缝干涉  把双缝干涉实验装置放在折射率为 \(n\) 的媒质中，双缝到观察屏的距离为 \(d\)，两缝之间的距离为 \(d\)（\(d\ll d\)），入射光在真空中的波长为 \(\lambda\)，则屏上干涉条纹中相邻明纹的间距和相邻暗纹的间距相等，都等于 \(d\lambda/d\)。 光进入折射率为 \(n\) 的媒质后，频率不变、波速变为 \(c/n\)，波长变为 \[ \lambda&#x27;=\frac{\lambda}{n}. \] 双缝干涉的条纹间距要用 媒质中的波长 ： \[ \delta x=\frac{d\lambda&#x27;}{d}=\frac{d\lambda}{nd}. \] 相邻明纹和相邻暗纹的间距确实相等，但都等于 \(\dfrac{d\lambda}{nd}\)，不是 \(\dfrac{d\lambda}{d}\)（后者是真空中的结果）。 易错点： 题目给的是“真空中的波长 \(\lambda\)”，在媒质中一定要先除以 \(n\)。">
   <div class="q-head">
     <div class="q-label"><span class="q-no">判 12</span><span class="q-type">判断题</span></div>
     <div class="q-tags"><span class="qt">波动光学</span><span class="qt">双缝干涉</span></div>
@@ -1112,6 +1326,15 @@ x=x_1+x_2=(4-3)\times10^{-2}\cos\left(2t+\frac{\pi}{6}\right)
     <div class="q-prompt">
       <div class="pane-label">题目</div>
       <p>把双缝干涉实验装置放在折射率为 \(n\) 的媒质中，双缝到观察屏的距离为 \(D\)，两缝之间的距离为 \(d\)（\(d\ll D\)），入射光在真空中的波长为 \(\lambda\)，则屏上干涉条纹中相邻明纹的间距和相邻暗纹的间距相等，都等于 \(D\lambda/d\)。</p>
+      
+      <div class="quiz-ui" data-quiz-ui="judge">
+        <div class="quiz-ui-label">自测作答 · 点选你的判断</div>
+        <div class="quiz-opts">
+          <button class="quiz-opt judge-opt" type="button" data-val="true">√ 正确</button>
+          <button class="quiz-opt judge-opt" type="button" data-val="false">× 错误</button>
+        </div>
+      </div>
+      <div class="quiz-feedback" hidden></div>
     </div>
     <div class="q-answer">
       <div class="pane-label">答案与解析</div>
@@ -1127,11 +1350,11 @@ x=x_1+x_2=(4-3)\times10^{-2}\cos\left(2t+\frac{\pi}{6}\right)
 <p>相邻明纹和相邻暗纹的间距确实相等，但都等于 \(\dfrac{D\lambda}{nd}\)，不是 \(\dfrac{D\lambda}{d}\)（后者是真空中的结果）。</p>
 <div class="trap"><b>易错点：</b>题目给的是“真空中的波长 \(\lambda\)”，在媒质中一定要先除以 \(n\)。</div></div>
     </div>
-    <button class="reveal-btn" type="button"><span>先想 10 秒</span> 点开解析 ↓</button>
+    <button class="reveal-btn" type="button"><span>先想 10 秒，点开解析 ↓</span></button>
   </div>
 </article>
 
-<article class="q-card" id="q-judge-13" data-id="judge-13" data-type="judge" data-search="判断题 判 13 13 波动光学 薄膜干涉 劈尖  两块平玻璃构成空气劈形膜，左边为棱边，用单色平行光垂直入射。若上面的平玻璃慢慢地向上平移，则干涉条纹向棱边平移；若上面的平玻璃以棱边为轴，沿逆时针方向作微小转动，则干涉条纹向棱边靠拢。 空气劈尖的干涉条纹是 等厚条纹 ：同一条纹对应相同的空气膜厚度 \(e\)，相邻条纹间距约为 \[ \delta x\approx\frac{\lambda}{2\alpha}, \] 其中 \(\alpha\) 是劈尖角，棱边在左边。 上玻璃向上平移： 同一 \(x\) 处空气膜变厚。要找回原来那条纹对应的厚度，必须往膜更薄的地方走，即向左边棱边平移，正确。 绕棱边逆时针微转： 右侧抬起，劈尖角 \(\alpha\) 变大，条纹间距 \(\lambda/(2\alpha)\) 变小，各条纹向棱边靠拢，正确。 易错点： “等厚条纹”跟着厚度跑：膜变厚，同一条纹往薄处（棱边）退；劈尖角变大，条纹变密并靠向棱边。">
+<article class="q-card" id="q-judge-13" data-id="judge-13" data-type="judge" data-num="13" data-search="判断题 判 13 13 波动光学 薄膜干涉 劈尖  两块平玻璃构成空气劈形膜，左边为棱边，用单色平行光垂直入射。若上面的平玻璃慢慢地向上平移，则干涉条纹向棱边平移；若上面的平玻璃以棱边为轴，沿逆时针方向作微小转动，则干涉条纹向棱边靠拢。 空气劈尖的干涉条纹是 等厚条纹 ：同一条纹对应相同的空气膜厚度 \(e\)，相邻条纹间距约为 \[ \delta x\approx\frac{\lambda}{2\alpha}, \] 其中 \(\alpha\) 是劈尖角，棱边在左边。 上玻璃向上平移： 同一 \(x\) 处空气膜变厚。要找回原来那条纹对应的厚度，必须往膜更薄的地方走，即向左边棱边平移，正确。 绕棱边逆时针微转： 右侧抬起，劈尖角 \(\alpha\) 变大，条纹间距 \(\lambda/(2\alpha)\) 变小，各条纹向棱边靠拢，正确。 易错点： “等厚条纹”跟着厚度跑：膜变厚，同一条纹往薄处（棱边）退；劈尖角变大，条纹变密并靠向棱边。">
   <div class="q-head">
     <div class="q-label"><span class="q-no">判 13</span><span class="q-type">判断题</span></div>
     <div class="q-tags"><span class="qt">波动光学</span><span class="qt">薄膜干涉</span><span class="qt">劈尖</span></div>
@@ -1143,6 +1366,15 @@ x=x_1+x_2=(4-3)\times10^{-2}\cos\left(2t+\frac{\pi}{6}\right)
     <div class="q-prompt">
       <div class="pane-label">题目</div>
       <p>两块平玻璃构成空气劈形膜，左边为棱边，用单色平行光垂直入射。若上面的平玻璃慢慢地向上平移，则干涉条纹向棱边平移；若上面的平玻璃以棱边为轴，沿逆时针方向作微小转动，则干涉条纹向棱边靠拢。</p>
+      
+      <div class="quiz-ui" data-quiz-ui="judge">
+        <div class="quiz-ui-label">自测作答 · 点选你的判断</div>
+        <div class="quiz-opts">
+          <button class="quiz-opt judge-opt" type="button" data-val="true">√ 正确</button>
+          <button class="quiz-opt judge-opt" type="button" data-val="false">× 错误</button>
+        </div>
+      </div>
+      <div class="quiz-feedback" hidden></div>
     </div>
     <div class="q-answer">
       <div class="pane-label">答案与解析</div>
@@ -1158,11 +1390,11 @@ x=x_1+x_2=(4-3)\times10^{-2}\cos\left(2t+\frac{\pi}{6}\right)
 </ul>
 <div class="trap"><b>易错点：</b>“等厚条纹”跟着厚度跑：膜变厚，同一条纹往薄处（棱边）退；劈尖角变大，条纹变密并靠向棱边。</div></div>
     </div>
-    <button class="reveal-btn" type="button"><span>先想 10 秒</span> 点开解析 ↓</button>
+    <button class="reveal-btn" type="button"><span>先想 10 秒，点开解析 ↓</span></button>
   </div>
 </article>
 
-<article class="q-card" id="q-judge-14" data-id="judge-14" data-type="judge" data-search="判断题 判 14 14 波动光学 单缝衍射  平行单色光垂直入射于单缝上，观察夫琅禾费衍射。若屏上 \(p\) 点处为第二级暗纹，则单缝处波面相应地可划分为 3 个半波带。若将单缝宽度缩小一半，\(p\) 点处将是一级暗纹。 单缝衍射暗纹条件为 \[ a\sin\theta=k\lambda\qquad(k=1,2,3,\cdots). \] 第 \(k\) 级暗纹对应 \(2k\) 个半波带。第二级暗纹（\(k=2\)）应对应 \[ a\sin\theta=2\lambda,\qquad \text{半波带数}=\frac{a\sin\theta}{\lambda/2}=4, \] 不是 3 个。缝宽缩小一半后 \(a&#x27;=a/2\)，有 \(a&#x27;\sin\theta=\lambda\)，此时 \(p\) 点成为第一级暗纹，这一句正确。整句仍判错。 易错点： 第 \(k\) 级暗纹对应 \(2k\) 个半波带；第一级暗纹是 2 个半波带，不是 1 个。">
+<article class="q-card" id="q-judge-14" data-id="judge-14" data-type="judge" data-num="14" data-search="判断题 判 14 14 波动光学 单缝衍射  平行单色光垂直入射于单缝上，观察夫琅禾费衍射。若屏上 \(p\) 点处为第二级暗纹，则单缝处波面相应地可划分为 3 个半波带。若将单缝宽度缩小一半，\(p\) 点处将是一级暗纹。 单缝衍射暗纹条件为 \[ a\sin\theta=k\lambda\qquad(k=1,2,3,\cdots). \] 第 \(k\) 级暗纹对应 \(2k\) 个半波带。第二级暗纹（\(k=2\)）应对应 \[ a\sin\theta=2\lambda,\qquad \text{半波带数}=\frac{a\sin\theta}{\lambda/2}=4, \] 不是 3 个。缝宽缩小一半后 \(a&#x27;=a/2\)，有 \(a&#x27;\sin\theta=\lambda\)，此时 \(p\) 点成为第一级暗纹，这一句正确。整句仍判错。 易错点： 第 \(k\) 级暗纹对应 \(2k\) 个半波带；第一级暗纹是 2 个半波带，不是 1 个。">
   <div class="q-head">
     <div class="q-label"><span class="q-no">判 14</span><span class="q-type">判断题</span></div>
     <div class="q-tags"><span class="qt">波动光学</span><span class="qt">单缝衍射</span></div>
@@ -1174,6 +1406,15 @@ x=x_1+x_2=(4-3)\times10^{-2}\cos\left(2t+\frac{\pi}{6}\right)
     <div class="q-prompt">
       <div class="pane-label">题目</div>
       <p>平行单色光垂直入射于单缝上，观察夫琅禾费衍射。若屏上 \(P\) 点处为第二级暗纹，则单缝处波面相应地可划分为 3 个半波带。若将单缝宽度缩小一半，\(P\) 点处将是一级暗纹。</p>
+      
+      <div class="quiz-ui" data-quiz-ui="judge">
+        <div class="quiz-ui-label">自测作答 · 点选你的判断</div>
+        <div class="quiz-opts">
+          <button class="quiz-opt judge-opt" type="button" data-val="true">√ 正确</button>
+          <button class="quiz-opt judge-opt" type="button" data-val="false">× 错误</button>
+        </div>
+      </div>
+      <div class="quiz-feedback" hidden></div>
     </div>
     <div class="q-answer">
       <div class="pane-label">答案与解析</div>
@@ -1189,11 +1430,11 @@ a\sin\theta=2\lambda,\qquad \text{半波带数}=\frac{a\sin\theta}{\lambda/2}=4,
 <p>不是 3 个。缝宽缩小一半后 \(a'=a/2\)，有 \(a'\sin\theta=\lambda\)，此时 \(P\) 点成为第一级暗纹，这一句正确。整句仍判错。</p>
 <div class="trap"><b>易错点：</b>第 \(k\) 级暗纹对应 \(2k\) 个半波带；第一级暗纹是 2 个半波带，不是 1 个。</div></div>
     </div>
-    <button class="reveal-btn" type="button"><span>先想 10 秒</span> 点开解析 ↓</button>
+    <button class="reveal-btn" type="button"><span>先想 10 秒，点开解析 ↓</span></button>
   </div>
 </article>
 
-<article class="q-card" id="q-judge-15" data-id="judge-15" data-type="judge" data-search="判断题 判 15 15 狭义相对论 光速不变  已知惯性系 \(s&#x27;\) 相对于惯性系 \(s\) 以 \(0.5c\) 的匀速度沿 \(x\) 轴的负方向运动，若从 \(s&#x27;\) 系的坐标原点 \(o&#x27;\) 沿 \(x\) 轴正方向发出一光波，则 \(s\) 系中测得此光波在真空中的波速为 \(0.5c\)。 狭义相对论的光速不变原理指出：在 任何惯性系 中，真空中光速都等于 \(c\)，与光源的运动状态无关。 因此 \(s\) 系测得的光速仍为 \[ u_{\text{光}}=c, \] 不能用伽利略速度叠加算成 \(c-0.5c=0.5c\)。平时低速物体的速度叠加才近似用加减法。 易错点： 题目只要出现“真空中的光速”和惯性系，答案就是 \(c\)；不要被 \(s&#x27;\) 的运动速度带偏。">
+<article class="q-card" id="q-judge-15" data-id="judge-15" data-type="judge" data-num="15" data-search="判断题 判 15 15 狭义相对论 光速不变  已知惯性系 \(s&#x27;\) 相对于惯性系 \(s\) 以 \(0.5c\) 的匀速度沿 \(x\) 轴的负方向运动，若从 \(s&#x27;\) 系的坐标原点 \(o&#x27;\) 沿 \(x\) 轴正方向发出一光波，则 \(s\) 系中测得此光波在真空中的波速为 \(0.5c\)。 狭义相对论的光速不变原理指出：在 任何惯性系 中，真空中光速都等于 \(c\)，与光源的运动状态无关。 因此 \(s\) 系测得的光速仍为 \[ u_{\text{光}}=c, \] 不能用伽利略速度叠加算成 \(c-0.5c=0.5c\)。平时低速物体的速度叠加才近似用加减法。 易错点： 题目只要出现“真空中的光速”和惯性系，答案就是 \(c\)；不要被 \(s&#x27;\) 的运动速度带偏。">
   <div class="q-head">
     <div class="q-label"><span class="q-no">判 15</span><span class="q-type">判断题</span></div>
     <div class="q-tags"><span class="qt">狭义相对论</span><span class="qt">光速不变</span></div>
@@ -1205,6 +1446,15 @@ a\sin\theta=2\lambda,\qquad \text{半波带数}=\frac{a\sin\theta}{\lambda/2}=4,
     <div class="q-prompt">
       <div class="pane-label">题目</div>
       <p>已知惯性系 \(S'\) 相对于惯性系 \(S\) 以 \(0.5c\) 的匀速度沿 \(x\) 轴的负方向运动，若从 \(S'\) 系的坐标原点 \(O'\) 沿 \(x\) 轴正方向发出一光波，则 \(S\) 系中测得此光波在真空中的波速为 \(0.5c\)。</p>
+      
+      <div class="quiz-ui" data-quiz-ui="judge">
+        <div class="quiz-ui-label">自测作答 · 点选你的判断</div>
+        <div class="quiz-opts">
+          <button class="quiz-opt judge-opt" type="button" data-val="true">√ 正确</button>
+          <button class="quiz-opt judge-opt" type="button" data-val="false">× 错误</button>
+        </div>
+      </div>
+      <div class="quiz-feedback" hidden></div>
     </div>
     <div class="q-answer">
       <div class="pane-label">答案与解析</div>
@@ -1217,11 +1467,11 @@ u_{\text{光}}=c,
 <p>不能用伽利略速度叠加算成 \(c-0.5c=0.5c\)。平时低速物体的速度叠加才近似用加减法。</p>
 <div class="trap"><b>易错点：</b>题目只要出现“真空中的光速”和惯性系，答案就是 \(c\)；不要被 \(S'\) 的运动速度带偏。</div></div>
     </div>
-    <button class="reveal-btn" type="button"><span>先想 10 秒</span> 点开解析 ↓</button>
+    <button class="reveal-btn" type="button"><span>先想 10 秒，点开解析 ↓</span></button>
   </div>
 </article>
 
-<article class="q-card" id="q-judge-16" data-id="judge-16" data-type="judge" data-search="判断题 判 16 16 狭义相对论 长度收缩  静止时边长为 \(50\ \mathrm{cm}\) 的立方体，当它沿着与它的一个棱边平行的方向相对于地面以匀速度 \(2.4\times10^8\ \mathrm{m/s}\) 运动时，在地面上测得它的体积是 \(75000\ \mathrm{cm^3}\)。 先求相对论因子。因为 \(v=2.4\times10^8\ \mathrm{m/s}=0.8c\)， \[ \gamma=\frac{1}{\sqrt{1-v^2/c^2}}=\frac{1}{\sqrt{1-0.8^2}}=\frac{5}{3}. \] 长度收缩只发生在 运动方向 上：沿运动方向的棱长变为 \[ l=\frac{l_0}{\gamma}=50\times\frac{3}{5}=30\ \mathrm{cm}. \] 另外两条棱与运动方向垂直，长度不变，仍为 \(50\ \mathrm{cm}\)。所以地面测得体积 \[ v=30\times50\times50=75000\ \mathrm{cm^3}. \] 易错点： 长度收缩只在运动方向收缩，横向尺寸不变；不要把立方体的三条边都除以 \(\gamma\)。">
+<article class="q-card" id="q-judge-16" data-id="judge-16" data-type="judge" data-num="16" data-search="判断题 判 16 16 狭义相对论 长度收缩  静止时边长为 \(50\ \mathrm{cm}\) 的立方体，当它沿着与它的一个棱边平行的方向相对于地面以匀速度 \(2.4\times10^8\ \mathrm{m/s}\) 运动时，在地面上测得它的体积是 \(75000\ \mathrm{cm^3}\)。 先求相对论因子。因为 \(v=2.4\times10^8\ \mathrm{m/s}=0.8c\)， \[ \gamma=\frac{1}{\sqrt{1-v^2/c^2}}=\frac{1}{\sqrt{1-0.8^2}}=\frac{5}{3}. \] 长度收缩只发生在 运动方向 上：沿运动方向的棱长变为 \[ l=\frac{l_0}{\gamma}=50\times\frac{3}{5}=30\ \mathrm{cm}. \] 另外两条棱与运动方向垂直，长度不变，仍为 \(50\ \mathrm{cm}\)。所以地面测得体积 \[ v=30\times50\times50=75000\ \mathrm{cm^3}. \] 易错点： 长度收缩只在运动方向收缩，横向尺寸不变；不要把立方体的三条边都除以 \(\gamma\)。">
   <div class="q-head">
     <div class="q-label"><span class="q-no">判 16</span><span class="q-type">判断题</span></div>
     <div class="q-tags"><span class="qt">狭义相对论</span><span class="qt">长度收缩</span></div>
@@ -1233,6 +1483,15 @@ u_{\text{光}}=c,
     <div class="q-prompt">
       <div class="pane-label">题目</div>
       <p>静止时边长为 \(50\ \mathrm{cm}\) 的立方体，当它沿着与它的一个棱边平行的方向相对于地面以匀速度 \(2.4\times10^8\ \mathrm{m/s}\) 运动时，在地面上测得它的体积是 \(75000\ \mathrm{cm^3}\)。</p>
+      
+      <div class="quiz-ui" data-quiz-ui="judge">
+        <div class="quiz-ui-label">自测作答 · 点选你的判断</div>
+        <div class="quiz-opts">
+          <button class="quiz-opt judge-opt" type="button" data-val="true">√ 正确</button>
+          <button class="quiz-opt judge-opt" type="button" data-val="false">× 错误</button>
+        </div>
+      </div>
+      <div class="quiz-feedback" hidden></div>
     </div>
     <div class="q-answer">
       <div class="pane-label">答案与解析</div>
@@ -1251,11 +1510,11 @@ V=30\times50\times50=75000\ \mathrm{cm^3}.
 \]</div>
 <div class="trap"><b>易错点：</b>长度收缩只在运动方向收缩，横向尺寸不变；不要把立方体的三条边都除以 \(\gamma\)。</div></div>
     </div>
-    <button class="reveal-btn" type="button"><span>先想 10 秒</span> 点开解析 ↓</button>
+    <button class="reveal-btn" type="button"><span>先想 10 秒，点开解析 ↓</span></button>
   </div>
 </article>
 
-<article class="q-card" id="q-judge-17" data-id="judge-17" data-type="judge" data-search="判断题 判 17 17 狭义相对论 长度收缩  一观察者测得一沿米尺长度方向匀速运动着的米尺的长度为 \(0.5\ \mathrm{m}\)。则此米尺以速度 \(v=1.8\times10^8\ \mathrm{m/s}\) 接近观察者。 米尺的固有长度 \(l_0=1\ \mathrm{m}\)，运动方向与尺长平行，所以 \[ l=\frac{l_0}{\gamma}\quad\longrightarrow\quad 0.5=\frac{1}{\gamma} \quad\longrightarrow\quad \gamma=2. \] \[ \frac{1}{\sqrt{1-v^2/c^2}}=2 \quad\longrightarrow\quad v=\frac{\sqrt3}{2}c\approx2.60\times10^8\ \mathrm{m/s}. \] 题给的 \(1.8\times10^8\ \mathrm{m/s}=0.6c\) 对应 \(\gamma=1.25\)，测出的尺长会是 \(0.8\ \mathrm{m}\)，不是 \(0.5\ \mathrm{m}\)。 易错点： 看到尺长减半，先得 \(\gamma=2\)；\(\gamma=2\) 对应 \(0.866c\)，不是 \(0.6c\)。">
+<article class="q-card" id="q-judge-17" data-id="judge-17" data-type="judge" data-num="17" data-search="判断题 判 17 17 狭义相对论 长度收缩  一观察者测得一沿米尺长度方向匀速运动着的米尺的长度为 \(0.5\ \mathrm{m}\)。则此米尺以速度 \(v=1.8\times10^8\ \mathrm{m/s}\) 接近观察者。 米尺的固有长度 \(l_0=1\ \mathrm{m}\)，运动方向与尺长平行，所以 \[ l=\frac{l_0}{\gamma}\quad\longrightarrow\quad 0.5=\frac{1}{\gamma} \quad\longrightarrow\quad \gamma=2. \] \[ \frac{1}{\sqrt{1-v^2/c^2}}=2 \quad\longrightarrow\quad v=\frac{\sqrt3}{2}c\approx2.60\times10^8\ \mathrm{m/s}. \] 题给的 \(1.8\times10^8\ \mathrm{m/s}=0.6c\) 对应 \(\gamma=1.25\)，测出的尺长会是 \(0.8\ \mathrm{m}\)，不是 \(0.5\ \mathrm{m}\)。 易错点： 看到尺长减半，先得 \(\gamma=2\)；\(\gamma=2\) 对应 \(0.866c\)，不是 \(0.6c\)。">
   <div class="q-head">
     <div class="q-label"><span class="q-no">判 17</span><span class="q-type">判断题</span></div>
     <div class="q-tags"><span class="qt">狭义相对论</span><span class="qt">长度收缩</span></div>
@@ -1267,6 +1526,15 @@ V=30\times50\times50=75000\ \mathrm{cm^3}.
     <div class="q-prompt">
       <div class="pane-label">题目</div>
       <p>一观察者测得一沿米尺长度方向匀速运动着的米尺的长度为 \(0.5\ \mathrm{m}\)。则此米尺以速度 \(v=1.8\times10^8\ \mathrm{m/s}\) 接近观察者。</p>
+      
+      <div class="quiz-ui" data-quiz-ui="judge">
+        <div class="quiz-ui-label">自测作答 · 点选你的判断</div>
+        <div class="quiz-opts">
+          <button class="quiz-opt judge-opt" type="button" data-val="true">√ 正确</button>
+          <button class="quiz-opt judge-opt" type="button" data-val="false">× 错误</button>
+        </div>
+      </div>
+      <div class="quiz-feedback" hidden></div>
     </div>
     <div class="q-answer">
       <div class="pane-label">答案与解析</div>
@@ -1283,11 +1551,11 @@ L=\frac{L_0}{\gamma}\quad\Longrightarrow\quad 0.5=\frac{1}{\gamma}
 <p>题给的 \(1.8\times10^8\ \mathrm{m/s}=0.6c\) 对应 \(\gamma=1.25\)，测出的尺长会是 \(0.8\ \mathrm{m}\)，不是 \(0.5\ \mathrm{m}\)。</p>
 <div class="trap"><b>易错点：</b>看到尺长减半，先得 \(\gamma=2\)；\(\gamma=2\) 对应 \(0.866c\)，不是 \(0.6c\)。</div></div>
     </div>
-    <button class="reveal-btn" type="button"><span>先想 10 秒</span> 点开解析 ↓</button>
+    <button class="reveal-btn" type="button"><span>先想 10 秒，点开解析 ↓</span></button>
   </div>
 </article>
 
-<article class="q-card" id="q-judge-18" data-id="judge-18" data-type="judge" data-search="判断题 判 18 18 狭义相对论 质能关系  观察者甲以 \(0.8c\) 的速度（\(c\) 为真空中光速）相对于静止的观察者乙运动。若甲携带一质量为 \(1\ \mathrm{kg}\) 的物体，则甲测得此物体的总能量为 \(9\times10^{16}\ \mathrm{j}\)。 关键在“ 甲测得 ”：在甲自己的参考系中，物体随甲一起运动，因而物体是 静止 的，其质量就是静质量 \(m_0=1\ \mathrm{kg}\)。 \[ e_0=m_0c^2\approx1\times(3.0\times10^8)^2 =9.0\times10^{16}\ \mathrm{j}. \] 所以甲测得的总能量就是静止能量 \(9\times10^{16}\ \mathrm{j}\)。至于乙测得的能量会因相对论因子而更大（还要看题设“质量”的口径），本题只问甲。 易错点： 看清“谁测得”。在物体自己的静止系里，总能量就是 \(m_0c^2\)，不需要再乘 \(\gamma\)。">
+<article class="q-card" id="q-judge-18" data-id="judge-18" data-type="judge" data-num="18" data-search="判断题 判 18 18 狭义相对论 质能关系  观察者甲以 \(0.8c\) 的速度（\(c\) 为真空中光速）相对于静止的观察者乙运动。若甲携带一质量为 \(1\ \mathrm{kg}\) 的物体，则甲测得此物体的总能量为 \(9\times10^{16}\ \mathrm{j}\)。 关键在“ 甲测得 ”：在甲自己的参考系中，物体随甲一起运动，因而物体是 静止 的，其质量就是静质量 \(m_0=1\ \mathrm{kg}\)。 \[ e_0=m_0c^2\approx1\times(3.0\times10^8)^2 =9.0\times10^{16}\ \mathrm{j}. \] 所以甲测得的总能量就是静止能量 \(9\times10^{16}\ \mathrm{j}\)。至于乙测得的能量会因相对论因子而更大（还要看题设“质量”的口径），本题只问甲。 易错点： 看清“谁测得”。在物体自己的静止系里，总能量就是 \(m_0c^2\)，不需要再乘 \(\gamma\)。">
   <div class="q-head">
     <div class="q-label"><span class="q-no">判 18</span><span class="q-type">判断题</span></div>
     <div class="q-tags"><span class="qt">狭义相对论</span><span class="qt">质能关系</span></div>
@@ -1299,6 +1567,15 @@ L=\frac{L_0}{\gamma}\quad\Longrightarrow\quad 0.5=\frac{1}{\gamma}
     <div class="q-prompt">
       <div class="pane-label">题目</div>
       <p>观察者甲以 \(0.8c\) 的速度（\(c\) 为真空中光速）相对于静止的观察者乙运动。若甲携带一质量为 \(1\ \mathrm{kg}\) 的物体，则甲测得此物体的总能量为 \(9\times10^{16}\ \mathrm{J}\)。</p>
+      
+      <div class="quiz-ui" data-quiz-ui="judge">
+        <div class="quiz-ui-label">自测作答 · 点选你的判断</div>
+        <div class="quiz-opts">
+          <button class="quiz-opt judge-opt" type="button" data-val="true">√ 正确</button>
+          <button class="quiz-opt judge-opt" type="button" data-val="false">× 错误</button>
+        </div>
+      </div>
+      <div class="quiz-feedback" hidden></div>
     </div>
     <div class="q-answer">
       <div class="pane-label">答案与解析</div>
@@ -1311,11 +1588,11 @@ E_0=m_0c^2\approx1\times(3.0\times10^8)^2
 <p>所以甲测得的总能量就是静止能量 \(9\times10^{16}\ \mathrm{J}\)。至于乙测得的能量会因相对论因子而更大（还要看题设“质量”的口径），本题只问甲。</p>
 <div class="trap"><b>易错点：</b>看清“谁测得”。在物体自己的静止系里，总能量就是 \(m_0c^2\)，不需要再乘 \(\gamma\)。</div></div>
     </div>
-    <button class="reveal-btn" type="button"><span>先想 10 秒</span> 点开解析 ↓</button>
+    <button class="reveal-btn" type="button"><span>先想 10 秒，点开解析 ↓</span></button>
   </div>
 </article>
 
-<article class="q-card" id="q-judge-19" data-id="judge-19" data-type="judge" data-search="判断题 判 19 19 狭义相对论 时间膨胀 动能  已知一静止质量为 \(m_0\) 的粒子，其固有寿命为实验室测量到的寿命的 \(1/n\)，则此粒子的动能是 \(nm_0c^2\)。 固有寿命 \(\tau_0\) 是粒子静止系中测得的最短寿命。实验室测得 \[ \tau=\gamma\tau_0. \] 题说 \(\tau_0=\tau/n\)，即 \(\tau=n\tau_0\)，所以 \(\gamma=n\)。 相对论总能量 \(e=\gamma m_0c^2\)，动能是总能量减去静止能量： \[ e_k=e-m_0c^2=(\gamma-1)m_0c^2=(n-1)m_0c^2. \] \(nm_0c^2\) 是总能量，不是动能；动能应减去 \(m_0c^2\)。 易错点： “动能 \(=(\gamma-1)m_0c^2\)”这个“减 1”不能丢。">
+<article class="q-card" id="q-judge-19" data-id="judge-19" data-type="judge" data-num="19" data-search="判断题 判 19 19 狭义相对论 时间膨胀 动能  已知一静止质量为 \(m_0\) 的粒子，其固有寿命为实验室测量到的寿命的 \(1/n\)，则此粒子的动能是 \(nm_0c^2\)。 固有寿命 \(\tau_0\) 是粒子静止系中测得的最短寿命。实验室测得 \[ \tau=\gamma\tau_0. \] 题说 \(\tau_0=\tau/n\)，即 \(\tau=n\tau_0\)，所以 \(\gamma=n\)。 相对论总能量 \(e=\gamma m_0c^2\)，动能是总能量减去静止能量： \[ e_k=e-m_0c^2=(\gamma-1)m_0c^2=(n-1)m_0c^2. \] \(nm_0c^2\) 是总能量，不是动能；动能应减去 \(m_0c^2\)。 易错点： “动能 \(=(\gamma-1)m_0c^2\)”这个“减 1”不能丢。">
   <div class="q-head">
     <div class="q-label"><span class="q-no">判 19</span><span class="q-type">判断题</span></div>
     <div class="q-tags"><span class="qt">狭义相对论</span><span class="qt">时间膨胀</span><span class="qt">动能</span></div>
@@ -1327,6 +1604,15 @@ E_0=m_0c^2\approx1\times(3.0\times10^8)^2
     <div class="q-prompt">
       <div class="pane-label">题目</div>
       <p>已知一静止质量为 \(m_0\) 的粒子，其固有寿命为实验室测量到的寿命的 \(1/n\)，则此粒子的动能是 \(nm_0c^2\)。</p>
+      
+      <div class="quiz-ui" data-quiz-ui="judge">
+        <div class="quiz-ui-label">自测作答 · 点选你的判断</div>
+        <div class="quiz-opts">
+          <button class="quiz-opt judge-opt" type="button" data-val="true">√ 正确</button>
+          <button class="quiz-opt judge-opt" type="button" data-val="false">× 错误</button>
+        </div>
+      </div>
+      <div class="quiz-feedback" hidden></div>
     </div>
     <div class="q-answer">
       <div class="pane-label">答案与解析</div>
@@ -1343,11 +1629,11 @@ E_k=E-m_0c^2=(\gamma-1)m_0c^2=(n-1)m_0c^2.
 <p>\(nm_0c^2\) 是总能量，不是动能；动能应减去 \(m_0c^2\)。</p>
 <div class="trap"><b>易错点：</b>“动能 \(=(\gamma-1)m_0c^2\)”这个“减 1”不能丢。</div></div>
     </div>
-    <button class="reveal-btn" type="button"><span>先想 10 秒</span> 点开解析 ↓</button>
+    <button class="reveal-btn" type="button"><span>先想 10 秒，点开解析 ↓</span></button>
   </div>
 </article>
 
-<article class="q-card" id="q-judge-20" data-id="judge-20" data-type="judge" data-search="判断题 判 20 20 狭义相对论 同时的相对性  (1) 对某观察者来说，发生在某惯性系中同一地点、同一时刻的两个事件，对于相对该惯性系作匀速直线运动的其他惯性系中的观察者来说，它们是同时发生的； (2) 在某惯性系中发生于同一时刻、不同地点的两个事件，它们在其他惯性系中不是同时发生的； (3) 在某惯性系中发生于不同时刻、不同地点的两个事件，它们在其他惯性系中也不是同时发生的。 用洛伦兹变换看同时性： \[ \delta t&#x27;=\gamma\left(\delta t-\frac{v\delta x}{c^2}\right). \] (1) √ ：同一地点、同一时刻意味着同一时空点（\(\delta x=0,\delta t=0\)），所有惯性系都认为这两个事件重合，当然同时。 (2) 按常见一维口径√，但严格说有例外 ：同一时刻、不同地点（\(\delta t=0,\delta x\ne0\)），当两事件连线方向与相对速度 \(v\) 不垂直（尤其 \(v\) 沿两事件连线，即课上一维情形）时，\(\delta t&#x27;=-\gamma v\delta x/c^2\ne0\)，不同时；若两者方向严格垂直，则 \(\delta x=0\) 代入仍得 \(\delta t&#x27;=0\)，可同时。题目笼统说“其他惯性系”都不同时，全称判断并不严谨。 (3) × ：不同时刻、不同地点的两个事件，只要满足 \(\delta t=\dfrac{v\delta x}{c^2}\)，就能找到某个惯性系使它们同时；并非所有参考系都不同时。 按常见一维教材口径（2）算对，但（3）肯定错，所以整句判错。 易错点： 同时的相对性不是“所有不同地的事件都不同时”，而是看 \(\delta t-\dfrac{v\delta x}{c^2}\) 是否为零；只有“同一地点、同一时刻”（同一时空点）才在所有惯性系里都同时。">
+<article class="q-card" id="q-judge-20" data-id="judge-20" data-type="judge" data-num="20" data-search="判断题 判 20 20 狭义相对论 同时的相对性  (1) 对某观察者来说，发生在某惯性系中同一地点、同一时刻的两个事件，对于相对该惯性系作匀速直线运动的其他惯性系中的观察者来说，它们是同时发生的； (2) 在某惯性系中发生于同一时刻、不同地点的两个事件，它们在其他惯性系中不是同时发生的； (3) 在某惯性系中发生于不同时刻、不同地点的两个事件，它们在其他惯性系中也不是同时发生的。 用洛伦兹变换看同时性： \[ \delta t&#x27;=\gamma\left(\delta t-\frac{v\delta x}{c^2}\right). \] (1) √ ：同一地点、同一时刻意味着同一时空点（\(\delta x=0,\delta t=0\)），所有惯性系都认为这两个事件重合，当然同时。 (2) 按常见一维口径√，但严格说有例外 ：同一时刻、不同地点（\(\delta t=0,\delta x\ne0\)），当两事件连线方向与相对速度 \(v\) 不垂直（尤其 \(v\) 沿两事件连线，即课上一维情形）时，\(\delta t&#x27;=-\gamma v\delta x/c^2\ne0\)，不同时；若两者方向严格垂直，则 \(\delta x=0\) 代入仍得 \(\delta t&#x27;=0\)，可同时。题目笼统说“其他惯性系”都不同时，全称判断并不严谨。 (3) × ：不同时刻、不同地点的两个事件，只要满足 \(\delta t=\dfrac{v\delta x}{c^2}\)，就能找到某个惯性系使它们同时；并非所有参考系都不同时。 按常见一维教材口径（2）算对，但（3）肯定错，所以整句判错。 易错点： 同时的相对性不是“所有不同地的事件都不同时”，而是看 \(\delta t-\dfrac{v\delta x}{c^2}\) 是否为零；只有“同一地点、同一时刻”（同一时空点）才在所有惯性系里都同时。">
   <div class="q-head">
     <div class="q-label"><span class="q-no">判 20</span><span class="q-type">判断题</span></div>
     <div class="q-tags"><span class="qt">狭义相对论</span><span class="qt">同时的相对性</span></div>
@@ -1361,6 +1647,15 @@ E_k=E-m_0c^2=(\gamma-1)m_0c^2=(n-1)m_0c^2.
       <p>(1) 对某观察者来说，发生在某惯性系中同一地点、同一时刻的两个事件，对于相对该惯性系作匀速直线运动的其他惯性系中的观察者来说，它们是同时发生的；</p>
 <p>(2) 在某惯性系中发生于同一时刻、不同地点的两个事件，它们在其他惯性系中不是同时发生的；</p>
 <p>(3) 在某惯性系中发生于不同时刻、不同地点的两个事件，它们在其他惯性系中也不是同时发生的。</p>
+      
+      <div class="quiz-ui" data-quiz-ui="judge">
+        <div class="quiz-ui-label">自测作答 · 点选你的判断</div>
+        <div class="quiz-opts">
+          <button class="quiz-opt judge-opt" type="button" data-val="true">√ 正确</button>
+          <button class="quiz-opt judge-opt" type="button" data-val="false">× 错误</button>
+        </div>
+      </div>
+      <div class="quiz-feedback" hidden></div>
     </div>
     <div class="q-answer">
       <div class="pane-label">答案与解析</div>
@@ -1377,11 +1672,11 @@ E_k=E-m_0c^2=(\gamma-1)m_0c^2=(n-1)m_0c^2.
 <p>按常见一维教材口径（2）算对，但（3）肯定错，所以整句判错。</p>
 <div class="trap"><b>易错点：</b>同时的相对性不是“所有不同地的事件都不同时”，而是看 \(\Delta t-\dfrac{v\Delta x}{c^2}\) 是否为零；只有“同一地点、同一时刻”（同一时空点）才在所有惯性系里都同时。</div></div>
     </div>
-    <button class="reveal-btn" type="button"><span>先想 10 秒</span> 点开解析 ↓</button>
+    <button class="reveal-btn" type="button"><span>先想 10 秒，点开解析 ↓</span></button>
   </div>
 </article>
 
-<article class="q-card" id="q-judge-21" data-id="judge-21" data-type="judge" data-search="判断题 判 21 21 量子基础 维恩位移定律  从太阳光谱中测得其单色辐出度的峰值所对应的波长约为 \(483\ \mathrm{nm}\)，应用维恩位移公式估算太阳表面的温度约为 \(6000\ \mathrm{k}\)。 维恩位移定律： \[ \lambda_m t=b,\qquad b\approx2.898\times10^{-3}\ \mathrm{m\cdot k}. \] 代入 \(\lambda_m=483\ \mathrm{nm}=4.83\times10^{-7}\ \mathrm{m}\)： \[ t=\frac{b}{\lambda_m} =\frac{2.898\times10^{-3}}{4.83\times10^{-7}} \approx5.9995\times10^3\ \mathrm{k}\approx6000\ \mathrm{k}. \] 与题述一致。 易错点： \(\lambda_m\) 必须化成米；记住 \(b\approx2.9\times10^{-3}\ \mathrm{m\cdot k}\)，以及“温度越高，峰值波长越短”。">
+<article class="q-card" id="q-judge-21" data-id="judge-21" data-type="judge" data-num="21" data-search="判断题 判 21 21 量子基础 维恩位移定律  从太阳光谱中测得其单色辐出度的峰值所对应的波长约为 \(483\ \mathrm{nm}\)，应用维恩位移公式估算太阳表面的温度约为 \(6000\ \mathrm{k}\)。 维恩位移定律： \[ \lambda_m t=b,\qquad b\approx2.898\times10^{-3}\ \mathrm{m\cdot k}. \] 代入 \(\lambda_m=483\ \mathrm{nm}=4.83\times10^{-7}\ \mathrm{m}\)： \[ t=\frac{b}{\lambda_m} =\frac{2.898\times10^{-3}}{4.83\times10^{-7}} \approx5.9995\times10^3\ \mathrm{k}\approx6000\ \mathrm{k}. \] 与题述一致。 易错点： \(\lambda_m\) 必须化成米；记住 \(b\approx2.9\times10^{-3}\ \mathrm{m\cdot k}\)，以及“温度越高，峰值波长越短”。">
   <div class="q-head">
     <div class="q-label"><span class="q-no">判 21</span><span class="q-type">判断题</span></div>
     <div class="q-tags"><span class="qt">量子基础</span><span class="qt">维恩位移定律</span></div>
@@ -1393,6 +1688,15 @@ E_k=E-m_0c^2=(\gamma-1)m_0c^2=(n-1)m_0c^2.
     <div class="q-prompt">
       <div class="pane-label">题目</div>
       <p>从太阳光谱中测得其单色辐出度的峰值所对应的波长约为 \(483\ \mathrm{nm}\)，应用维恩位移公式估算太阳表面的温度约为 \(6000\ \mathrm{K}\)。</p>
+      
+      <div class="quiz-ui" data-quiz-ui="judge">
+        <div class="quiz-ui-label">自测作答 · 点选你的判断</div>
+        <div class="quiz-opts">
+          <button class="quiz-opt judge-opt" type="button" data-val="true">√ 正确</button>
+          <button class="quiz-opt judge-opt" type="button" data-val="false">× 错误</button>
+        </div>
+      </div>
+      <div class="quiz-feedback" hidden></div>
     </div>
     <div class="q-answer">
       <div class="pane-label">答案与解析</div>
@@ -1410,7 +1714,7 @@ T=\frac{b}{\lambda_m}
 <p>与题述一致。</p>
 <div class="trap"><b>易错点：</b>\(\lambda_m\) 必须化成米；记住 \(b\approx2.9\times10^{-3}\ \mathrm{m\cdot K}\)，以及“温度越高，峰值波长越短”。</div></div>
     </div>
-    <button class="reveal-btn" type="button"><span>先想 10 秒</span> 点开解析 ↓</button>
+    <button class="reveal-btn" type="button"><span>先想 10 秒，点开解析 ↓</span></button>
   </div>
 </article></div>
 </div>
@@ -1420,8 +1724,19 @@ T=\frac{b}{\lambda_m}
     <div><span class="group-kicker">MC · 21</span><h3>二、选择题</h3></div>
     <p>21 题 · 会算还要会排错</p>
   </div>
+  
+  <div class="quiz-panel" data-quiz-panel="mc">
+    <div class="quiz-panel-head">
+      <div><b>选择题自测</b><span>共 21 题 · 点选选项，完成后交卷</span></div>
+      <div class="quiz-panel-actions">
+        <button class="quiz-submit" type="button" data-submit="mc">提交本部分并批改</button>
+        <button class="quiz-reset" type="button" data-reset="mc" hidden>重做本部分</button>
+      </div>
+    </div>
+    <div class="quiz-result" data-result="mc" hidden></div>
+  </div>
   <div class="group-cards">
-<article class="q-card" id="q-mc-1" data-id="mc-1" data-type="mc" data-search="选择题 选 01 1 气体动理论 方均根速率  三个容器 a、b、c 中装有同种理想气体，其分子数密度 \(n\) 相同，而方均根速率之比为 \(1:2:4\)，则其压强之比为： a \(1:2:4\) b \(1:4:8\) c \(1:4:16\) d \(4:2:1\) 理想气体压强 \[ p=\frac13 nm\overline{v^2}=\frac13 nm v_{\mathrm{rms}}^2. \] 同种气体 \(m\) 相同，题给 \(n\) 也相同，所以 \(p\propto v_{\mathrm{rms}}^2\)。方均根速率之比为 \(1:2:4\)，平方后 \[ p_a:p_b:p_c=1^2:2^2:4^2=1:4:16. \] 选 c。 易错点： 压强与方均根速率的 平方 成正比，不是与速率一次方成正比。">
+<article class="q-card" id="q-mc-1" data-id="mc-1" data-type="mc" data-num="1" data-search="选择题 选 01 1 气体动理论 方均根速率  三个容器 a、b、c 中装有同种理想气体，其分子数密度 \(n\) 相同，而方均根速率之比为 \(1:2:4\)，则其压强之比为： a \(1:2:4\) b \(1:4:8\) c \(1:4:16\) d \(4:2:1\) 理想气体压强 \[ p=\frac13 nm\overline{v^2}=\frac13 nm v_{\mathrm{rms}}^2. \] 同种气体 \(m\) 相同，题给 \(n\) 也相同，所以 \(p\propto v_{\mathrm{rms}}^2\)。方均根速率之比为 \(1:2:4\)，平方后 \[ p_a:p_b:p_c=1^2:2^2:4^2=1:4:16. \] 选 c。 易错点： 压强与方均根速率的 平方 成正比，不是与速率一次方成正比。">
   <div class="q-head">
     <div class="q-label"><span class="q-no">选 01</span><span class="q-type">选择题</span></div>
     <div class="q-tags"><span class="qt">气体动理论</span><span class="qt">方均根速率</span></div>
@@ -1439,6 +1754,12 @@ T=\frac{b}{\lambda_m}
 <div class="option"><span class="opt-key">C</span><span class="opt-body">\(1:4:16\)</span></div>
 <div class="option"><span class="opt-key">D</span><span class="opt-body">\(4:2:1\)</span></div>
 </div>
+      
+      <div class="quiz-ui" data-quiz-ui="mc">
+        <div class="quiz-ui-label">自测作答 · 点选一个选项（也可直接点上面选项）</div>
+        <div class="quiz-opts"><button class="quiz-opt mc-opt" type="button" data-val="A">A</button><button class="quiz-opt mc-opt" type="button" data-val="B">B</button><button class="quiz-opt mc-opt" type="button" data-val="C">C</button><button class="quiz-opt mc-opt" type="button" data-val="D">D</button></div>
+      </div>
+      <div class="quiz-feedback" hidden></div>
     </div>
     <div class="q-answer">
       <div class="pane-label">答案与解析</div>
@@ -1454,11 +1775,11 @@ p_A:p_B:p_C=1^2:2^2:4^2=1:4:16.
 <p>选 C。</p>
 <div class="trap"><b>易错点：</b>压强与方均根速率的<strong>平方</strong>成正比，不是与速率一次方成正比。</div></div>
     </div>
-    <button class="reveal-btn" type="button"><span>先想 10 秒</span> 点开解析 ↓</button>
+    <button class="reveal-btn" type="button"><span>先想 10 秒，点开解析 ↓</span></button>
   </div>
 </article>
 
-<article class="q-card" id="q-mc-2" data-id="mc-2" data-type="mc" data-search="选择题 选 02 2 气体动理论 方均根速率  已知氢气与氧气的温度相同，请判断下列说法哪个正确？ a 氧分子的质量比氢分子大，所以氧气的压强一定大于氢气的压强。 b 氧分子的质量比氢分子大，所以氧气的密度一定大于氢气的密度。 c 氧分子的质量比氢分子大，所以氢分子的速率一定比氧分子的速率大。 d 氧分子的质量比氢分子大，所以氢分子的方均根速率一定比氧分子的方均根速率大。 温度相同，只说明两种气体的分子平均平动动能相同： \[ \bar{\varepsilon}_k=\frac32 kt. \] 方均根速率 \[ v_{\mathrm{rms}}=\sqrt{\frac{3rt}{m}}. \] 同温度下 \(v_{\mathrm{rms}}\propto 1/\sqrt{m}\)。氢气摩尔质量小，所以方均根速率一定更大，d 正确。 a、b 错：压强 \(p=nkt\)、密度 \(\rho=nm\) 还需要知道分子数密度 \(n\)，题中没给。 c 错：速率是统计分布，个别氧分子也可能比个别氢分子快；“一定”太绝对。 易错点： 同温度只保证“平均平动动能相同”；比较速率要带摩尔质量开根号。">
+<article class="q-card" id="q-mc-2" data-id="mc-2" data-type="mc" data-num="2" data-search="选择题 选 02 2 气体动理论 方均根速率  已知氢气与氧气的温度相同，请判断下列说法哪个正确？ a 氧分子的质量比氢分子大，所以氧气的压强一定大于氢气的压强。 b 氧分子的质量比氢分子大，所以氧气的密度一定大于氢气的密度。 c 氧分子的质量比氢分子大，所以氢分子的速率一定比氧分子的速率大。 d 氧分子的质量比氢分子大，所以氢分子的方均根速率一定比氧分子的方均根速率大。 温度相同，只说明两种气体的分子平均平动动能相同： \[ \bar{\varepsilon}_k=\frac32 kt. \] 方均根速率 \[ v_{\mathrm{rms}}=\sqrt{\frac{3rt}{m}}. \] 同温度下 \(v_{\mathrm{rms}}\propto 1/\sqrt{m}\)。氢气摩尔质量小，所以方均根速率一定更大，d 正确。 a、b 错：压强 \(p=nkt\)、密度 \(\rho=nm\) 还需要知道分子数密度 \(n\)，题中没给。 c 错：速率是统计分布，个别氧分子也可能比个别氢分子快；“一定”太绝对。 易错点： 同温度只保证“平均平动动能相同”；比较速率要带摩尔质量开根号。">
   <div class="q-head">
     <div class="q-label"><span class="q-no">选 02</span><span class="q-type">选择题</span></div>
     <div class="q-tags"><span class="qt">气体动理论</span><span class="qt">方均根速率</span></div>
@@ -1476,6 +1797,12 @@ p_A:p_B:p_C=1^2:2^2:4^2=1:4:16.
 <div class="option"><span class="opt-key">C</span><span class="opt-body">氧分子的质量比氢分子大，所以氢分子的速率一定比氧分子的速率大。</span></div>
 <div class="option"><span class="opt-key">D</span><span class="opt-body">氧分子的质量比氢分子大，所以氢分子的方均根速率一定比氧分子的方均根速率大。</span></div>
 </div>
+      
+      <div class="quiz-ui" data-quiz-ui="mc">
+        <div class="quiz-ui-label">自测作答 · 点选一个选项（也可直接点上面选项）</div>
+        <div class="quiz-opts"><button class="quiz-opt mc-opt" type="button" data-val="A">A</button><button class="quiz-opt mc-opt" type="button" data-val="B">B</button><button class="quiz-opt mc-opt" type="button" data-val="C">C</button><button class="quiz-opt mc-opt" type="button" data-val="D">D</button></div>
+      </div>
+      <div class="quiz-feedback" hidden></div>
     </div>
     <div class="q-answer">
       <div class="pane-label">答案与解析</div>
@@ -1495,11 +1822,11 @@ v_{\mathrm{rms}}=\sqrt{\frac{3RT}{M}}.
 </ul>
 <div class="trap"><b>易错点：</b>同温度只保证“平均平动动能相同”；比较速率要带摩尔质量开根号。</div></div>
     </div>
-    <button class="reveal-btn" type="button"><span>先想 10 秒</span> 点开解析 ↓</button>
+    <button class="reveal-btn" type="button"><span>先想 10 秒，点开解析 ↓</span></button>
   </div>
 </article>
 
-<article class="q-card" id="q-mc-3" data-id="mc-3" data-type="mc" data-search="选择题 选 03 3 气体动理论 内能  在标准状态下，若氧气（视为刚性双原子分子的理想气体）和氦气的体积比 \(v_1/v_2=0.5\)，则其内能之比 \(e_1/e_2\) 为： a \(3/10\) b \(1/2\) c \(5/6\) d \(5/3\) 标准状态下同温同压，由 \(pv=\nu rt\) 得物质的量之比等于体积之比： \[ \frac{\nu_1}{\nu_2}=\frac{v_1}{v_2}=\frac12. \] 刚性双原子氧气 \(i_1=5\)，单原子氦气 \(i_2=3\)，内能 \[ u=\nu\frac{i}{2}rt. \] 温度相同，所以 \[ \frac{e_1}{e_2} =\frac{\nu_1 i_1}{\nu_2 i_2} =\frac{\frac12\times5}{1\times3} =\frac56. \] 选 c。 易错点： 同温同压不能直接说内能相等；还要同时乘上物质的量和自由度 \(i\)。">
+<article class="q-card" id="q-mc-3" data-id="mc-3" data-type="mc" data-num="3" data-search="选择题 选 03 3 气体动理论 内能  在标准状态下，若氧气（视为刚性双原子分子的理想气体）和氦气的体积比 \(v_1/v_2=0.5\)，则其内能之比 \(e_1/e_2\) 为： a \(3/10\) b \(1/2\) c \(5/6\) d \(5/3\) 标准状态下同温同压，由 \(pv=\nu rt\) 得物质的量之比等于体积之比： \[ \frac{\nu_1}{\nu_2}=\frac{v_1}{v_2}=\frac12. \] 刚性双原子氧气 \(i_1=5\)，单原子氦气 \(i_2=3\)，内能 \[ u=\nu\frac{i}{2}rt. \] 温度相同，所以 \[ \frac{e_1}{e_2} =\frac{\nu_1 i_1}{\nu_2 i_2} =\frac{\frac12\times5}{1\times3} =\frac56. \] 选 c。 易错点： 同温同压不能直接说内能相等；还要同时乘上物质的量和自由度 \(i\)。">
   <div class="q-head">
     <div class="q-label"><span class="q-no">选 03</span><span class="q-type">选择题</span></div>
     <div class="q-tags"><span class="qt">气体动理论</span><span class="qt">内能</span></div>
@@ -1517,6 +1844,12 @@ v_{\mathrm{rms}}=\sqrt{\frac{3RT}{M}}.
 <div class="option"><span class="opt-key">C</span><span class="opt-body">\(5/6\)</span></div>
 <div class="option"><span class="opt-key">D</span><span class="opt-body">\(5/3\)</span></div>
 </div>
+      
+      <div class="quiz-ui" data-quiz-ui="mc">
+        <div class="quiz-ui-label">自测作答 · 点选一个选项（也可直接点上面选项）</div>
+        <div class="quiz-opts"><button class="quiz-opt mc-opt" type="button" data-val="A">A</button><button class="quiz-opt mc-opt" type="button" data-val="B">B</button><button class="quiz-opt mc-opt" type="button" data-val="C">C</button><button class="quiz-opt mc-opt" type="button" data-val="D">D</button></div>
+      </div>
+      <div class="quiz-feedback" hidden></div>
     </div>
     <div class="q-answer">
       <div class="pane-label">答案与解析</div>
@@ -1539,11 +1872,11 @@ U=\nu\frac{i}{2}RT.
 <p>选 C。</p>
 <div class="trap"><b>易错点：</b>同温同压不能直接说内能相等；还要同时乘上物质的量和自由度 \(i\)。</div></div>
     </div>
-    <button class="reveal-btn" type="button"><span>先想 10 秒</span> 点开解析 ↓</button>
+    <button class="reveal-btn" type="button"><span>先想 10 秒，点开解析 ↓</span></button>
   </div>
 </article>
 
-<article class="q-card" id="q-mc-4" data-id="mc-4" data-type="mc" data-search="选择题 选 04 4 气体动理论 温度的统计意义  关于温度的意义，下列几种说法中正确的是： 气体的温度是分子平均平动动能的量度。 气体的温度是大量气体分子热运动的集体表现，具有统计意义。 温度的高低反映物质内部分子运动剧烈程度的不同。 从微观上看，气体的温度表示每个气体分子的冷热程度。 注：原复习题此处未印出选项，按陈述逐条判断。 温度是 大量分子 的统计量，与平均平动动能直接相关： \[ \bar{\varepsilon}_k=\frac32 kt. \] （1）√：温度是分子平均平动动能的量度。 （2）√：单个分子没有确定的温度，温度是大量分子的集体表现。 （3）√：温度越高，分子热运动越剧烈。 （4）×：温度不表示某一个分子的冷热程度，不能说“这个分子的温度是多少”。 所以正确的是（1）（2）（3），错误的是（4）。 易错点： 温度对应的是“平均平动动能”，不是总动能，更不是单个分子。">
+<article class="q-card" id="q-mc-4" data-id="mc-4" data-type="mc" data-num="4" data-multi="1" data-search="选择题 选 04 4 气体动理论 温度的统计意义  关于温度的意义，下列几种说法中正确的是： 气体的温度是分子平均平动动能的量度。 气体的温度是大量气体分子热运动的集体表现，具有统计意义。 温度的高低反映物质内部分子运动剧烈程度的不同。 从微观上看，气体的温度表示每个气体分子的冷热程度。 注：原复习题此处未印出选项，按陈述逐条判断。 温度是 大量分子 的统计量，与平均平动动能直接相关： \[ \bar{\varepsilon}_k=\frac32 kt. \] （1）√：温度是分子平均平动动能的量度。 （2）√：单个分子没有确定的温度，温度是大量分子的集体表现。 （3）√：温度越高，分子热运动越剧烈。 （4）×：温度不表示某一个分子的冷热程度，不能说“这个分子的温度是多少”。 所以正确的是（1）（2）（3），错误的是（4）。 易错点： 温度对应的是“平均平动动能”，不是总动能，更不是单个分子。">
   <div class="q-head">
     <div class="q-label"><span class="q-no">选 04</span><span class="q-type">选择题</span></div>
     <div class="q-tags"><span class="qt">气体动理论</span><span class="qt">温度的统计意义</span></div>
@@ -1562,6 +1895,12 @@ U=\nu\frac{i}{2}RT.
 <li>从微观上看，气体的温度表示每个气体分子的冷热程度。</li>
 </ol>
 <p class="note-line">注：原复习题此处未印出选项，按陈述逐条判断。</p>
+      
+      <div class="quiz-ui" data-quiz-ui="mc" data-multi="1">
+        <div class="quiz-ui-label">自测作答 · 多选，选出正确的陈述（可多选）</div>
+        <div class="quiz-opts"><button class="quiz-opt mc-opt" type="button" data-val="1">（1）</button><button class="quiz-opt mc-opt" type="button" data-val="2">（2）</button><button class="quiz-opt mc-opt" type="button" data-val="3">（3）</button><button class="quiz-opt mc-opt" type="button" data-val="4">（4）</button></div>
+      </div>
+      <div class="quiz-feedback" hidden></div>
     </div>
     <div class="q-answer">
       <div class="pane-label">答案与解析</div>
@@ -1579,11 +1918,11 @@ U=\nu\frac{i}{2}RT.
 <p>所以正确的是（1）（2）（3），错误的是（4）。</p>
 <div class="trap"><b>易错点：</b>温度对应的是“平均平动动能”，不是总动能，更不是单个分子。</div></div>
     </div>
-    <button class="reveal-btn" type="button"><span>先想 10 秒</span> 点开解析 ↓</button>
+    <button class="reveal-btn" type="button"><span>先想 10 秒，点开解析 ↓</span></button>
   </div>
 </article>
 
-<article class="q-card" id="q-mc-5" data-id="mc-5" data-type="mc" data-search="选择题 选 05 5 热力学 等压过程 摩尔热容  对于室温下的双原子分子理想气体，在等压膨胀的情况下，系统对外所作的功与从外界吸收的热量之比 \(w/q\) 等于： a \(2/3\) b \(1/2\) c \(2/5\) d \(2/7\) 室温下双原子分子可视为刚性，自由度 \(i=5\)： \[ c_v=\frac52r,\qquad c_p=c_v+r=\frac72r. \] 等压过程： \[ w=p\delta v=\nu r\delta t,\qquad q=\nu c_p\delta t=\frac72\nu r\delta t. \] 所以 \[ \frac{w}{q}=\frac{\nu r\delta t}{\frac72\nu r\delta t}=\frac27. \] 选 d。 易错点： 等压过程吸热用 \(c_p\)，不是 \(c_v\)；双原子 \(i=5\)，不要漏掉两个转动自由度。">
+<article class="q-card" id="q-mc-5" data-id="mc-5" data-type="mc" data-num="5" data-search="选择题 选 05 5 热力学 等压过程 摩尔热容  对于室温下的双原子分子理想气体，在等压膨胀的情况下，系统对外所作的功与从外界吸收的热量之比 \(w/q\) 等于： a \(2/3\) b \(1/2\) c \(2/5\) d \(2/7\) 室温下双原子分子可视为刚性，自由度 \(i=5\)： \[ c_v=\frac52r,\qquad c_p=c_v+r=\frac72r. \] 等压过程： \[ w=p\delta v=\nu r\delta t,\qquad q=\nu c_p\delta t=\frac72\nu r\delta t. \] 所以 \[ \frac{w}{q}=\frac{\nu r\delta t}{\frac72\nu r\delta t}=\frac27. \] 选 d。 易错点： 等压过程吸热用 \(c_p\)，不是 \(c_v\)；双原子 \(i=5\)，不要漏掉两个转动自由度。">
   <div class="q-head">
     <div class="q-label"><span class="q-no">选 05</span><span class="q-type">选择题</span></div>
     <div class="q-tags"><span class="qt">热力学</span><span class="qt">等压过程</span><span class="qt">摩尔热容</span></div>
@@ -1601,6 +1940,12 @@ U=\nu\frac{i}{2}RT.
 <div class="option"><span class="opt-key">C</span><span class="opt-body">\(2/5\)</span></div>
 <div class="option"><span class="opt-key">D</span><span class="opt-body">\(2/7\)</span></div>
 </div>
+      
+      <div class="quiz-ui" data-quiz-ui="mc">
+        <div class="quiz-ui-label">自测作答 · 点选一个选项（也可直接点上面选项）</div>
+        <div class="quiz-opts"><button class="quiz-opt mc-opt" type="button" data-val="A">A</button><button class="quiz-opt mc-opt" type="button" data-val="B">B</button><button class="quiz-opt mc-opt" type="button" data-val="C">C</button><button class="quiz-opt mc-opt" type="button" data-val="D">D</button></div>
+      </div>
+      <div class="quiz-feedback" hidden></div>
     </div>
     <div class="q-answer">
       <div class="pane-label">答案与解析</div>
@@ -1621,11 +1966,11 @@ Q=\nu C_p\Delta T=\frac72\nu R\Delta T.
 <p>选 D。</p>
 <div class="trap"><b>易错点：</b>等压过程吸热用 \(C_p\)，不是 \(C_V\)；双原子 \(i=5\)，不要漏掉两个转动自由度。</div></div>
     </div>
-    <button class="reveal-btn" type="button"><span>先想 10 秒</span> 点开解析 ↓</button>
+    <button class="reveal-btn" type="button"><span>先想 10 秒，点开解析 ↓</span></button>
   </div>
 </article>
 
-<article class="q-card" id="q-mc-6" data-id="mc-6" data-type="mc" data-search="选择题 选 06 6 热力学 等体过程 摩尔热容  有两个相同的容器，容积固定不变，一个盛有氨气，另一个盛有氢气（看成刚性分子的理想气体），它们的压强和温度都相等。现将 \(5\ \mathrm{j}\) 的热量传给氢气，使氢气温度升高，如果使氨气也升高同样的温度，则应向氨气传递热量是： a \(6\ \mathrm{j}\) b \(5\ \mathrm{j}\) c \(3\ \mathrm{j}\) d \(2\ \mathrm{j}\) 两容器容积 \(v\) 相同，压强、温度也相同，由 \(pv=\nu rt\) 可知两气体物质的量 \(\nu\) 相同。 刚性分子的自由度：氢气（双原子）\(i_{\mathrm{h_2}}=5\)；氨气（非线性多原子）\(i_{\mathrm{nh_3}}=6\)。体积不变时 \(w=0\)， \[ q=\delta u=\nu c_v\delta t=\nu\frac{i}{2}r\delta t. \] 升高同样的温度，\(\delta t\) 相同，所以 \[ \frac{q_{\mathrm{nh_3}}}{q_{\mathrm{h_2}}} =\frac{i_{\mathrm{nh_3}}}{i_{\mathrm{h_2}}} =\frac{6}{5}. \] 已知 \(q_{\mathrm{h_2}}=5\ \mathrm{j}\)，故 \[ q_{\mathrm{nh_3}}=5\times\frac65=6\ \mathrm{j}. \] 选 a。 易错点： 氨气 \(\mathrm{nh_3}\) 是 非线性 多原子分子，刚性模型自由度 \(i=6\)（3 平动 + 3 转动），不是 5。">
+<article class="q-card" id="q-mc-6" data-id="mc-6" data-type="mc" data-num="6" data-search="选择题 选 06 6 热力学 等体过程 摩尔热容  有两个相同的容器，容积固定不变，一个盛有氨气，另一个盛有氢气（看成刚性分子的理想气体），它们的压强和温度都相等。现将 \(5\ \mathrm{j}\) 的热量传给氢气，使氢气温度升高，如果使氨气也升高同样的温度，则应向氨气传递热量是： a \(6\ \mathrm{j}\) b \(5\ \mathrm{j}\) c \(3\ \mathrm{j}\) d \(2\ \mathrm{j}\) 两容器容积 \(v\) 相同，压强、温度也相同，由 \(pv=\nu rt\) 可知两气体物质的量 \(\nu\) 相同。 刚性分子的自由度：氢气（双原子）\(i_{\mathrm{h_2}}=5\)；氨气（非线性多原子）\(i_{\mathrm{nh_3}}=6\)。体积不变时 \(w=0\)， \[ q=\delta u=\nu c_v\delta t=\nu\frac{i}{2}r\delta t. \] 升高同样的温度，\(\delta t\) 相同，所以 \[ \frac{q_{\mathrm{nh_3}}}{q_{\mathrm{h_2}}} =\frac{i_{\mathrm{nh_3}}}{i_{\mathrm{h_2}}} =\frac{6}{5}. \] 已知 \(q_{\mathrm{h_2}}=5\ \mathrm{j}\)，故 \[ q_{\mathrm{nh_3}}=5\times\frac65=6\ \mathrm{j}. \] 选 a。 易错点： 氨气 \(\mathrm{nh_3}\) 是 非线性 多原子分子，刚性模型自由度 \(i=6\)（3 平动 + 3 转动），不是 5。">
   <div class="q-head">
     <div class="q-label"><span class="q-no">选 06</span><span class="q-type">选择题</span></div>
     <div class="q-tags"><span class="qt">热力学</span><span class="qt">等体过程</span><span class="qt">摩尔热容</span></div>
@@ -1643,6 +1988,12 @@ Q=\nu C_p\Delta T=\frac72\nu R\Delta T.
 <div class="option"><span class="opt-key">C</span><span class="opt-body">\(3\ \mathrm{J}\)</span></div>
 <div class="option"><span class="opt-key">D</span><span class="opt-body">\(2\ \mathrm{J}\)</span></div>
 </div>
+      
+      <div class="quiz-ui" data-quiz-ui="mc">
+        <div class="quiz-ui-label">自测作答 · 点选一个选项（也可直接点上面选项）</div>
+        <div class="quiz-opts"><button class="quiz-opt mc-opt" type="button" data-val="A">A</button><button class="quiz-opt mc-opt" type="button" data-val="B">B</button><button class="quiz-opt mc-opt" type="button" data-val="C">C</button><button class="quiz-opt mc-opt" type="button" data-val="D">D</button></div>
+      </div>
+      <div class="quiz-feedback" hidden></div>
     </div>
     <div class="q-answer">
       <div class="pane-label">答案与解析</div>
@@ -1665,11 +2016,11 @@ Q_{\mathrm{NH_3}}=5\times\frac65=6\ \mathrm{J}.
 <p>选 A。</p>
 <div class="trap"><b>易错点：</b>氨气 \(\mathrm{NH_3}\) 是<strong>非线性</strong>多原子分子，刚性模型自由度 \(i=6\)（3 平动 + 3 转动），不是 5。</div></div>
     </div>
-    <button class="reveal-btn" type="button"><span>先想 10 秒</span> 点开解析 ↓</button>
+    <button class="reveal-btn" type="button"><span>先想 10 秒，点开解析 ↓</span></button>
   </div>
 </article>
 
-<article class="q-card" id="q-mc-7" data-id="mc-7" data-type="mc" data-search="选择题 选 07 7 机械波 波动方程  一平面简谐波沿 \(x\) 轴负方向传播。已知 \(x=x_0\) 处质点的振动方程为 \(y=a\cos(\omega t+\varphi_0)\)。若波速为 \(u\)，则此波的表达式为： a \(y=a\cos\left\{\omega\left[t-\dfrac{x_0-x}{u}\right]+\varphi_0\right\}\) b \(y=a\cos\left\{\omega\left[t-\dfrac{x-x_0}{u}\right]+\varphi_0\right\}\) c \(y=a\cos\left\{\omega t-\left[\dfrac{x_0-x}{u}\right]+\varphi_0\right\}\) d \(y=a\cos\left\{\omega t+\left[\dfrac{x_0-x}{u}\right]+\varphi_0\right\}\) 波沿 \(x\) 轴负方向传播，相位应写成 \(\omega t+kx\) 的形式。已知 \(x=x_0\) 处 \[ y(x_0,t)=a\cos(\omega t+\varphi_0). \] 在任意点 \(x\)，相位相对 \(x_0\) 的附加变化为 \(\frac{\omega}{u}(x-x_0)\)，即 \[ y(x,t)=a\cos\left[\omega t+\frac{\omega}{u}(x-x_0)+\varphi_0\right] =a\cos\left\{\omega\left[t-\frac{x_0-x}{u}\right]+\varphi_0\right\}. \] 这正是 a。 易错点： “沿 \(-x\) 传播”不是简单把括号里改成 \(x+x_0\)，而是让相位随 \(x\) 增大而 超前 ；把 \(x=x_0\) 代回去，能还原已知振动式就是对的。">
+<article class="q-card" id="q-mc-7" data-id="mc-7" data-type="mc" data-num="7" data-search="选择题 选 07 7 机械波 波动方程  一平面简谐波沿 \(x\) 轴负方向传播。已知 \(x=x_0\) 处质点的振动方程为 \(y=a\cos(\omega t+\varphi_0)\)。若波速为 \(u\)，则此波的表达式为： a \(y=a\cos\left\{\omega\left[t-\dfrac{x_0-x}{u}\right]+\varphi_0\right\}\) b \(y=a\cos\left\{\omega\left[t-\dfrac{x-x_0}{u}\right]+\varphi_0\right\}\) c \(y=a\cos\left\{\omega t-\left[\dfrac{x_0-x}{u}\right]+\varphi_0\right\}\) d \(y=a\cos\left\{\omega t+\left[\dfrac{x_0-x}{u}\right]+\varphi_0\right\}\) 波沿 \(x\) 轴负方向传播，相位应写成 \(\omega t+kx\) 的形式。已知 \(x=x_0\) 处 \[ y(x_0,t)=a\cos(\omega t+\varphi_0). \] 在任意点 \(x\)，相位相对 \(x_0\) 的附加变化为 \(\frac{\omega}{u}(x-x_0)\)，即 \[ y(x,t)=a\cos\left[\omega t+\frac{\omega}{u}(x-x_0)+\varphi_0\right] =a\cos\left\{\omega\left[t-\frac{x_0-x}{u}\right]+\varphi_0\right\}. \] 这正是 a。 易错点： “沿 \(-x\) 传播”不是简单把括号里改成 \(x+x_0\)，而是让相位随 \(x\) 增大而 超前 ；把 \(x=x_0\) 代回去，能还原已知振动式就是对的。">
   <div class="q-head">
     <div class="q-label"><span class="q-no">选 07</span><span class="q-type">选择题</span></div>
     <div class="q-tags"><span class="qt">机械波</span><span class="qt">波动方程</span></div>
@@ -1687,6 +2038,12 @@ Q_{\mathrm{NH_3}}=5\times\frac65=6\ \mathrm{J}.
 <div class="option"><span class="opt-key">C</span><span class="opt-body">\(y=A\cos\left\{\omega t-\left[\dfrac{x_0-x}{u}\right]+\varphi_0\right\}\)</span></div>
 <div class="option"><span class="opt-key">D</span><span class="opt-body">\(y=A\cos\left\{\omega t+\left[\dfrac{x_0-x}{u}\right]+\varphi_0\right\}\)</span></div>
 </div>
+      
+      <div class="quiz-ui" data-quiz-ui="mc">
+        <div class="quiz-ui-label">自测作答 · 点选一个选项（也可直接点上面选项）</div>
+        <div class="quiz-opts"><button class="quiz-opt mc-opt" type="button" data-val="A">A</button><button class="quiz-opt mc-opt" type="button" data-val="B">B</button><button class="quiz-opt mc-opt" type="button" data-val="C">C</button><button class="quiz-opt mc-opt" type="button" data-val="D">D</button></div>
+      </div>
+      <div class="quiz-feedback" hidden></div>
     </div>
     <div class="q-answer">
       <div class="pane-label">答案与解析</div>
@@ -1703,11 +2060,11 @@ y(x,t)=A\cos\left[\omega t+\frac{\omega}{u}(x-x_0)+\varphi_0\right]
 <p>这正是 A。</p>
 <div class="trap"><b>易错点：</b>“沿 \(-x\) 传播”不是简单把括号里改成 \(x+x_0\)，而是让相位随 \(x\) 增大而<strong>超前</strong>；把 \(x=x_0\) 代回去，能还原已知振动式就是对的。</div></div>
     </div>
-    <button class="reveal-btn" type="button"><span>先想 10 秒</span> 点开解析 ↓</button>
+    <button class="reveal-btn" type="button"><span>先想 10 秒，点开解析 ↓</span></button>
   </div>
 </article>
 
-<article class="q-card" id="q-mc-8" data-id="mc-8" data-type="mc" data-search="选择题 选 08 8 机械振动 振动合成  图中所画的是两个简谐振动的振动曲线。若这两个简谐振动可叠加，则合成的余弦振动的初相为： 原卷图：两个简谐振动的振动曲线 a \(\dfrac{3}{2}\pi\) b \(\pi\) c \(\dfrac{1}{2}\pi\) d \(0\) 先由原图中 \(t=0\) 的位置和振幅定出两个初相（两条曲线周期相同，\(t=0\) 都在最大位移处，速度为零）： \(x_1\) 的振幅为 \(a\)，\(t=0\) 时在下方虚线对应的负向最大位移 \(-a\)，所以 \(x_1=a\cos(\omega t+\pi)\)，初相 \(\varphi_1=\pi\)； \(x_2\) 的振幅为 \(a/2\)，\(t=0\) 时在上方虚线对应的正向最大位移 \(+a/2\)，所以 \(x_2=\frac a2\cos(\omega t)\)，初相 \(\varphi_2=0\)。 两振动反相，合成为 \[ x=x_1+x_2 =a\cos(\omega t+\pi)+\frac a2\cos\omega t =-a\cos\omega t+\frac a2\cos\omega t =-\frac a2\cos\omega t =\frac a2\cos(\omega t+\pi). \] 合成后是振幅为 \(a/2\)、初相为 \(\pi\) 的余弦振动，选 b。 易错点： 先定振幅，再由 \(x(0)=a\cos\varphi_0\) 定初相；\(a\cos(\omega t+\pi)=-\cos\omega t\) 的负号不能丢。两振动反相时，合振动与振幅大的那个同相，所以初相跟 \(x_1\) 走，是 \(\pi\)。">
+<article class="q-card" id="q-mc-8" data-id="mc-8" data-type="mc" data-num="8" data-search="选择题 选 08 8 机械振动 振动合成  图中所画的是两个简谐振动的振动曲线。若这两个简谐振动可叠加，则合成的余弦振动的初相为： 原卷图：两个简谐振动的振动曲线 a \(\dfrac{3}{2}\pi\) b \(\pi\) c \(\dfrac{1}{2}\pi\) d \(0\) 先由原图中 \(t=0\) 的位置和振幅定出两个初相（两条曲线周期相同，\(t=0\) 都在最大位移处，速度为零）： \(x_1\) 的振幅为 \(a\)，\(t=0\) 时在下方虚线对应的负向最大位移 \(-a\)，所以 \(x_1=a\cos(\omega t+\pi)\)，初相 \(\varphi_1=\pi\)； \(x_2\) 的振幅为 \(a/2\)，\(t=0\) 时在上方虚线对应的正向最大位移 \(+a/2\)，所以 \(x_2=\frac a2\cos(\omega t)\)，初相 \(\varphi_2=0\)。 两振动反相，合成为 \[ x=x_1+x_2 =a\cos(\omega t+\pi)+\frac a2\cos\omega t =-a\cos\omega t+\frac a2\cos\omega t =-\frac a2\cos\omega t =\frac a2\cos(\omega t+\pi). \] 合成后是振幅为 \(a/2\)、初相为 \(\pi\) 的余弦振动，选 b。 易错点： 先定振幅，再由 \(x(0)=a\cos\varphi_0\) 定初相；\(a\cos(\omega t+\pi)=-\cos\omega t\) 的负号不能丢。两振动反相时，合振动与振幅大的那个同相，所以初相跟 \(x_1\) 走，是 \(\pi\)。">
   <div class="q-head">
     <div class="q-label"><span class="q-no">选 08</span><span class="q-type">选择题</span></div>
     <div class="q-tags"><span class="qt">机械振动</span><span class="qt">振动合成</span></div>
@@ -1731,6 +2088,12 @@ y(x,t)=A\cos\left[\omega t+\frac{\omega}{u}(x-x_0)+\varphi_0\right]
 <div class="option"><span class="opt-key">C</span><span class="opt-body">\(\dfrac{1}{2}\pi\)</span></div>
 <div class="option"><span class="opt-key">D</span><span class="opt-body">\(0\)</span></div>
 </div>
+      
+      <div class="quiz-ui" data-quiz-ui="mc">
+        <div class="quiz-ui-label">自测作答 · 点选一个选项（也可直接点上面选项）</div>
+        <div class="quiz-opts"><button class="quiz-opt mc-opt" type="button" data-val="A">A</button><button class="quiz-opt mc-opt" type="button" data-val="B">B</button><button class="quiz-opt mc-opt" type="button" data-val="C">C</button><button class="quiz-opt mc-opt" type="button" data-val="D">D</button></div>
+      </div>
+      <div class="quiz-feedback" hidden></div>
     </div>
     <div class="q-answer">
       <div class="pane-label">答案与解析</div>
@@ -1751,11 +2114,11 @@ x=x_1+x_2
 <p>合成后是振幅为 \(A/2\)、初相为 \(\pi\) 的余弦振动，选 B。</p>
 <div class="trap"><b>易错点：</b>先定振幅，再由 \(x(0)=A\cos\varphi_0\) 定初相；\(A\cos(\omega t+\pi)=-\cos\omega t\) 的负号不能丢。两振动反相时，合振动与振幅大的那个同相，所以初相跟 \(x_1\) 走，是 \(\pi\)。</div></div>
     </div>
-    <button class="reveal-btn" type="button"><span>先想 10 秒</span> 点开解析 ↓</button>
+    <button class="reveal-btn" type="button"><span>先想 10 秒，点开解析 ↓</span></button>
   </div>
 </article>
 
-<article class="q-card" id="q-mc-9" data-id="mc-9" data-type="mc" data-search="选择题 选 09 9 机械波 波的能量  一列机械横波在 \(t\) 时刻的波形曲线如图所示，则该时刻能量为最大值的媒质质元的位置是： 图 5 t 时刻的横波波形（示意） a \(o&#x27;、b、d、f\) b \(a、c、e、g\) c \(o&#x27;、d\) d \(b、f\) 在行波中，媒质质元的 动能和势能同相变化 ： 位于最大位移处（\(o&#x27;、b、d、f\)）：速度为零，形变为零，动能、势能都为零； 位于平衡位置（\(a、c、e、g\)）：速度最大，相对形变也最大，动能、势能同时最大。 所以能量最大的是平衡位置处，选 b。 易错点： 这是行波，不是孤立弹簧振子。孤立振子“动能最大时势能为零”，但行波质元的动能和势能 同增同减 。">
+<article class="q-card" id="q-mc-9" data-id="mc-9" data-type="mc" data-num="9" data-search="选择题 选 09 9 机械波 波的能量  一列机械横波在 \(t\) 时刻的波形曲线如图所示，则该时刻能量为最大值的媒质质元的位置是： 图 5 t 时刻的横波波形（示意） a \(o&#x27;、b、d、f\) b \(a、c、e、g\) c \(o&#x27;、d\) d \(b、f\) 在行波中，媒质质元的 动能和势能同相变化 ： 位于最大位移处（\(o&#x27;、b、d、f\)）：速度为零，形变为零，动能、势能都为零； 位于平衡位置（\(a、c、e、g\)）：速度最大，相对形变也最大，动能、势能同时最大。 所以能量最大的是平衡位置处，选 b。 易错点： 这是行波，不是孤立弹簧振子。孤立振子“动能最大时势能为零”，但行波质元的动能和势能 同增同减 。">
   <div class="q-head">
     <div class="q-label"><span class="q-no">选 09</span><span class="q-type">选择题</span></div>
     <div class="q-tags"><span class="qt">机械波</span><span class="qt">波的能量</span></div>
@@ -1802,6 +2165,12 @@ x=x_1+x_2
 <div class="option"><span class="opt-key">C</span><span class="opt-body">\(o'、d\)</span></div>
 <div class="option"><span class="opt-key">D</span><span class="opt-body">\(b、f\)</span></div>
 </div>
+      
+      <div class="quiz-ui" data-quiz-ui="mc">
+        <div class="quiz-ui-label">自测作答 · 点选一个选项（也可直接点上面选项）</div>
+        <div class="quiz-opts"><button class="quiz-opt mc-opt" type="button" data-val="A">A</button><button class="quiz-opt mc-opt" type="button" data-val="B">B</button><button class="quiz-opt mc-opt" type="button" data-val="C">C</button><button class="quiz-opt mc-opt" type="button" data-val="D">D</button></div>
+      </div>
+      <div class="quiz-feedback" hidden></div>
     </div>
     <div class="q-answer">
       <div class="pane-label">答案与解析</div>
@@ -1814,11 +2183,11 @@ x=x_1+x_2
 <p>所以能量最大的是平衡位置处，选 B。</p>
 <div class="trap"><b>易错点：</b>这是行波，不是孤立弹簧振子。孤立振子“动能最大时势能为零”，但行波质元的动能和势能<strong>同增同减</strong>。</div></div>
     </div>
-    <button class="reveal-btn" type="button"><span>先想 10 秒</span> 点开解析 ↓</button>
+    <button class="reveal-btn" type="button"><span>先想 10 秒，点开解析 ↓</span></button>
   </div>
 </article>
 
-<article class="q-card" id="q-mc-10" data-id="mc-10" data-type="mc" data-search="选择题 选 10 10 机械波 波的能量传播  一平面简谐波在弹性媒质中传播，在媒质质元从最大位移处回到平衡位置的过程中： a 它的势能转换成动能。 b 它的动能转换成势能。 c 它从相邻的一段媒质质元获得能量，其能量逐渐增加。 d 它把自己的能量传给相邻的一段媒质质元，其能量逐渐减小。 行波中质元的动能和势能同相变化：从最大位移回到平衡位置时，速度由 \(0\) 增到最大，形变也由 \(0\) 增到最大，因此动能和势能都增加。 这部分增加的能量来自相邻质元通过相互作用做的功，也就是能量随波前进传递进来，选 c。 易错点： 不能用孤立振子的“动能势能相互转化”套行波；行波质元的总能量在最大位移处为零、在平衡位置处最大，并且是“边接收边传出”。">
+<article class="q-card" id="q-mc-10" data-id="mc-10" data-type="mc" data-num="10" data-search="选择题 选 10 10 机械波 波的能量传播  一平面简谐波在弹性媒质中传播，在媒质质元从最大位移处回到平衡位置的过程中： a 它的势能转换成动能。 b 它的动能转换成势能。 c 它从相邻的一段媒质质元获得能量，其能量逐渐增加。 d 它把自己的能量传给相邻的一段媒质质元，其能量逐渐减小。 行波中质元的动能和势能同相变化：从最大位移回到平衡位置时，速度由 \(0\) 增到最大，形变也由 \(0\) 增到最大，因此动能和势能都增加。 这部分增加的能量来自相邻质元通过相互作用做的功，也就是能量随波前进传递进来，选 c。 易错点： 不能用孤立振子的“动能势能相互转化”套行波；行波质元的总能量在最大位移处为零、在平衡位置处最大，并且是“边接收边传出”。">
   <div class="q-head">
     <div class="q-label"><span class="q-no">选 10</span><span class="q-type">选择题</span></div>
     <div class="q-tags"><span class="qt">机械波</span><span class="qt">波的能量传播</span></div>
@@ -1836,6 +2205,12 @@ x=x_1+x_2
 <div class="option"><span class="opt-key">C</span><span class="opt-body">它从相邻的一段媒质质元获得能量，其能量逐渐增加。</span></div>
 <div class="option"><span class="opt-key">D</span><span class="opt-body">它把自己的能量传给相邻的一段媒质质元，其能量逐渐减小。</span></div>
 </div>
+      
+      <div class="quiz-ui" data-quiz-ui="mc">
+        <div class="quiz-ui-label">自测作答 · 点选一个选项（也可直接点上面选项）</div>
+        <div class="quiz-opts"><button class="quiz-opt mc-opt" type="button" data-val="A">A</button><button class="quiz-opt mc-opt" type="button" data-val="B">B</button><button class="quiz-opt mc-opt" type="button" data-val="C">C</button><button class="quiz-opt mc-opt" type="button" data-val="D">D</button></div>
+      </div>
+      <div class="quiz-feedback" hidden></div>
     </div>
     <div class="q-answer">
       <div class="pane-label">答案与解析</div>
@@ -1844,11 +2219,11 @@ x=x_1+x_2
 <p>这部分增加的能量来自相邻质元通过相互作用做的功，也就是能量随波前进传递进来，选 C。</p>
 <div class="trap"><b>易错点：</b>不能用孤立振子的“动能势能相互转化”套行波；行波质元的总能量在最大位移处为零、在平衡位置处最大，并且是“边接收边传出”。</div></div>
     </div>
-    <button class="reveal-btn" type="button"><span>先想 10 秒</span> 点开解析 ↓</button>
+    <button class="reveal-btn" type="button"><span>先想 10 秒，点开解析 ↓</span></button>
   </div>
 </article>
 
-<article class="q-card" id="q-mc-11" data-id="mc-11" data-type="mc" data-search="选择题 选 11 11 机械波 光程  在相同的时间内，一束波长为 \(\lambda\) 的单色光在空气中和在玻璃中： a 传播的路程相等，走过的光程相等。 b 传播的路程相等，走过的光程不相等。 c 传播的路程不相等，走过的光程相等。 d 传播的路程不相等，走过的光程不相等。 设时间为 \(t\)。空气中光速约为 \(c\)，玻璃中光速 \(v=c/n\)，几何路程分别为 \[ s_{\text{空气}}=ct,\qquad s_{\text{玻璃}}=\frac{c}{n}t, \] 显然路程不相等。光程定义为 \(l=ns\)，所以 \[ l_{\text{空气}}=1\cdot ct=ct,\qquad l_{\text{玻璃}}=n\cdot\frac{c}{n}t=ct. \] 光程相等，选 c。 易错点： 光程 \(l=ns\)，也可以理解为“在相同时间内，光在真空中会走的路程”。玻璃中路程短，但乘上 \(n\) 后光程相同。">
+<article class="q-card" id="q-mc-11" data-id="mc-11" data-type="mc" data-num="11" data-search="选择题 选 11 11 机械波 光程  在相同的时间内，一束波长为 \(\lambda\) 的单色光在空气中和在玻璃中： a 传播的路程相等，走过的光程相等。 b 传播的路程相等，走过的光程不相等。 c 传播的路程不相等，走过的光程相等。 d 传播的路程不相等，走过的光程不相等。 设时间为 \(t\)。空气中光速约为 \(c\)，玻璃中光速 \(v=c/n\)，几何路程分别为 \[ s_{\text{空气}}=ct,\qquad s_{\text{玻璃}}=\frac{c}{n}t, \] 显然路程不相等。光程定义为 \(l=ns\)，所以 \[ l_{\text{空气}}=1\cdot ct=ct,\qquad l_{\text{玻璃}}=n\cdot\frac{c}{n}t=ct. \] 光程相等，选 c。 易错点： 光程 \(l=ns\)，也可以理解为“在相同时间内，光在真空中会走的路程”。玻璃中路程短，但乘上 \(n\) 后光程相同。">
   <div class="q-head">
     <div class="q-label"><span class="q-no">选 11</span><span class="q-type">选择题</span></div>
     <div class="q-tags"><span class="qt">机械波</span><span class="qt">光程</span></div>
@@ -1866,6 +2241,12 @@ x=x_1+x_2
 <div class="option"><span class="opt-key">C</span><span class="opt-body">传播的路程不相等，走过的光程相等。</span></div>
 <div class="option"><span class="opt-key">D</span><span class="opt-body">传播的路程不相等，走过的光程不相等。</span></div>
 </div>
+      
+      <div class="quiz-ui" data-quiz-ui="mc">
+        <div class="quiz-ui-label">自测作答 · 点选一个选项（也可直接点上面选项）</div>
+        <div class="quiz-opts"><button class="quiz-opt mc-opt" type="button" data-val="A">A</button><button class="quiz-opt mc-opt" type="button" data-val="B">B</button><button class="quiz-opt mc-opt" type="button" data-val="C">C</button><button class="quiz-opt mc-opt" type="button" data-val="D">D</button></div>
+      </div>
+      <div class="quiz-feedback" hidden></div>
     </div>
     <div class="q-answer">
       <div class="pane-label">答案与解析</div>
@@ -1882,11 +2263,11 @@ L_{\text{玻璃}}=n\cdot\frac{c}{n}t=ct.
 <p>光程相等，选 C。</p>
 <div class="trap"><b>易错点：</b>光程 \(L=ns\)，也可以理解为“在相同时间内，光在真空中会走的路程”。玻璃中路程短，但乘上 \(n\) 后光程相同。</div></div>
     </div>
-    <button class="reveal-btn" type="button"><span>先想 10 秒</span> 点开解析 ↓</button>
+    <button class="reveal-btn" type="button"><span>先想 10 秒，点开解析 ↓</span></button>
   </div>
 </article>
 
-<article class="q-card" id="q-mc-12" data-id="mc-12" data-type="mc" data-search="选择题 选 12 12 波动光学 双缝干涉  在双缝干涉实验中，屏幕 \(e\) 上的 \(p\) 点处是明条纹。若将缝 \(s_2\) 盖住，并在 \(s_1s_2\) 连线的垂直平分面处放一高折射率介质反射面 \(m\)，则此时： a \(p\) 点处仍为明条纹。 b \(p\) 点处为暗条纹。 c 不能确定 \(p\) 点处是明条纹还是暗条纹。 d 无干涉条纹。 第一步：找镜像。 反射面 \(m\) 在 \(s_1s_2\) 连线的垂直平分面内，\(s_1\) 关于 \(m\) 的对称点正好是 \(s_2\)。所以光走 \(s_1\to m\to p\) 的路程，等于原图中 \(s_2\to p\) 的路程；原来两束光的光程差就是 \[ \delta_0=r_2-r_1=k\lambda\qquad(p\text{ 原为明纹}). \] 图：原双缝（左）与加盖反射面 m 后（右）的等效光路 第二步：数半波损失。 反射面是“高折射率介质”，光从空气（光疏）射向它（光密）再反射，反射光相位突变 \(\pi\)，相当于在反射光光程上额外加 \(\lambda/2\)： \[ \delta_{\text{附}}=\frac{\lambda}{2},\qquad \delta&#x27;=\delta_0+\frac{\lambda}{2}=k\lambda+\frac{\lambda}{2}=\left(k+\frac12\right)\lambda. \] 新的光程差是半波长的奇数倍，满足暗纹条件，所以 \(p\) 点由明变暗，选 b。 易错点： ① 先由垂直平分面说明“镜像＝原 \(s_2\)”，路程不用重新算；② “高折射率介质反射面”是关键词，光疏→光密反射一定有半波损失 \(\lambda/2\)；③ 原来明纹，相位翻转 \(\pi\) 后一定是暗纹。">
+<article class="q-card" id="q-mc-12" data-id="mc-12" data-type="mc" data-num="12" data-search="选择题 选 12 12 波动光学 双缝干涉  在双缝干涉实验中，屏幕 \(e\) 上的 \(p\) 点处是明条纹。若将缝 \(s_2\) 盖住，并在 \(s_1s_2\) 连线的垂直平分面处放一高折射率介质反射面 \(m\)，则此时： a \(p\) 点处仍为明条纹。 b \(p\) 点处为暗条纹。 c 不能确定 \(p\) 点处是明条纹还是暗条纹。 d 无干涉条纹。 第一步：找镜像。 反射面 \(m\) 在 \(s_1s_2\) 连线的垂直平分面内，\(s_1\) 关于 \(m\) 的对称点正好是 \(s_2\)。所以光走 \(s_1\to m\to p\) 的路程，等于原图中 \(s_2\to p\) 的路程；原来两束光的光程差就是 \[ \delta_0=r_2-r_1=k\lambda\qquad(p\text{ 原为明纹}). \] 图：原双缝（左）与加盖反射面 m 后（右）的等效光路 第二步：数半波损失。 反射面是“高折射率介质”，光从空气（光疏）射向它（光密）再反射，反射光相位突变 \(\pi\)，相当于在反射光光程上额外加 \(\lambda/2\)： \[ \delta_{\text{附}}=\frac{\lambda}{2},\qquad \delta&#x27;=\delta_0+\frac{\lambda}{2}=k\lambda+\frac{\lambda}{2}=\left(k+\frac12\right)\lambda. \] 新的光程差是半波长的奇数倍，满足暗纹条件，所以 \(p\) 点由明变暗，选 b。 易错点： ① 先由垂直平分面说明“镜像＝原 \(s_2\)”，路程不用重新算；② “高折射率介质反射面”是关键词，光疏→光密反射一定有半波损失 \(\lambda/2\)；③ 原来明纹，相位翻转 \(\pi\) 后一定是暗纹。">
   <div class="q-head">
     <div class="q-label"><span class="q-no">选 12</span><span class="q-type">选择题</span></div>
     <div class="q-tags"><span class="qt">波动光学</span><span class="qt">双缝干涉</span></div>
@@ -1904,6 +2285,12 @@ L_{\text{玻璃}}=n\cdot\frac{c}{n}t=ct.
 <div class="option"><span class="opt-key">C</span><span class="opt-body">不能确定 \(P\) 点处是明条纹还是暗条纹。</span></div>
 <div class="option"><span class="opt-key">D</span><span class="opt-body">无干涉条纹。</span></div>
 </div>
+      
+      <div class="quiz-ui" data-quiz-ui="mc">
+        <div class="quiz-ui-label">自测作答 · 点选一个选项（也可直接点上面选项）</div>
+        <div class="quiz-opts"><button class="quiz-opt mc-opt" type="button" data-val="A">A</button><button class="quiz-opt mc-opt" type="button" data-val="B">B</button><button class="quiz-opt mc-opt" type="button" data-val="C">C</button><button class="quiz-opt mc-opt" type="button" data-val="D">D</button></div>
+      </div>
+      <div class="quiz-feedback" hidden></div>
     </div>
     <div class="q-answer">
       <div class="pane-label">答案与解析</div>
@@ -1969,11 +2356,11 @@ L_{\text{玻璃}}=n\cdot\frac{c}{n}t=ct.
 <p>新的光程差是半波长的奇数倍，满足暗纹条件，所以 \(P\) 点由明变暗，选 B。</p>
 <div class="trap"><b>易错点：</b>① 先由垂直平分面说明“镜像＝原 \(S_2\)”，路程不用重新算；② “高折射率介质反射面”是关键词，光疏→光密反射一定有半波损失 \(\lambda/2\)；③ 原来明纹，相位翻转 \(\pi\) 后一定是暗纹。</div></div>
     </div>
-    <button class="reveal-btn" type="button"><span>先想 10 秒</span> 点开解析 ↓</button>
+    <button class="reveal-btn" type="button"><span>先想 10 秒，点开解析 ↓</span></button>
   </div>
 </article>
 
-<article class="q-card" id="q-mc-13" data-id="mc-13" data-type="mc" data-search="选择题 选 13 13 波动光学 增透膜 薄膜干涉  在玻璃（折射率 \(n_3=1.60\)）表面镀一层 \(\mathrm{mgf_2}\)（折射率 \(n_2=1.38\)）薄膜作为增透膜。为了使波长为 \(500\ \mathrm{nm}\) 的光从空气（\(n_1=1.00\)）正入射时尽可能少反射，\(\mathrm{mgf_2}\) 薄膜的最少厚度应是： a \(78.1\ \mathrm{nm}\) b \(90.6\ \mathrm{nm}\) c \(125\ \mathrm{nm}\) d \(181\ \mathrm{nm}\) e \(250\ \mathrm{nm}\) 折射率关系为 \(n_1\lt n_2\lt n_3\)。光在空气—膜、膜—玻璃两个界面反射时，都是由光疏到光密，都会发生半波损失，两者相互抵消，因此不需要额外加 \(\lambda/2\)。 正入射时反射光相消（增透）条件为 \[ 2n_2d=(k+\tfrac12)\lambda\qquad(k=0,1,2,\cdots). \] 最小厚度取 \(k=0\)： \[ d_{\min}=\frac{\lambda}{4n_2} =\frac{500}{4\times1.38} \approx90.6\ \mathrm{nm}. \] 选 b。 易错点： 先判断两界面反射是否有 相同的半波损失 ；这里都有，反而不用加 \(\lambda/2\)，最小厚度是 \(\lambda/(4n_2)\)。">
+<article class="q-card" id="q-mc-13" data-id="mc-13" data-type="mc" data-num="13" data-search="选择题 选 13 13 波动光学 增透膜 薄膜干涉  在玻璃（折射率 \(n_3=1.60\)）表面镀一层 \(\mathrm{mgf_2}\)（折射率 \(n_2=1.38\)）薄膜作为增透膜。为了使波长为 \(500\ \mathrm{nm}\) 的光从空气（\(n_1=1.00\)）正入射时尽可能少反射，\(\mathrm{mgf_2}\) 薄膜的最少厚度应是： a \(78.1\ \mathrm{nm}\) b \(90.6\ \mathrm{nm}\) c \(125\ \mathrm{nm}\) d \(181\ \mathrm{nm}\) e \(250\ \mathrm{nm}\) 折射率关系为 \(n_1\lt n_2\lt n_3\)。光在空气—膜、膜—玻璃两个界面反射时，都是由光疏到光密，都会发生半波损失，两者相互抵消，因此不需要额外加 \(\lambda/2\)。 正入射时反射光相消（增透）条件为 \[ 2n_2d=(k+\tfrac12)\lambda\qquad(k=0,1,2,\cdots). \] 最小厚度取 \(k=0\)： \[ d_{\min}=\frac{\lambda}{4n_2} =\frac{500}{4\times1.38} \approx90.6\ \mathrm{nm}. \] 选 b。 易错点： 先判断两界面反射是否有 相同的半波损失 ；这里都有，反而不用加 \(\lambda/2\)，最小厚度是 \(\lambda/(4n_2)\)。">
   <div class="q-head">
     <div class="q-label"><span class="q-no">选 13</span><span class="q-type">选择题</span></div>
     <div class="q-tags"><span class="qt">波动光学</span><span class="qt">增透膜</span><span class="qt">薄膜干涉</span></div>
@@ -1992,6 +2379,12 @@ L_{\text{玻璃}}=n\cdot\frac{c}{n}t=ct.
 <div class="option"><span class="opt-key">D</span><span class="opt-body">\(181\ \mathrm{nm}\)</span></div>
 <div class="option"><span class="opt-key">E</span><span class="opt-body">\(250\ \mathrm{nm}\)</span></div>
 </div>
+      
+      <div class="quiz-ui" data-quiz-ui="mc">
+        <div class="quiz-ui-label">自测作答 · 点选一个选项（也可直接点上面选项）</div>
+        <div class="quiz-opts"><button class="quiz-opt mc-opt" type="button" data-val="A">A</button><button class="quiz-opt mc-opt" type="button" data-val="B">B</button><button class="quiz-opt mc-opt" type="button" data-val="C">C</button><button class="quiz-opt mc-opt" type="button" data-val="D">D</button><button class="quiz-opt mc-opt" type="button" data-val="E">E</button></div>
+      </div>
+      <div class="quiz-feedback" hidden></div>
     </div>
     <div class="q-answer">
       <div class="pane-label">答案与解析</div>
@@ -2010,11 +2403,11 @@ d_{\min}=\frac{\lambda}{4n_2}
 <p>选 B。</p>
 <div class="trap"><b>易错点：</b>先判断两界面反射是否有<strong>相同的半波损失</strong>；这里都有，反而不用加 \(\lambda/2\)，最小厚度是 \(\lambda/(4n_2)\)。</div></div>
     </div>
-    <button class="reveal-btn" type="button"><span>先想 10 秒</span> 点开解析 ↓</button>
+    <button class="reveal-btn" type="button"><span>先想 10 秒，点开解析 ↓</span></button>
   </div>
 </article>
 
-<article class="q-card" id="q-mc-14" data-id="mc-14" data-type="mc" data-search="选择题 选 14 14 波动光学 单缝衍射  在单缝夫琅禾费衍射实验中，波长为 \(\lambda\) 的单色光垂直入射在宽度为 \(a=4\lambda\) 的单缝上，对应于衍射角为 \(30^\circ\) 的方向，单缝处波阵面可分成的半波带数目为： a 2 个 b 4 个 c 6 个 d 8 个 记清符号：\(a\) 是 单缝宽度 （拉丁字母 a，不是希腊字母 \(\alpha\)）。单缝上下两边缘光线沿衍射角 \(\theta\) 方向的最大光程差为 \[ \delta=a\sin\theta=4\lambda\cdot\sin30^\circ=4\lambda\cdot\frac12=2\lambda. \] 图：单缝边缘光程差 δ=a sinθ，每 λ/2 划一个半波带，共 4 个 半波带法：把单缝波阵面按“相邻两带对应光程差 \(\lambda/2\)”来切，所以半波带数 \[ n=\frac{\delta}{\lambda/2}=\frac{a\sin\theta}{\lambda/2}=\frac{2\lambda}{\lambda/2}=4. \] 选 b。此时正好分成 4 个半波带（偶数带），两两相消，对应第二级暗纹（\(a\sin\theta=2\lambda\)）。 易错点： ① 半波带数 \(n=2a\sin\theta/\lambda\)，不要直接把 \(a\sin\theta/\lambda=2\) 当成半波带数；② \(a\) 是缝宽；若教材出现 \(\alpha=\pi a\sin\theta/\lambda\)，那是单缝衍射的相位参数，不是缝宽。">
+<article class="q-card" id="q-mc-14" data-id="mc-14" data-type="mc" data-num="14" data-search="选择题 选 14 14 波动光学 单缝衍射  在单缝夫琅禾费衍射实验中，波长为 \(\lambda\) 的单色光垂直入射在宽度为 \(a=4\lambda\) 的单缝上，对应于衍射角为 \(30^\circ\) 的方向，单缝处波阵面可分成的半波带数目为： a 2 个 b 4 个 c 6 个 d 8 个 记清符号：\(a\) 是 单缝宽度 （拉丁字母 a，不是希腊字母 \(\alpha\)）。单缝上下两边缘光线沿衍射角 \(\theta\) 方向的最大光程差为 \[ \delta=a\sin\theta=4\lambda\cdot\sin30^\circ=4\lambda\cdot\frac12=2\lambda. \] 图：单缝边缘光程差 δ=a sinθ，每 λ/2 划一个半波带，共 4 个 半波带法：把单缝波阵面按“相邻两带对应光程差 \(\lambda/2\)”来切，所以半波带数 \[ n=\frac{\delta}{\lambda/2}=\frac{a\sin\theta}{\lambda/2}=\frac{2\lambda}{\lambda/2}=4. \] 选 b。此时正好分成 4 个半波带（偶数带），两两相消，对应第二级暗纹（\(a\sin\theta=2\lambda\)）。 易错点： ① 半波带数 \(n=2a\sin\theta/\lambda\)，不要直接把 \(a\sin\theta/\lambda=2\) 当成半波带数；② \(a\) 是缝宽；若教材出现 \(\alpha=\pi a\sin\theta/\lambda\)，那是单缝衍射的相位参数，不是缝宽。">
   <div class="q-head">
     <div class="q-label"><span class="q-no">选 14</span><span class="q-type">选择题</span></div>
     <div class="q-tags"><span class="qt">波动光学</span><span class="qt">单缝衍射</span></div>
@@ -2032,6 +2425,12 @@ d_{\min}=\frac{\lambda}{4n_2}
 <div class="option"><span class="opt-key">C</span><span class="opt-body">6 个</span></div>
 <div class="option"><span class="opt-key">D</span><span class="opt-body">8 个</span></div>
 </div>
+      
+      <div class="quiz-ui" data-quiz-ui="mc">
+        <div class="quiz-ui-label">自测作答 · 点选一个选项（也可直接点上面选项）</div>
+        <div class="quiz-opts"><button class="quiz-opt mc-opt" type="button" data-val="A">A</button><button class="quiz-opt mc-opt" type="button" data-val="B">B</button><button class="quiz-opt mc-opt" type="button" data-val="C">C</button><button class="quiz-opt mc-opt" type="button" data-val="D">D</button></div>
+      </div>
+      <div class="quiz-feedback" hidden></div>
     </div>
     <div class="q-answer">
       <div class="pane-label">答案与解析</div>
@@ -2096,11 +2495,11 @@ N=\frac{\Delta}{\lambda/2}=\frac{a\sin\theta}{\lambda/2}=\frac{2\lambda}{\lambda
 <p>选 B。此时正好分成 4 个半波带（偶数带），两两相消，对应第二级暗纹（\(a\sin\theta=2\lambda\)）。</p>
 <div class="trap"><b>易错点：</b>① 半波带数 \(N=2a\sin\theta/\lambda\)，不要直接把 \(a\sin\theta/\lambda=2\) 当成半波带数；② \(a\) 是缝宽；若教材出现 \(\alpha=\pi a\sin\theta/\lambda\)，那是单缝衍射的相位参数，不是缝宽。</div></div>
     </div>
-    <button class="reveal-btn" type="button"><span>先想 10 秒</span> 点开解析 ↓</button>
+    <button class="reveal-btn" type="button"><span>先想 10 秒，点开解析 ↓</span></button>
   </div>
 </article>
 
-<article class="q-card" id="q-mc-15" data-id="mc-15" data-type="mc" data-search="选择题 选 15 15 波动光学 单缝衍射  波长为 \(\lambda\) 的单色平行光垂直入射到一狭缝上，若第一级暗纹的位置对应的衍射角为 \(\theta=30^\circ\)，则缝宽的大小为： a \(\lambda/2\) b \(\lambda\) c \(2\lambda\) d \(3\lambda\) 单缝衍射第一级暗纹条件为 \[ a\sin30^\circ=\lambda. \] 所以 \[ a=\frac{\lambda}{\sin30^\circ}=2\lambda. \] 选 c。 易错点： 单缝暗纹是 \(a\sin\theta=k\lambda\)，缝宽越窄，衍射越明显（同样的 \(k\) 对应更大的 \(\theta\)）。">
+<article class="q-card" id="q-mc-15" data-id="mc-15" data-type="mc" data-num="15" data-search="选择题 选 15 15 波动光学 单缝衍射  波长为 \(\lambda\) 的单色平行光垂直入射到一狭缝上，若第一级暗纹的位置对应的衍射角为 \(\theta=30^\circ\)，则缝宽的大小为： a \(\lambda/2\) b \(\lambda\) c \(2\lambda\) d \(3\lambda\) 单缝衍射第一级暗纹条件为 \[ a\sin30^\circ=\lambda. \] 所以 \[ a=\frac{\lambda}{\sin30^\circ}=2\lambda. \] 选 c。 易错点： 单缝暗纹是 \(a\sin\theta=k\lambda\)，缝宽越窄，衍射越明显（同样的 \(k\) 对应更大的 \(\theta\)）。">
   <div class="q-head">
     <div class="q-label"><span class="q-no">选 15</span><span class="q-type">选择题</span></div>
     <div class="q-tags"><span class="qt">波动光学</span><span class="qt">单缝衍射</span></div>
@@ -2118,6 +2517,12 @@ N=\frac{\Delta}{\lambda/2}=\frac{a\sin\theta}{\lambda/2}=\frac{2\lambda}{\lambda
 <div class="option"><span class="opt-key">C</span><span class="opt-body">\(2\lambda\)</span></div>
 <div class="option"><span class="opt-key">D</span><span class="opt-body">\(3\lambda\)</span></div>
 </div>
+      
+      <div class="quiz-ui" data-quiz-ui="mc">
+        <div class="quiz-ui-label">自测作答 · 点选一个选项（也可直接点上面选项）</div>
+        <div class="quiz-opts"><button class="quiz-opt mc-opt" type="button" data-val="A">A</button><button class="quiz-opt mc-opt" type="button" data-val="B">B</button><button class="quiz-opt mc-opt" type="button" data-val="C">C</button><button class="quiz-opt mc-opt" type="button" data-val="D">D</button></div>
+      </div>
+      <div class="quiz-feedback" hidden></div>
     </div>
     <div class="q-answer">
       <div class="pane-label">答案与解析</div>
@@ -2133,11 +2538,11 @@ a=\frac{\lambda}{\sin30^\circ}=2\lambda.
 <p>选 C。</p>
 <div class="trap"><b>易错点：</b>单缝暗纹是 \(a\sin\theta=k\lambda\)，缝宽越窄，衍射越明显（同样的 \(k\) 对应更大的 \(\theta\)）。</div></div>
     </div>
-    <button class="reveal-btn" type="button"><span>先想 10 秒</span> 点开解析 ↓</button>
+    <button class="reveal-btn" type="button"><span>先想 10 秒，点开解析 ↓</span></button>
   </div>
 </article>
 
-<article class="q-card" id="q-mc-16" data-id="mc-16" data-type="mc" data-search="选择题 选 16 16 波动光学 光栅 缺级  在光栅光谱中，假如所有偶数级次的主极大都恰好在单缝衍射的暗纹方向上，因而实际上不出现，那么此光栅每个透光缝宽度 \(a\) 和相邻两缝间不透光部分宽度 \(b\) 的关系为： a \(a=0.5b\) b \(a=b\) c \(a=2b\) d \(a=3b\) 按笔记的两套级次记号：光栅常数 \(d=a+b\)；主极大满足 \(d\sin\theta=k\lambda\)，其中 \(k=0,\pm1,\pm2,\cdots\) 是 主极大级次 ；单缝衍射暗纹满足 \(a\sin\theta=k&#x27;\lambda\)，其中 \(k&#x27;=1,2,3,\cdots\) 是 单缝暗纹级次 。两式相除，缺级条件为 \[ \frac{d}{a}=\frac{k}{k&#x27;}\quad\longrightarrow\quad k=\frac{d}{a}k&#x27;. \] 图：d/a=2 时的缺级图——k=2、4、6 落在单缝包络零点上，不出现 “所有偶数级都缺”，即最先缺的是 \(k=2\)，它对应第一条单缝暗纹 \(k&#x27;=1\)： \[ 2=\frac{d}{a}\times1\quad\longrightarrow\quad \frac{d}{a}=2 \quad\longrightarrow\quad a+b=2a\quad\longrightarrow\quad a=b. \] 验证：此时缺级 \(k=2k&#x27;=2,4,6,\cdots\)，正好所有偶数级都缺，选 b。 易错点： \(k\) 是主极大级次（缺掉的那条），\(k&#x27;\) 是单缝暗纹级次；别把 \(k&#x27;\) 当成主极大级次。选项对应：a \(a=0.5b\rightarrow d/a=3\) 缺 \(3,6,9\cdots\)；c \(a=2b\rightarrow d/a=3/2\) 缺 \(3,6,9\cdots\)；d \(a=3b\rightarrow d/a=4/3\) 缺 \(4,8,12\cdots\)，都不是所有偶数级。">
+<article class="q-card" id="q-mc-16" data-id="mc-16" data-type="mc" data-num="16" data-search="选择题 选 16 16 波动光学 光栅 缺级  在光栅光谱中，假如所有偶数级次的主极大都恰好在单缝衍射的暗纹方向上，因而实际上不出现，那么此光栅每个透光缝宽度 \(a\) 和相邻两缝间不透光部分宽度 \(b\) 的关系为： a \(a=0.5b\) b \(a=b\) c \(a=2b\) d \(a=3b\) 按笔记的两套级次记号：光栅常数 \(d=a+b\)；主极大满足 \(d\sin\theta=k\lambda\)，其中 \(k=0,\pm1,\pm2,\cdots\) 是 主极大级次 ；单缝衍射暗纹满足 \(a\sin\theta=k&#x27;\lambda\)，其中 \(k&#x27;=1,2,3,\cdots\) 是 单缝暗纹级次 。两式相除，缺级条件为 \[ \frac{d}{a}=\frac{k}{k&#x27;}\quad\longrightarrow\quad k=\frac{d}{a}k&#x27;. \] 图：d/a=2 时的缺级图——k=2、4、6 落在单缝包络零点上，不出现 “所有偶数级都缺”，即最先缺的是 \(k=2\)，它对应第一条单缝暗纹 \(k&#x27;=1\)： \[ 2=\frac{d}{a}\times1\quad\longrightarrow\quad \frac{d}{a}=2 \quad\longrightarrow\quad a+b=2a\quad\longrightarrow\quad a=b. \] 验证：此时缺级 \(k=2k&#x27;=2,4,6,\cdots\)，正好所有偶数级都缺，选 b。 易错点： \(k\) 是主极大级次（缺掉的那条），\(k&#x27;\) 是单缝暗纹级次；别把 \(k&#x27;\) 当成主极大级次。选项对应：a \(a=0.5b\rightarrow d/a=3\) 缺 \(3,6,9\cdots\)；c \(a=2b\rightarrow d/a=3/2\) 缺 \(3,6,9\cdots\)；d \(a=3b\rightarrow d/a=4/3\) 缺 \(4,8,12\cdots\)，都不是所有偶数级。">
   <div class="q-head">
     <div class="q-label"><span class="q-no">选 16</span><span class="q-type">选择题</span></div>
     <div class="q-tags"><span class="qt">波动光学</span><span class="qt">光栅</span><span class="qt">缺级</span></div>
@@ -2155,6 +2560,12 @@ a=\frac{\lambda}{\sin30^\circ}=2\lambda.
 <div class="option"><span class="opt-key">C</span><span class="opt-body">\(a=2b\)</span></div>
 <div class="option"><span class="opt-key">D</span><span class="opt-body">\(a=3b\)</span></div>
 </div>
+      
+      <div class="quiz-ui" data-quiz-ui="mc">
+        <div class="quiz-ui-label">自测作答 · 点选一个选项（也可直接点上面选项）</div>
+        <div class="quiz-opts"><button class="quiz-opt mc-opt" type="button" data-val="A">A</button><button class="quiz-opt mc-opt" type="button" data-val="B">B</button><button class="quiz-opt mc-opt" type="button" data-val="C">C</button><button class="quiz-opt mc-opt" type="button" data-val="D">D</button></div>
+      </div>
+      <div class="quiz-feedback" hidden></div>
     </div>
     <div class="q-answer">
       <div class="pane-label">答案与解析</div>
@@ -2216,11 +2627,11 @@ a=\frac{\lambda}{\sin30^\circ}=2\lambda.
 <p>验证：此时缺级 \(k=2k'=2,4,6,\cdots\)，正好所有偶数级都缺，选 B。</p>
 <div class="trap"><b>易错点：</b>\(k\) 是主极大级次（缺掉的那条），\(k'\) 是单缝暗纹级次；别把 \(k'\) 当成主极大级次。选项对应：A \(a=0.5b\Rightarrow d/a=3\) 缺 \(3,6,9\cdots\)；C \(a=2b\Rightarrow d/a=3/2\) 缺 \(3,6,9\cdots\)；D \(a=3b\Rightarrow d/a=4/3\) 缺 \(4,8,12\cdots\)，都不是所有偶数级。</div></div>
     </div>
-    <button class="reveal-btn" type="button"><span>先想 10 秒</span> 点开解析 ↓</button>
+    <button class="reveal-btn" type="button"><span>先想 10 秒，点开解析 ↓</span></button>
   </div>
 </article>
 
-<article class="q-card" id="q-mc-17" data-id="mc-17" data-type="mc" data-search="选择题 选 17 17 波动光学 光栅 色散  一束白光垂直照射在一光栅上，在形成的同一级光栅光谱中，偏离中央明纹最远的是： a 紫光 b 绿光 c 黄光 d 红光 光栅主极大： \[ d\sin\theta=k\lambda. \] 同一级次 \(k\) 下，\(\sin\theta\propto\lambda\)。可见光中红光的波长最长，所以衍射角最大，偏离中央明纹最远。选 d。 易错点： 光栅光谱是“波长越长，偏得越远”，所以红光在外侧、紫光在内侧，和棱镜色散的顺序相反。">
+<article class="q-card" id="q-mc-17" data-id="mc-17" data-type="mc" data-num="17" data-search="选择题 选 17 17 波动光学 光栅 色散  一束白光垂直照射在一光栅上，在形成的同一级光栅光谱中，偏离中央明纹最远的是： a 紫光 b 绿光 c 黄光 d 红光 光栅主极大： \[ d\sin\theta=k\lambda. \] 同一级次 \(k\) 下，\(\sin\theta\propto\lambda\)。可见光中红光的波长最长，所以衍射角最大，偏离中央明纹最远。选 d。 易错点： 光栅光谱是“波长越长，偏得越远”，所以红光在外侧、紫光在内侧，和棱镜色散的顺序相反。">
   <div class="q-head">
     <div class="q-label"><span class="q-no">选 17</span><span class="q-type">选择题</span></div>
     <div class="q-tags"><span class="qt">波动光学</span><span class="qt">光栅</span><span class="qt">色散</span></div>
@@ -2238,6 +2649,12 @@ a=\frac{\lambda}{\sin30^\circ}=2\lambda.
 <div class="option"><span class="opt-key">C</span><span class="opt-body">黄光</span></div>
 <div class="option"><span class="opt-key">D</span><span class="opt-body">红光</span></div>
 </div>
+      
+      <div class="quiz-ui" data-quiz-ui="mc">
+        <div class="quiz-ui-label">自测作答 · 点选一个选项（也可直接点上面选项）</div>
+        <div class="quiz-opts"><button class="quiz-opt mc-opt" type="button" data-val="A">A</button><button class="quiz-opt mc-opt" type="button" data-val="B">B</button><button class="quiz-opt mc-opt" type="button" data-val="C">C</button><button class="quiz-opt mc-opt" type="button" data-val="D">D</button></div>
+      </div>
+      <div class="quiz-feedback" hidden></div>
     </div>
     <div class="q-answer">
       <div class="pane-label">答案与解析</div>
@@ -2249,11 +2666,11 @@ d\sin\theta=k\lambda.
 <p>同一级次 \(k\) 下，\(\sin\theta\propto\lambda\)。可见光中红光的波长最长，所以衍射角最大，偏离中央明纹最远。选 D。</p>
 <div class="trap"><b>易错点：</b>光栅光谱是“波长越长，偏得越远”，所以红光在外侧、紫光在内侧，和棱镜色散的顺序相反。</div></div>
     </div>
-    <button class="reveal-btn" type="button"><span>先想 10 秒</span> 点开解析 ↓</button>
+    <button class="reveal-btn" type="button"><span>先想 10 秒，点开解析 ↓</span></button>
   </div>
 </article>
 
-<article class="q-card" id="q-mc-18" data-id="mc-18" data-type="mc" data-search="选择题 选 18 18 波动光学 偏振 布儒斯特定律  自然光以 \(60^\circ\) 的入射角照射到某两介质交界面时，反射光为完全线偏振光，则知折射光为： a 完全线偏振光且折射角是 \(30^\circ\)。 b 部分偏振光且只是在该光由真空入射到折射率为 \(\sqrt3\) 的介质时，折射角是 \(30^\circ\)。 c 部分偏振光，但须知两种介质的折射率才能确定折射角。 d 部分偏振光且折射角是 \(30^\circ\)。 反射光为完全线偏振光，说明此时入射角就是布儒斯特角： \[ i_b=60^\circ,\qquad \tan i_b=\frac{n_2}{n_1}. \] 布儒斯特角的关键性质是“反射光与折射光互相垂直”，所以 \[ i_b+r=90^\circ\quad\longrightarrow\quad r=30^\circ. \] 此时折射光只是部分偏振光（以平行于入射面的振动为主），不是完全偏振光。以上结论与具体折射率数值无关，选 d。 易错点： 布儒斯特角只让反射光完全偏振；折射光永远是部分偏振光，而且 \(i_b+r=90^\circ\) 与介质参数无关。">
+<article class="q-card" id="q-mc-18" data-id="mc-18" data-type="mc" data-num="18" data-search="选择题 选 18 18 波动光学 偏振 布儒斯特定律  自然光以 \(60^\circ\) 的入射角照射到某两介质交界面时，反射光为完全线偏振光，则知折射光为： a 完全线偏振光且折射角是 \(30^\circ\)。 b 部分偏振光且只是在该光由真空入射到折射率为 \(\sqrt3\) 的介质时，折射角是 \(30^\circ\)。 c 部分偏振光，但须知两种介质的折射率才能确定折射角。 d 部分偏振光且折射角是 \(30^\circ\)。 反射光为完全线偏振光，说明此时入射角就是布儒斯特角： \[ i_b=60^\circ,\qquad \tan i_b=\frac{n_2}{n_1}. \] 布儒斯特角的关键性质是“反射光与折射光互相垂直”，所以 \[ i_b+r=90^\circ\quad\longrightarrow\quad r=30^\circ. \] 此时折射光只是部分偏振光（以平行于入射面的振动为主），不是完全偏振光。以上结论与具体折射率数值无关，选 d。 易错点： 布儒斯特角只让反射光完全偏振；折射光永远是部分偏振光，而且 \(i_b+r=90^\circ\) 与介质参数无关。">
   <div class="q-head">
     <div class="q-label"><span class="q-no">选 18</span><span class="q-type">选择题</span></div>
     <div class="q-tags"><span class="qt">波动光学</span><span class="qt">偏振</span><span class="qt">布儒斯特定律</span></div>
@@ -2271,6 +2688,12 @@ d\sin\theta=k\lambda.
 <div class="option"><span class="opt-key">C</span><span class="opt-body">部分偏振光，但须知两种介质的折射率才能确定折射角。</span></div>
 <div class="option"><span class="opt-key">D</span><span class="opt-body">部分偏振光且折射角是 \(30^\circ\)。</span></div>
 </div>
+      
+      <div class="quiz-ui" data-quiz-ui="mc">
+        <div class="quiz-ui-label">自测作答 · 点选一个选项（也可直接点上面选项）</div>
+        <div class="quiz-opts"><button class="quiz-opt mc-opt" type="button" data-val="A">A</button><button class="quiz-opt mc-opt" type="button" data-val="B">B</button><button class="quiz-opt mc-opt" type="button" data-val="C">C</button><button class="quiz-opt mc-opt" type="button" data-val="D">D</button></div>
+      </div>
+      <div class="quiz-feedback" hidden></div>
     </div>
     <div class="q-answer">
       <div class="pane-label">答案与解析</div>
@@ -2286,11 +2709,11 @@ i_B+r=90^\circ\quad\Longrightarrow\quad r=30^\circ.
 <p>此时折射光只是部分偏振光（以平行于入射面的振动为主），不是完全偏振光。以上结论与具体折射率数值无关，选 D。</p>
 <div class="trap"><b>易错点：</b>布儒斯特角只让反射光完全偏振；折射光永远是部分偏振光，而且 \(i_B+r=90^\circ\) 与介质参数无关。</div></div>
     </div>
-    <button class="reveal-btn" type="button"><span>先想 10 秒</span> 点开解析 ↓</button>
+    <button class="reveal-btn" type="button"><span>先想 10 秒，点开解析 ↓</span></button>
   </div>
 </article>
 
-<article class="q-card" id="q-mc-19" data-id="mc-19" data-type="mc" data-search="选择题 选 19 19 波动光学 偏振 马吕斯定律  如果两个偏振片堆叠在一起，且偏振化方向之间夹角为 \(60^\circ\)，光强为 \(i_0\) 的自然光垂直入射在偏振片上，则出射光强为： a \(i_0/8\) b \(i_0/4\) c \(3i_0/8\) d \(3i_0/4\) 自然光通过第一片偏振片后，光强减半： \[ i_1=\frac{i_0}{2}. \] 再通过第二片，夹角 \(\theta=60^\circ\)，由马吕斯定律： \[ i_2=i_1\cos^2 60^\circ =\frac{i_0}{2}\times\left(\frac12\right)^2 =\frac{i_0}{8}. \] 选 a。 易错点： 自然光过第一片必减半；后面才用 \(\cos^2\theta\)，不要一上来就对 \(i_0\) 用马吕斯定律。">
+<article class="q-card" id="q-mc-19" data-id="mc-19" data-type="mc" data-num="19" data-search="选择题 选 19 19 波动光学 偏振 马吕斯定律  如果两个偏振片堆叠在一起，且偏振化方向之间夹角为 \(60^\circ\)，光强为 \(i_0\) 的自然光垂直入射在偏振片上，则出射光强为： a \(i_0/8\) b \(i_0/4\) c \(3i_0/8\) d \(3i_0/4\) 自然光通过第一片偏振片后，光强减半： \[ i_1=\frac{i_0}{2}. \] 再通过第二片，夹角 \(\theta=60^\circ\)，由马吕斯定律： \[ i_2=i_1\cos^2 60^\circ =\frac{i_0}{2}\times\left(\frac12\right)^2 =\frac{i_0}{8}. \] 选 a。 易错点： 自然光过第一片必减半；后面才用 \(\cos^2\theta\)，不要一上来就对 \(i_0\) 用马吕斯定律。">
   <div class="q-head">
     <div class="q-label"><span class="q-no">选 19</span><span class="q-type">选择题</span></div>
     <div class="q-tags"><span class="qt">波动光学</span><span class="qt">偏振</span><span class="qt">马吕斯定律</span></div>
@@ -2308,6 +2731,12 @@ i_B+r=90^\circ\quad\Longrightarrow\quad r=30^\circ.
 <div class="option"><span class="opt-key">C</span><span class="opt-body">\(3I_0/8\)</span></div>
 <div class="option"><span class="opt-key">D</span><span class="opt-body">\(3I_0/4\)</span></div>
 </div>
+      
+      <div class="quiz-ui" data-quiz-ui="mc">
+        <div class="quiz-ui-label">自测作答 · 点选一个选项（也可直接点上面选项）</div>
+        <div class="quiz-opts"><button class="quiz-opt mc-opt" type="button" data-val="A">A</button><button class="quiz-opt mc-opt" type="button" data-val="B">B</button><button class="quiz-opt mc-opt" type="button" data-val="C">C</button><button class="quiz-opt mc-opt" type="button" data-val="D">D</button></div>
+      </div>
+      <div class="quiz-feedback" hidden></div>
     </div>
     <div class="q-answer">
       <div class="pane-label">答案与解析</div>
@@ -2325,11 +2754,11 @@ I_2=I_1\cos^2 60^\circ
 <p>选 A。</p>
 <div class="trap"><b>易错点：</b>自然光过第一片必减半；后面才用 \(\cos^2\theta\)，不要一上来就对 \(I_0\) 用马吕斯定律。</div></div>
     </div>
-    <button class="reveal-btn" type="button"><span>先想 10 秒</span> 点开解析 ↓</button>
+    <button class="reveal-btn" type="button"><span>先想 10 秒，点开解析 ↓</span></button>
   </div>
 </article>
 
-<article class="q-card" id="q-mc-20" data-id="mc-20" data-type="mc" data-search="选择题 选 20 20 狭义相对论 相对论基本结论  在狭义相对论中，下列说法中哪些是正确的？ 一切运动物体相对于观察者的速度都不能大于真空中的光速。 质量、长度、时间的测量结果都是随物体与观察者的相对运动状态而改变的。 在一惯性系中发生于同一时刻、不同地点的两个事件在其他一切惯性系中也是同时发生的。 惯性系中的观察者观察一个与他作匀速相对运动的时钟时，会看到这时钟比与他相对静止的相同的时钟走得慢些。 a (1)，(3)，(4) b (1)，(2)，(4) c (1)，(2)，(3) d (2)，(3)，(4) （1）√：任何有静质量的物体速度都不能达到或超过 \(c\)；光在真空中速度为 \(c\)。 （2）√：按教材口径，相对论质量（能量）、长度、时间都会随相对运动状态变化；注意静质量是不变量。 （3）×：同时具有相对性。同一时刻、不同地点的两个事件，在相对运动的惯性系中一般不再同时。 （4）√：运动的钟变慢（时间膨胀），\(\delta t=\gamma\delta\tau&gt;\delta\tau\)。 正确的是（1）（2）（4），选 b。 易错点： “同时”不是绝对概念；但“同一地点、同一时刻”是同一时空点，才在所有参考系中都同时。">
+<article class="q-card" id="q-mc-20" data-id="mc-20" data-type="mc" data-num="20" data-search="选择题 选 20 20 狭义相对论 相对论基本结论  在狭义相对论中，下列说法中哪些是正确的？ 一切运动物体相对于观察者的速度都不能大于真空中的光速。 质量、长度、时间的测量结果都是随物体与观察者的相对运动状态而改变的。 在一惯性系中发生于同一时刻、不同地点的两个事件在其他一切惯性系中也是同时发生的。 惯性系中的观察者观察一个与他作匀速相对运动的时钟时，会看到这时钟比与他相对静止的相同的时钟走得慢些。 a (1)，(3)，(4) b (1)，(2)，(4) c (1)，(2)，(3) d (2)，(3)，(4) （1）√：任何有静质量的物体速度都不能达到或超过 \(c\)；光在真空中速度为 \(c\)。 （2）√：按教材口径，相对论质量（能量）、长度、时间都会随相对运动状态变化；注意静质量是不变量。 （3）×：同时具有相对性。同一时刻、不同地点的两个事件，在相对运动的惯性系中一般不再同时。 （4）√：运动的钟变慢（时间膨胀），\(\delta t=\gamma\delta\tau&gt;\delta\tau\)。 正确的是（1）（2）（4），选 b。 易错点： “同时”不是绝对概念；但“同一地点、同一时刻”是同一时空点，才在所有参考系中都同时。">
   <div class="q-head">
     <div class="q-label"><span class="q-no">选 20</span><span class="q-type">选择题</span></div>
     <div class="q-tags"><span class="qt">狭义相对论</span><span class="qt">相对论基本结论</span></div>
@@ -2353,6 +2782,12 @@ I_2=I_1\cos^2 60^\circ
 <div class="option"><span class="opt-key">C</span><span class="opt-body">(1)，(2)，(3)</span></div>
 <div class="option"><span class="opt-key">D</span><span class="opt-body">(2)，(3)，(4)</span></div>
 </div>
+      
+      <div class="quiz-ui" data-quiz-ui="mc">
+        <div class="quiz-ui-label">自测作答 · 点选一个选项（也可直接点上面选项）</div>
+        <div class="quiz-opts"><button class="quiz-opt mc-opt" type="button" data-val="A">A</button><button class="quiz-opt mc-opt" type="button" data-val="B">B</button><button class="quiz-opt mc-opt" type="button" data-val="C">C</button><button class="quiz-opt mc-opt" type="button" data-val="D">D</button></div>
+      </div>
+      <div class="quiz-feedback" hidden></div>
     </div>
     <div class="q-answer">
       <div class="pane-label">答案与解析</div>
@@ -2366,11 +2801,11 @@ I_2=I_1\cos^2 60^\circ
 <p>正确的是（1）（2）（4），选 B。</p>
 <div class="trap"><b>易错点：</b>“同时”不是绝对概念；但“同一地点、同一时刻”是同一时空点，才在所有参考系中都同时。</div></div>
     </div>
-    <button class="reveal-btn" type="button"><span>先想 10 秒</span> 点开解析 ↓</button>
+    <button class="reveal-btn" type="button"><span>先想 10 秒，点开解析 ↓</span></button>
   </div>
 </article>
 
-<article class="q-card" id="q-mc-21" data-id="mc-21" data-type="mc" data-search="选择题 选 21 21 狭义相对论 质能方程  某核电站年发电量为 100 亿度，它等于 \(36\times10^{15}\ \mathrm{j}\) 的能量。如果这是由核材料的全部静止能转化产生的，则需要消耗的核材料的质量为： a \(0.4\ \mathrm{kg}\) b \(0.8\ \mathrm{kg}\) c \((1/12)\times10^7\ \mathrm{kg}\) d \(12\times10^7\ \mathrm{kg}\) 由质能方程 \(e=mc^2\)，取 \(c\approx3.0\times10^8\ \mathrm{m/s}\)： \[ m=\frac{e}{c^2} =\frac{36\times10^{15}}{(3.0\times10^8)^2} =\frac{36\times10^{15}}{9.0\times10^{16}} =0.4\ \mathrm{kg}. \] 选 a。 易错点： 指数运算要小心：\((10^8)^2=10^{16}\)，别把 \(10^{15}/10^{16}\) 算成 \(10^{-2}\)。">
+<article class="q-card" id="q-mc-21" data-id="mc-21" data-type="mc" data-num="21" data-search="选择题 选 21 21 狭义相对论 质能方程  某核电站年发电量为 100 亿度，它等于 \(36\times10^{15}\ \mathrm{j}\) 的能量。如果这是由核材料的全部静止能转化产生的，则需要消耗的核材料的质量为： a \(0.4\ \mathrm{kg}\) b \(0.8\ \mathrm{kg}\) c \((1/12)\times10^7\ \mathrm{kg}\) d \(12\times10^7\ \mathrm{kg}\) 由质能方程 \(e=mc^2\)，取 \(c\approx3.0\times10^8\ \mathrm{m/s}\)： \[ m=\frac{e}{c^2} =\frac{36\times10^{15}}{(3.0\times10^8)^2} =\frac{36\times10^{15}}{9.0\times10^{16}} =0.4\ \mathrm{kg}. \] 选 a。 易错点： 指数运算要小心：\((10^8)^2=10^{16}\)，别把 \(10^{15}/10^{16}\) 算成 \(10^{-2}\)。">
   <div class="q-head">
     <div class="q-label"><span class="q-no">选 21</span><span class="q-type">选择题</span></div>
     <div class="q-tags"><span class="qt">狭义相对论</span><span class="qt">质能方程</span></div>
@@ -2388,6 +2823,12 @@ I_2=I_1\cos^2 60^\circ
 <div class="option"><span class="opt-key">C</span><span class="opt-body">\((1/12)\times10^7\ \mathrm{kg}\)</span></div>
 <div class="option"><span class="opt-key">D</span><span class="opt-body">\(12\times10^7\ \mathrm{kg}\)</span></div>
 </div>
+      
+      <div class="quiz-ui" data-quiz-ui="mc">
+        <div class="quiz-ui-label">自测作答 · 点选一个选项（也可直接点上面选项）</div>
+        <div class="quiz-opts"><button class="quiz-opt mc-opt" type="button" data-val="A">A</button><button class="quiz-opt mc-opt" type="button" data-val="B">B</button><button class="quiz-opt mc-opt" type="button" data-val="C">C</button><button class="quiz-opt mc-opt" type="button" data-val="D">D</button></div>
+      </div>
+      <div class="quiz-feedback" hidden></div>
     </div>
     <div class="q-answer">
       <div class="pane-label">答案与解析</div>
@@ -2402,7 +2843,7 @@ m=\frac{E}{c^2}
 <p>选 A。</p>
 <div class="trap"><b>易错点：</b>指数运算要小心：\((10^8)^2=10^{16}\)，别把 \(10^{15}/10^{16}\) 算成 \(10^{-2}\)。</div></div>
     </div>
-    <button class="reveal-btn" type="button"><span>先想 10 秒</span> 点开解析 ↓</button>
+    <button class="reveal-btn" type="button"><span>先想 10 秒，点开解析 ↓</span></button>
   </div>
 </article></div>
 </div>
@@ -2412,8 +2853,19 @@ m=\frac{E}{c^2}
     <div><span class="group-kicker">CALC · 07</span><h3>三、计算题</h3></div>
     <p>7 题 · 结果导向，步骤写全</p>
   </div>
+  
+  <div class="quiz-panel" data-quiz-panel="calc">
+    <div class="quiz-panel-head">
+      <div><b>计算题自测</b><span>共 7 题 · 把每空答案填好，完成后交卷</span></div>
+      <div class="quiz-panel-actions">
+        <button class="quiz-submit" type="button" data-submit="calc">提交本部分并批改</button>
+        <button class="quiz-reset" type="button" data-reset="calc" hidden>重做本部分</button>
+      </div>
+    </div>
+    <div class="quiz-result" data-result="calc" hidden></div>
+  </div>
   <div class="group-cards">
-<article class="q-card" id="q-calc-1" data-id="calc-1" data-type="calc" data-search="计算题 计 01 1 热力学 卡诺循环 热机效率  \(1\ \mathrm{mol}\) 理想气体在 \(t_1\) 的高温热源与 \(t_2\) 的低温热源间作卡诺循环（可逆的），在 \(t_1\) 的等温线上起始体积为 \(v_1\)，终止体积为 \(v_2\)。试求此气体在每一循环中： 热机的效率； 高温热源吸收的热量 \(q_1\)； 气体所作的净功 \(w\)； 气体传给低温热源的热量 \(q_2\)。 按热机方向（\(v_2&gt;v_1\)）取正值：\(\eta=1-\dfrac{t_2}{t_1}\)，\(q_1=rt_1\ln\dfrac{v_2}{v_1}\)，\(w=r(t_1-t_2)\ln\dfrac{v_2}{v_1}\)，\(q_2=rt_2\ln\dfrac{v_2}{v_1}\)。 （1）热机效率 卡诺热机效率只由两个热源的温度决定： \[ \eta=\frac{w}{q_1}=1-\frac{t_2}{t_1}. \] （2）高温热源吸收的热量 在 \(t_1\) 的等温膨胀过程中，\(\delta u=0\)，由第一定律 \(q_1=w_1\)： \[ q_1=\nu rt_1\ln\frac{v_2}{v_1} =rt_1\ln\frac{v_2}{v_1}. \] （3）每一循环的净功 \[ w=\eta q_1 =\left(1-\frac{t_2}{t_1}\right)rt_1\ln\frac{v_2}{v_1} =r(t_1-t_2)\ln\frac{v_2}{v_1}. \] （4）传给低温热源的热量 循环一周 \(\delta u=0\)，所以 \(q_1-q_2=w\)： \[ q_2=q_1-w =rt_2\ln\frac{v_2}{v_1}. \] 也可由卡诺循环的可逆关系直接得 \(\dfrac{q_1}{t_1}=\dfrac{q_2}{t_2}\)。 易错点： \(q_2\) 是“传给低温热源”的热量，取正值；等温过程 \(\delta u=0\)，但绝热过程不是，别在 \(t_1\) 等温线上用 \(c_v\delta t\)。">
+<article class="q-card" id="q-calc-1" data-id="calc-1" data-type="calc" data-num="1" data-search="计算题 计 01 1 热力学 卡诺循环 热机效率  \(1\ \mathrm{mol}\) 理想气体在 \(t_1\) 的高温热源与 \(t_2\) 的低温热源间作卡诺循环（可逆的），在 \(t_1\) 的等温线上起始体积为 \(v_1\)，终止体积为 \(v_2\)。试求此气体在每一循环中： 热机的效率； 高温热源吸收的热量 \(q_1\)； 气体所作的净功 \(w\)； 气体传给低温热源的热量 \(q_2\)。 按热机方向（\(v_2&gt;v_1\)）取正值：\(\eta=1-\dfrac{t_2}{t_1}\)，\(q_1=rt_1\ln\dfrac{v_2}{v_1}\)，\(w=r(t_1-t_2)\ln\dfrac{v_2}{v_1}\)，\(q_2=rt_2\ln\dfrac{v_2}{v_1}\)。 （1）热机效率 卡诺热机效率只由两个热源的温度决定： \[ \eta=\frac{w}{q_1}=1-\frac{t_2}{t_1}. \] （2）高温热源吸收的热量 在 \(t_1\) 的等温膨胀过程中，\(\delta u=0\)，由第一定律 \(q_1=w_1\)： \[ q_1=\nu rt_1\ln\frac{v_2}{v_1} =rt_1\ln\frac{v_2}{v_1}. \] （3）每一循环的净功 \[ w=\eta q_1 =\left(1-\frac{t_2}{t_1}\right)rt_1\ln\frac{v_2}{v_1} =r(t_1-t_2)\ln\frac{v_2}{v_1}. \] （4）传给低温热源的热量 循环一周 \(\delta u=0\)，所以 \(q_1-q_2=w\)： \[ q_2=q_1-w =rt_2\ln\frac{v_2}{v_1}. \] 也可由卡诺循环的可逆关系直接得 \(\dfrac{q_1}{t_1}=\dfrac{q_2}{t_2}\)。 易错点： \(q_2\) 是“传给低温热源”的热量，取正值；等温过程 \(\delta u=0\)，但绝热过程不是，别在 \(t_1\) 等温线上用 \(c_v\delta t\)。">
   <div class="q-head">
     <div class="q-label"><span class="q-no">计 01</span><span class="q-type">计算题</span></div>
     <div class="q-tags"><span class="qt">热力学</span><span class="qt">卡诺循环</span><span class="qt">热机效率</span></div>
@@ -2431,6 +2883,12 @@ m=\frac{E}{c^2}
 <li>气体所作的净功 \(W\)；</li>
 <li>气体传给低温热源的热量 \(Q_2\)。</li>
 </ol>
+      
+      <div class="quiz-ui" data-quiz-ui="calc">
+        <div class="quiz-ui-label">自测作答 · 直接填写答案（公式题写关键式，数值题写结果和单位）</div>
+        <div class="fib-list"><div class="fib-row"><label>（1）热机效率 η</label><input class="fib-input" type="text" data-qi="0" placeholder="如 1-T2/T1" autocomplete="off"></div><div class="fib-row"><label>（2）吸热 Q₁</label><input class="fib-input" type="text" data-qi="1" placeholder="如 R*T1*ln(V2/V1)" autocomplete="off"></div><div class="fib-row"><label>（3）净功 W</label><input class="fib-input" type="text" data-qi="2" placeholder="如 R*(T1-T2)*ln(V2/V1)" autocomplete="off"></div><div class="fib-row"><label>（4）放热 Q₂</label><input class="fib-input" type="text" data-qi="3" placeholder="如 R*T2*ln(V2/V1)" autocomplete="off"></div></div>
+      </div>
+      <div class="quiz-feedback" hidden></div>
     </div>
     <div class="q-answer">
       <div class="pane-label">答案与解析</div>
@@ -2462,11 +2920,11 @@ Q_2=Q_1-W
 <p>也可由卡诺循环的可逆关系直接得 \(\dfrac{Q_1}{T_1}=\dfrac{Q_2}{T_2}\)。</p>
 <div class="trap"><b>易错点：</b>\(Q_2\) 是“传给低温热源”的热量，取正值；等温过程 \(\Delta U=0\)，但绝热过程不是，别在 \(T_1\) 等温线上用 \(C_V\Delta T\)。</div></div>
     </div>
-    <button class="reveal-btn" type="button"><span>先想 10 秒</span> 点开解析 ↓</button>
+    <button class="reveal-btn" type="button"><span>先想 10 秒，点开解析 ↓</span></button>
   </div>
 </article>
 
-<article class="q-card" id="q-calc-2" data-id="calc-2" data-type="calc" data-search="计算题 计 02 2 机械波 波动方程 振动方程  一振幅为 \(10\ \mathrm{cm}\)、波长为 \(200\ \mathrm{cm}\) 的一维余弦波，沿 \(x\) 轴正向传播，波速为 \(100\ \mathrm{cm/s}\)。在 \(t=0\) 时原点处质点在平衡位置向正位移方向运动。求： 原点处质点的振动方程； 该波的波动表达式； 在 \(x=150\ \mathrm{cm}\) 处质点的振动方程。 \(y_0=0.10\sin(\pi t)\ \mathrm{m}\)；\(y=0.10\sin[\pi(t-x)]\ \mathrm{m}\)（\(x\) 以 m 计）；\(x=1.50\ \mathrm{m}\) 处 \(y=0.10\cos(\pi t)\ \mathrm{m}\)。 先统一为 si 单位： \(a=0.10\ \mathrm{m}\)，\(\lambda=2.00\ \mathrm{m}\)，\(u=1.00\ \mathrm{m/s}\)。 \[ \omega=\frac{2\pi u}{\lambda}=\pi\ \mathrm{s^{-1}},\qquad t=\frac{2\pi}{\omega}=2\ \mathrm{s},\qquad k=\frac{2\pi}{\lambda}=\pi\ \mathrm{m^{-1}}. \] （1）原点振动方程 设 \(y_0=a\cos(\omega t+\varphi_0)\)。\(t=0\) 时 \(y_0=0\)，且 \(v_0&gt;0\)： \[ \cos\varphi_0=0,\qquad -\sin\varphi_0&gt;0 \quad\longrightarrow\quad \varphi_0=-\frac{\pi}{2}. \] \[ y_0=0.10\cos\left(\pi t-\frac{\pi}{2}\right) =0.10\sin(\pi t)\ \mathrm{m}. \] （2）波动表达式 波沿 \(+x\) 传播，把 \(t\) 换成 \(t-\dfrac{x}{u}\)： \[ y(x,t)=0.10\cos\left[\pi\left(t-\frac{x}{1.00}\right)-\frac{\pi}{2}\right] =0.10\sin[\pi(t-x)]\ \mathrm{m}, \] 其中 \(x\) 以 m 计。若 \(x\) 以 cm 计，则写为 \[ y=10\sin\left[\pi\left(t-\frac{x}{100}\right)\right]\ \mathrm{cm}. \] （3）\(x=150\ \mathrm{cm}=1.50\ \mathrm{m}\) 处 \[ y(1.50,t)=0.10\sin[\pi t-\pi\times1.50] =0.10\sin\left(\pi t-\frac{3\pi}{2}\right) =0.10\cos(\pi t)\ \mathrm{m}. \] 易错点： 初相由“位置 + 速度方向”共同确定；平衡位置向 \(+x\) 运动对应 \(-\pi/2\)，不是 \(0\) 或 \(+\pi/2\)。写波动式时，\(x\) 的单位要和波速一致。">
+<article class="q-card" id="q-calc-2" data-id="calc-2" data-type="calc" data-num="2" data-search="计算题 计 02 2 机械波 波动方程 振动方程  一振幅为 \(10\ \mathrm{cm}\)、波长为 \(200\ \mathrm{cm}\) 的一维余弦波，沿 \(x\) 轴正向传播，波速为 \(100\ \mathrm{cm/s}\)。在 \(t=0\) 时原点处质点在平衡位置向正位移方向运动。求： 原点处质点的振动方程； 该波的波动表达式； 在 \(x=150\ \mathrm{cm}\) 处质点的振动方程。 \(y_0=0.10\sin(\pi t)\ \mathrm{m}\)；\(y=0.10\sin[\pi(t-x)]\ \mathrm{m}\)（\(x\) 以 m 计）；\(x=1.50\ \mathrm{m}\) 处 \(y=0.10\cos(\pi t)\ \mathrm{m}\)。 先统一为 si 单位： \(a=0.10\ \mathrm{m}\)，\(\lambda=2.00\ \mathrm{m}\)，\(u=1.00\ \mathrm{m/s}\)。 \[ \omega=\frac{2\pi u}{\lambda}=\pi\ \mathrm{s^{-1}},\qquad t=\frac{2\pi}{\omega}=2\ \mathrm{s},\qquad k=\frac{2\pi}{\lambda}=\pi\ \mathrm{m^{-1}}. \] （1）原点振动方程 设 \(y_0=a\cos(\omega t+\varphi_0)\)。\(t=0\) 时 \(y_0=0\)，且 \(v_0&gt;0\)： \[ \cos\varphi_0=0,\qquad -\sin\varphi_0&gt;0 \quad\longrightarrow\quad \varphi_0=-\frac{\pi}{2}. \] \[ y_0=0.10\cos\left(\pi t-\frac{\pi}{2}\right) =0.10\sin(\pi t)\ \mathrm{m}. \] （2）波动表达式 波沿 \(+x\) 传播，把 \(t\) 换成 \(t-\dfrac{x}{u}\)： \[ y(x,t)=0.10\cos\left[\pi\left(t-\frac{x}{1.00}\right)-\frac{\pi}{2}\right] =0.10\sin[\pi(t-x)]\ \mathrm{m}, \] 其中 \(x\) 以 m 计。若 \(x\) 以 cm 计，则写为 \[ y=10\sin\left[\pi\left(t-\frac{x}{100}\right)\right]\ \mathrm{cm}. \] （3）\(x=150\ \mathrm{cm}=1.50\ \mathrm{m}\) 处 \[ y(1.50,t)=0.10\sin[\pi t-\pi\times1.50] =0.10\sin\left(\pi t-\frac{3\pi}{2}\right) =0.10\cos(\pi t)\ \mathrm{m}. \] 易错点： 初相由“位置 + 速度方向”共同确定；平衡位置向 \(+x\) 运动对应 \(-\pi/2\)，不是 \(0\) 或 \(+\pi/2\)。写波动式时，\(x\) 的单位要和波速一致。">
   <div class="q-head">
     <div class="q-label"><span class="q-no">计 02</span><span class="q-type">计算题</span></div>
     <div class="q-tags"><span class="qt">机械波</span><span class="qt">波动方程</span><span class="qt">振动方程</span></div>
@@ -2483,6 +2941,12 @@ Q_2=Q_1-W
 <li>该波的波动表达式；</li>
 <li>在 \(x=150\ \mathrm{cm}\) 处质点的振动方程。</li>
 </ol>
+      
+      <div class="quiz-ui" data-quiz-ui="calc">
+        <div class="quiz-ui-label">自测作答 · 直接填写答案（公式题写关键式，数值题写结果和单位）</div>
+        <div class="fib-list"><div class="fib-row"><label>（1）原点振动方程 y₀</label><input class="fib-input" type="text" data-qi="0" placeholder="如 0.10sin(πt)" autocomplete="off"></div><div class="fib-row"><label>（2）波动表达式 y</label><input class="fib-input" type="text" data-qi="1" placeholder="如 0.10sin[π(t-x)]" autocomplete="off"></div><div class="fib-row"><label>（3）x=1.5 m 处振动方程</label><input class="fib-input" type="text" data-qi="2" placeholder="如 0.10cos(πt)" autocomplete="off"></div></div>
+      </div>
+      <div class="quiz-feedback" hidden></div>
     </div>
     <div class="q-answer">
       <div class="pane-label">答案与解析</div>
@@ -2522,11 +2986,11 @@ y(1.50,t)=0.10\sin[\pi t-\pi\times1.50]
 \]</div>
 <div class="trap"><b>易错点：</b>初相由“位置 + 速度方向”共同确定；平衡位置向 \(+x\) 运动对应 \(-\pi/2\)，不是 \(0\) 或 \(+\pi/2\)。写波动式时，\(x\) 的单位要和波速一致。</div></div>
     </div>
-    <button class="reveal-btn" type="button"><span>先想 10 秒</span> 点开解析 ↓</button>
+    <button class="reveal-btn" type="button"><span>先想 10 秒，点开解析 ↓</span></button>
   </div>
 </article>
 
-<article class="q-card" id="q-calc-3" data-id="calc-3" data-type="calc" data-search="计算题 计 03 3 波动光学 光栅 缺级  波长 \(\lambda=600\ \mathrm{nm}\)（\(1\ \mathrm{nm}=10^{-9}\ \mathrm{m}\)）的单色光垂直入射到一光栅上，测得第二级主极大的衍射角为 \(30^\circ\)，且第三级是缺级。则： 光栅常数 \((a+b)\) 等于多少？ 透光缝可能的最小宽度 \(a\) 等于多少？ 在选定了上述 \((a+b)\) 和 \(a\) 之后，求在衍射角 \(-\frac12\pi\lt \varphi\lt \frac12\pi\) 范围内可能观察到的全部主极大的级次。 \(d=2.4\times10^{-6}\ \mathrm{m}=2400\ \mathrm{nm}\)；\(a_{\min}=800\ \mathrm{nm}\)；可观级次为 \(-2,-1,0,1,2\)（共 5 条）。 （1）光栅常数 光栅主极大条件 \(d\sin\theta=k\lambda\)，第二级 \(k=2,\ \theta=30^\circ\)： \[ d=\frac{k\lambda}{\sin\theta} =\frac{2\times600}{\sin30^\circ}\ \mathrm{nm} =\frac{1200}{0.5}=2400\ \mathrm{nm} =2.4\times10^{-6}\ \mathrm{m}. \] （2）透光缝的最小宽度 缺级条件：\(\dfrac da=\dfrac{k}{m}\)。第三级缺级即 \(k=3\)，所以 \[ \frac da=\frac{3}{m},\qquad a=\frac{md}{3}\quad(m=1,2,\cdots). \] 要求 \(a\lt d\)，可取 \(m=1,2\)：\(a=800\ \mathrm{nm}\) 或 \(1600\ \mathrm{nm}\)。最小值为 \[ a_{\min}=\frac d3=800\ \mathrm{nm}. \] （3）可观察的主极大级次 取 \(d=2400\ \mathrm{nm}\)、\(\lambda=600\ \mathrm{nm}\)： \[ \sin\varphi=\frac{k\lambda}{d}=\frac{k}{4}. \] 要求 \(|\sin\varphi|\lt 1\)，故 \(|k|\lt 4\)，候选为 \(k=0,\pm1,\pm2,\pm3\)。 再检查缺级：\(\dfrac da=\dfrac{2400}{800}=3\)，所以 \(k=\pm3,\pm6,\cdots\) 缺级。于是范围内实际可见 \[ k=-2,-1,0,1,2, \] 共 5 条主极大。对应 \(\sin\varphi=0,\pm\frac14,\pm\frac12\)，即 \(\varphi=0,\pm14.5^\circ,\pm30^\circ\)。 易错点： 先由 \(|\sin\varphi|\lt 1\) 找候选级次，再删掉缺级；第 3 级虽然角度算得出来，但它是缺级，不能算“观察到”。">
+<article class="q-card" id="q-calc-3" data-id="calc-3" data-type="calc" data-num="3" data-search="计算题 计 03 3 波动光学 光栅 缺级  波长 \(\lambda=600\ \mathrm{nm}\)（\(1\ \mathrm{nm}=10^{-9}\ \mathrm{m}\)）的单色光垂直入射到一光栅上，测得第二级主极大的衍射角为 \(30^\circ\)，且第三级是缺级。则： 光栅常数 \((a+b)\) 等于多少？ 透光缝可能的最小宽度 \(a\) 等于多少？ 在选定了上述 \((a+b)\) 和 \(a\) 之后，求在衍射角 \(-\frac12\pi\lt \varphi\lt \frac12\pi\) 范围内可能观察到的全部主极大的级次。 \(d=2.4\times10^{-6}\ \mathrm{m}=2400\ \mathrm{nm}\)；\(a_{\min}=800\ \mathrm{nm}\)；可观级次为 \(-2,-1,0,1,2\)（共 5 条）。 （1）光栅常数 光栅主极大条件 \(d\sin\theta=k\lambda\)，第二级 \(k=2,\ \theta=30^\circ\)： \[ d=\frac{k\lambda}{\sin\theta} =\frac{2\times600}{\sin30^\circ}\ \mathrm{nm} =\frac{1200}{0.5}=2400\ \mathrm{nm} =2.4\times10^{-6}\ \mathrm{m}. \] （2）透光缝的最小宽度 缺级条件：\(\dfrac da=\dfrac{k}{m}\)。第三级缺级即 \(k=3\)，所以 \[ \frac da=\frac{3}{m},\qquad a=\frac{md}{3}\quad(m=1,2,\cdots). \] 要求 \(a\lt d\)，可取 \(m=1,2\)：\(a=800\ \mathrm{nm}\) 或 \(1600\ \mathrm{nm}\)。最小值为 \[ a_{\min}=\frac d3=800\ \mathrm{nm}. \] （3）可观察的主极大级次 取 \(d=2400\ \mathrm{nm}\)、\(\lambda=600\ \mathrm{nm}\)： \[ \sin\varphi=\frac{k\lambda}{d}=\frac{k}{4}. \] 要求 \(|\sin\varphi|\lt 1\)，故 \(|k|\lt 4\)，候选为 \(k=0,\pm1,\pm2,\pm3\)。 再检查缺级：\(\dfrac da=\dfrac{2400}{800}=3\)，所以 \(k=\pm3,\pm6,\cdots\) 缺级。于是范围内实际可见 \[ k=-2,-1,0,1,2, \] 共 5 条主极大。对应 \(\sin\varphi=0,\pm\frac14,\pm\frac12\)，即 \(\varphi=0,\pm14.5^\circ,\pm30^\circ\)。 易错点： 先由 \(|\sin\varphi|\lt 1\) 找候选级次，再删掉缺级；第 3 级虽然角度算得出来，但它是缺级，不能算“观察到”。">
   <div class="q-head">
     <div class="q-label"><span class="q-no">计 03</span><span class="q-type">计算题</span></div>
     <div class="q-tags"><span class="qt">波动光学</span><span class="qt">光栅</span><span class="qt">缺级</span></div>
@@ -2543,6 +3007,12 @@ y(1.50,t)=0.10\sin[\pi t-\pi\times1.50]
 <li>透光缝可能的最小宽度 \(a\) 等于多少？</li>
 <li>在选定了上述 \((a+b)\) 和 \(a\) 之后，求在衍射角 \(-\frac12\pi\lt \varphi\lt \frac12\pi\) 范围内可能观察到的全部主极大的级次。</li>
 </ol>
+      
+      <div class="quiz-ui" data-quiz-ui="calc">
+        <div class="quiz-ui-label">自测作答 · 直接填写答案（公式题写关键式，数值题写结果和单位）</div>
+        <div class="fib-list"><div class="fib-row"><label>（1）光栅常数 d</label><input class="fib-input" type="text" data-qi="0" placeholder="如 2400 nm" autocomplete="off"></div><div class="fib-row"><label>（2）最小缝宽 a_min</label><input class="fib-input" type="text" data-qi="1" placeholder="如 800 nm" autocomplete="off"></div><div class="fib-row"><label>（3）可见主极大级次</label><input class="fib-input" type="text" data-qi="2" placeholder="如 -2,-1,0,1,2（5 条）" autocomplete="off"></div></div>
+      </div>
+      <div class="quiz-feedback" hidden></div>
     </div>
     <div class="q-answer">
       <div class="pane-label">答案与解析</div>
@@ -2579,11 +3049,11 @@ k=-2,-1,0,1,2,
 <p>共 5 条主极大。对应 \(\sin\varphi=0,\pm\frac14,\pm\frac12\)，即 \(\varphi=0,\pm14.5^\circ,\pm30^\circ\)。</p>
 <div class="trap"><b>易错点：</b>先由 \(|\sin\varphi|\lt 1\) 找候选级次，再删掉缺级；第 3 级虽然角度算得出来，但它是缺级，不能算“观察到”。</div></div>
     </div>
-    <button class="reveal-btn" type="button"><span>先想 10 秒</span> 点开解析 ↓</button>
+    <button class="reveal-btn" type="button"><span>先想 10 秒，点开解析 ↓</span></button>
   </div>
 </article>
 
-<article class="q-card" id="q-calc-4" data-id="calc-4" data-type="calc" data-search="计算题 计 04 4 波动光学 光栅 最高级次  波长为 \(500\ \mathrm{nm}\)（\(1\ \mathrm{nm}=10^{-9}\ \mathrm{m}\)）的单色光垂直入射到每厘米 5000 条刻线的光栅上，实际上可能观察到的最高级次的主极大是第几级？实际上可观察到的主极大明条纹共有几条？ 最高级次为第 3 级；实际可观察到 7 条明纹（\(k=0,\pm1,\pm2,\pm3\)）。 每厘米 5000 条刻线，光栅常数 \[ d=\frac{1}{5000}\ \mathrm{cm}=2.0\times10^{-4}\ \mathrm{cm} =2.0\times10^{-6}\ \mathrm{m}=2000\ \mathrm{nm}. \] 主极大条件 \(d\sin\theta=k\lambda\)，因为 \(|\sin\theta|\lt 1\)： \[ |k|\lt \frac d\lambda=\frac{2000}{500}=4. \] 所以整数级次最大为 \(|k|=3\)，最高级次是第 3 级。第 4 级对应 \(\sin\theta=1\)，即 \(\theta=90^\circ\)，在屏上实际上观察不到。 可观察级次：\(k=-3,-2,-1,0,1,2,3\)，共 \[ 2\times3+1=7\ \text{条}. \] （题目未给缝宽，按无缺级处理。） 易错点： “最高级次”要取严格小于 \(d/\lambda\) 的最大整数；\(\sin\theta=1\) 的掠射方向不算可观察。">
+<article class="q-card" id="q-calc-4" data-id="calc-4" data-type="calc" data-num="4" data-search="计算题 计 04 4 波动光学 光栅 最高级次  波长为 \(500\ \mathrm{nm}\)（\(1\ \mathrm{nm}=10^{-9}\ \mathrm{m}\)）的单色光垂直入射到每厘米 5000 条刻线的光栅上，实际上可能观察到的最高级次的主极大是第几级？实际上可观察到的主极大明条纹共有几条？ 最高级次为第 3 级；实际可观察到 7 条明纹（\(k=0,\pm1,\pm2,\pm3\)）。 每厘米 5000 条刻线，光栅常数 \[ d=\frac{1}{5000}\ \mathrm{cm}=2.0\times10^{-4}\ \mathrm{cm} =2.0\times10^{-6}\ \mathrm{m}=2000\ \mathrm{nm}. \] 主极大条件 \(d\sin\theta=k\lambda\)，因为 \(|\sin\theta|\lt 1\)： \[ |k|\lt \frac d\lambda=\frac{2000}{500}=4. \] 所以整数级次最大为 \(|k|=3\)，最高级次是第 3 级。第 4 级对应 \(\sin\theta=1\)，即 \(\theta=90^\circ\)，在屏上实际上观察不到。 可观察级次：\(k=-3,-2,-1,0,1,2,3\)，共 \[ 2\times3+1=7\ \text{条}. \] （题目未给缝宽，按无缺级处理。） 易错点： “最高级次”要取严格小于 \(d/\lambda\) 的最大整数；\(\sin\theta=1\) 的掠射方向不算可观察。">
   <div class="q-head">
     <div class="q-label"><span class="q-no">计 04</span><span class="q-type">计算题</span></div>
     <div class="q-tags"><span class="qt">波动光学</span><span class="qt">光栅</span><span class="qt">最高级次</span></div>
@@ -2595,6 +3065,12 @@ k=-2,-1,0,1,2,
     <div class="q-prompt">
       <div class="pane-label">题目</div>
       <p>波长为 \(500\ \mathrm{nm}\)（\(1\ \mathrm{nm}=10^{-9}\ \mathrm{m}\)）的单色光垂直入射到每厘米 5000 条刻线的光栅上，实际上可能观察到的最高级次的主极大是第几级？实际上可观察到的主极大明条纹共有几条？</p>
+      
+      <div class="quiz-ui" data-quiz-ui="calc">
+        <div class="quiz-ui-label">自测作答 · 直接填写答案（公式题写关键式，数值题写结果和单位）</div>
+        <div class="fib-list"><div class="fib-row"><label>（1）最高级次</label><input class="fib-input" type="text" data-qi="0" placeholder="如 3" autocomplete="off"></div><div class="fib-row"><label>（2）明纹总条数</label><input class="fib-input" type="text" data-qi="1" placeholder="如 7" autocomplete="off"></div></div>
+      </div>
+      <div class="quiz-feedback" hidden></div>
     </div>
     <div class="q-answer">
       <div class="pane-label">答案与解析</div>
@@ -2617,11 +3093,11 @@ d=\frac{1}{5000}\ \mathrm{cm}=2.0\times10^{-4}\ \mathrm{cm}
 <p>（题目未给缝宽，按无缺级处理。）</p>
 <div class="trap"><b>易错点：</b>“最高级次”要取严格小于 \(d/\lambda\) 的最大整数；\(\sin\theta=1\) 的掠射方向不算可观察。</div></div>
     </div>
-    <button class="reveal-btn" type="button"><span>先想 10 秒</span> 点开解析 ↓</button>
+    <button class="reveal-btn" type="button"><span>先想 10 秒，点开解析 ↓</span></button>
   </div>
 </article>
 
-<article class="q-card" id="q-calc-5" data-id="calc-5" data-type="calc" data-search="计算题 计 05 5 狭义相对论 时间膨胀  \(\pi^+\) 介子是不稳定的粒子，在它自己的参照系中测得平均寿命是 \(2.6\times10^{-8}\ \mathrm{s}\)。如果它相对于实验室以 \(0.8c\)（\(c\) 为真空中光速）的速率运动，那么实验室坐标系中测得的 \(\pi^+\) 介子的寿命是多少？ \(\tau=\gamma\tau_0=\dfrac53\times2.6\times10^{-8}\ \mathrm{s}\approx4.33\times10^{-8}\ \mathrm{s}\)。 在粒子自己的参照系中测得的寿命是固有寿命 \(\tau_0=2.6\times10^{-8}\ \mathrm{s}\)。实验室看到粒子在运动， clock 变慢，寿命膨胀： \[ \tau=\gamma\tau_0=\frac{\tau_0}{\sqrt{1-v^2/c^2}}. \] 代入 \(v=0.8c\)： \[ \gamma=\frac{1}{\sqrt{1-0.8^2}}=\frac{1}{0.6}=\frac53, \] \[ \tau=\frac53\times2.6\times10^{-8} \approx4.33\times10^{-8}\ \mathrm{s} \approx4.3\times10^{-8}\ \mathrm{s}. \] 易错点： 固有寿命是粒子静止系中的寿命，最短；实验室测得的一定更长，乘 \(\gamma&gt;1\)，不要除。">
+<article class="q-card" id="q-calc-5" data-id="calc-5" data-type="calc" data-num="5" data-search="计算题 计 05 5 狭义相对论 时间膨胀  \(\pi^+\) 介子是不稳定的粒子，在它自己的参照系中测得平均寿命是 \(2.6\times10^{-8}\ \mathrm{s}\)。如果它相对于实验室以 \(0.8c\)（\(c\) 为真空中光速）的速率运动，那么实验室坐标系中测得的 \(\pi^+\) 介子的寿命是多少？ \(\tau=\gamma\tau_0=\dfrac53\times2.6\times10^{-8}\ \mathrm{s}\approx4.33\times10^{-8}\ \mathrm{s}\)。 在粒子自己的参照系中测得的寿命是固有寿命 \(\tau_0=2.6\times10^{-8}\ \mathrm{s}\)。实验室看到粒子在运动， clock 变慢，寿命膨胀： \[ \tau=\gamma\tau_0=\frac{\tau_0}{\sqrt{1-v^2/c^2}}. \] 代入 \(v=0.8c\)： \[ \gamma=\frac{1}{\sqrt{1-0.8^2}}=\frac{1}{0.6}=\frac53, \] \[ \tau=\frac53\times2.6\times10^{-8} \approx4.33\times10^{-8}\ \mathrm{s} \approx4.3\times10^{-8}\ \mathrm{s}. \] 易错点： 固有寿命是粒子静止系中的寿命，最短；实验室测得的一定更长，乘 \(\gamma&gt;1\)，不要除。">
   <div class="q-head">
     <div class="q-label"><span class="q-no">计 05</span><span class="q-type">计算题</span></div>
     <div class="q-tags"><span class="qt">狭义相对论</span><span class="qt">时间膨胀</span></div>
@@ -2633,6 +3109,12 @@ d=\frac{1}{5000}\ \mathrm{cm}=2.0\times10^{-4}\ \mathrm{cm}
     <div class="q-prompt">
       <div class="pane-label">题目</div>
       <p>\(\pi^+\) 介子是不稳定的粒子，在它自己的参照系中测得平均寿命是 \(2.6\times10^{-8}\ \mathrm{s}\)。如果它相对于实验室以 \(0.8c\)（\(c\) 为真空中光速）的速率运动，那么实验室坐标系中测得的 \(\pi^+\) 介子的寿命是多少？</p>
+      
+      <div class="quiz-ui" data-quiz-ui="calc">
+        <div class="quiz-ui-label">自测作答 · 直接填写答案（公式题写关键式，数值题写结果和单位）</div>
+        <div class="fib-list"><div class="fib-row"><label>（1）实验室测得寿命 τ</label><input class="fib-input" type="text" data-qi="0" placeholder="如 4.33e-8 s" autocomplete="off"></div></div>
+      </div>
+      <div class="quiz-feedback" hidden></div>
     </div>
     <div class="q-answer">
       <div class="pane-label">答案与解析</div>
@@ -2653,11 +3135,11 @@ d=\frac{1}{5000}\ \mathrm{cm}=2.0\times10^{-4}\ \mathrm{cm}
 \]</div>
 <div class="trap"><b>易错点：</b>固有寿命是粒子静止系中的寿命，最短；实验室测得的一定更长，乘 \(\gamma>1\)，不要除。</div></div>
     </div>
-    <button class="reveal-btn" type="button"><span>先想 10 秒</span> 点开解析 ↓</button>
+    <button class="reveal-btn" type="button"><span>先想 10 秒，点开解析 ↓</span></button>
   </div>
 </article>
 
-<article class="q-card" id="q-calc-6" data-id="calc-6" data-type="calc" data-search="计算题 计 06 6 量子基础 光电效应  已知一单色光照射在钠表面上，测得光电子的最大动能是 \(1.2\ \mathrm{ev}\)，而钠的红限波长是 \(540\ \mathrm{nm}\)，那么入射光的波长是多少？ \(\lambda\approx355\ \mathrm{nm}=3.55\times10^{-7}\ \mathrm{m}\)（约）。 爱因斯坦光电效应方程： \[ \frac{hc}{\lambda}=\frac{hc}{\lambda_0}+e_{k\max}. \] 用便捷常数 \(hc\approx1240\ \mathrm{ev\cdot nm}\)。先算钠的逸出功（中间过程多留一位，避免提前舍入）： \[ w=\frac{hc}{\lambda_0} =\frac{1240}{540}\ \mathrm{ev} \approx2.296\ \mathrm{ev}. \] 入射光子能量： \[ e_\gamma=w+e_{k\max}\approx2.296+1.2=3.496\ \mathrm{ev}. \] 所以入射光波长： \[ \lambda=\frac{hc}{e_\gamma} =\frac{1240}{3.496}\ \mathrm{nm} \approx354.7\ \mathrm{nm} \approx355\ \mathrm{nm} \approx3.55\times10^{-7}\ \mathrm{m}. \] 若取 \(hc\approx1243\ \mathrm{ev\cdot nm}\)，同样得到约 \(355\ \mathrm{nm}\)。 易错点： 红限波长对应的是 逸出功 ，不是入射光波长；单位用 \(\mathrm{ev\cdot nm}\) 时，\(hc\approx1240\) 能省很多计算。中间若把 \(w\) 提前约成 \(2.30\ \mathrm{ev}\)，末尾会因舍入得到约 \(354\ \mathrm{nm}\)，所以保留 \(2.296\) 更稳，最终答约 \(355\ \mathrm{nm}\)。">
+<article class="q-card" id="q-calc-6" data-id="calc-6" data-type="calc" data-num="6" data-search="计算题 计 06 6 量子基础 光电效应  已知一单色光照射在钠表面上，测得光电子的最大动能是 \(1.2\ \mathrm{ev}\)，而钠的红限波长是 \(540\ \mathrm{nm}\)，那么入射光的波长是多少？ \(\lambda\approx355\ \mathrm{nm}=3.55\times10^{-7}\ \mathrm{m}\)（约）。 爱因斯坦光电效应方程： \[ \frac{hc}{\lambda}=\frac{hc}{\lambda_0}+e_{k\max}. \] 用便捷常数 \(hc\approx1240\ \mathrm{ev\cdot nm}\)。先算钠的逸出功（中间过程多留一位，避免提前舍入）： \[ w=\frac{hc}{\lambda_0} =\frac{1240}{540}\ \mathrm{ev} \approx2.296\ \mathrm{ev}. \] 入射光子能量： \[ e_\gamma=w+e_{k\max}\approx2.296+1.2=3.496\ \mathrm{ev}. \] 所以入射光波长： \[ \lambda=\frac{hc}{e_\gamma} =\frac{1240}{3.496}\ \mathrm{nm} \approx354.7\ \mathrm{nm} \approx355\ \mathrm{nm} \approx3.55\times10^{-7}\ \mathrm{m}. \] 若取 \(hc\approx1243\ \mathrm{ev\cdot nm}\)，同样得到约 \(355\ \mathrm{nm}\)。 易错点： 红限波长对应的是 逸出功 ，不是入射光波长；单位用 \(\mathrm{ev\cdot nm}\) 时，\(hc\approx1240\) 能省很多计算。中间若把 \(w\) 提前约成 \(2.30\ \mathrm{ev}\)，末尾会因舍入得到约 \(354\ \mathrm{nm}\)，所以保留 \(2.296\) 更稳，最终答约 \(355\ \mathrm{nm}\)。">
   <div class="q-head">
     <div class="q-label"><span class="q-no">计 06</span><span class="q-type">计算题</span></div>
     <div class="q-tags"><span class="qt">量子基础</span><span class="qt">光电效应</span></div>
@@ -2669,6 +3151,12 @@ d=\frac{1}{5000}\ \mathrm{cm}=2.0\times10^{-4}\ \mathrm{cm}
     <div class="q-prompt">
       <div class="pane-label">题目</div>
       <p>已知一单色光照射在钠表面上，测得光电子的最大动能是 \(1.2\ \mathrm{eV}\)，而钠的红限波长是 \(540\ \mathrm{nm}\)，那么入射光的波长是多少？</p>
+      
+      <div class="quiz-ui" data-quiz-ui="calc">
+        <div class="quiz-ui-label">自测作答 · 直接填写答案（公式题写关键式，数值题写结果和单位）</div>
+        <div class="fib-list"><div class="fib-row"><label>（1）入射光波长 λ</label><input class="fib-input" type="text" data-qi="0" placeholder="如 355 nm" autocomplete="off"></div></div>
+      </div>
+      <div class="quiz-feedback" hidden></div>
     </div>
     <div class="q-answer">
       <div class="pane-label">答案与解析</div>
@@ -2699,11 +3187,11 @@ E_\gamma=W+E_{k\max}\approx2.296+1.2=3.496\ \mathrm{eV}.
 <p>若取 \(hc\approx1243\ \mathrm{eV\cdot nm}\)，同样得到约 \(355\ \mathrm{nm}\)。</p>
 <div class="trap"><b>易错点：</b>红限波长对应的是<strong>逸出功</strong>，不是入射光波长；单位用 \(\mathrm{eV\cdot nm}\) 时，\(hc\approx1240\) 能省很多计算。中间若把 \(W\) 提前约成 \(2.30\ \mathrm{eV}\)，末尾会因舍入得到约 \(354\ \mathrm{nm}\)，所以保留 \(2.296\) 更稳，最终答约 \(355\ \mathrm{nm}\)。</div></div>
     </div>
-    <button class="reveal-btn" type="button"><span>先想 10 秒</span> 点开解析 ↓</button>
+    <button class="reveal-btn" type="button"><span>先想 10 秒，点开解析 ↓</span></button>
   </div>
 </article>
 
-<article class="q-card" id="q-calc-7" data-id="calc-7" data-type="calc" data-search="计算题 计 07 7 量子基础 光电效应 逸出功  以下一些材料的逸出功为： 铍 \(3.9\ \mathrm{ev}\) 钯 \(5.0\ \mathrm{ev}\) 铯 \(1.9\ \mathrm{ev}\) 钨 \(4.5\ \mathrm{ev}\) 今要制造能在可见光（频率范围为 \(3.9\times10^{14}\ \mathrm{hz}\) — \(7.5\times10^{14}\ \mathrm{hz}\)）下工作的光电管，在这些材料中应选哪一种？ 可见光光子能量范围约 \(1.61\sim3.10\ \mathrm{ev}\)；只有铯的逸出功 \(1.9\ \mathrm{ev}\) 在此范围内，故选铯。 光子能量 \(e=h\nu\)，取 \(h=4.136\times10^{-15}\ \mathrm{ev\cdot s}\)： \[ e_{\min}=h\nu_{\min}\approx1.61\ \mathrm{ev},\qquad e_{\max}=h\nu_{\max}\approx3.10\ \mathrm{ev}. \] 四种材料的逸出功：铍 \(3.9\)、钯 \(5.0\)、铯 \(1.9\)、钨 \(4.5\ \mathrm{ev}\)。要发生光电效应，必须 \(h\nu\ge w\)。 铍、钯、钨的逸出功都大于可见光最大光子能量 \(3.10\ \mathrm{ev}\)，可见光无法激发，只能靠紫外线。 铯的逸出功 \(1.9\ \mathrm{ev}\lt 3.10\ \mathrm{ev}\)，能响应可见光。其截止频率 \[ \nu_0=\frac{w}{h}=\frac{1.9}{4.136\times10^{-15}} \approx4.59\times10^{14}\ \mathrm{hz}. \] 这落在可见光频率范围内，所以选铯。 易错点： “能在可见光下工作”不等于“对所有可见光都响应”。铯只对 \(\nu\ge4.59\times10^{14}\ \mathrm{hz}\) 的可见光（蓝绿到紫）有响应，红光那一端 \(3.9\times10^{14}\ \mathrm{hz}\) 仍不能激发。">
+<article class="q-card" id="q-calc-7" data-id="calc-7" data-type="calc" data-num="7" data-search="计算题 计 07 7 量子基础 光电效应 逸出功  以下一些材料的逸出功为： 铍 \(3.9\ \mathrm{ev}\) 钯 \(5.0\ \mathrm{ev}\) 铯 \(1.9\ \mathrm{ev}\) 钨 \(4.5\ \mathrm{ev}\) 今要制造能在可见光（频率范围为 \(3.9\times10^{14}\ \mathrm{hz}\) — \(7.5\times10^{14}\ \mathrm{hz}\)）下工作的光电管，在这些材料中应选哪一种？ 可见光光子能量范围约 \(1.61\sim3.10\ \mathrm{ev}\)；只有铯的逸出功 \(1.9\ \mathrm{ev}\) 在此范围内，故选铯。 光子能量 \(e=h\nu\)，取 \(h=4.136\times10^{-15}\ \mathrm{ev\cdot s}\)： \[ e_{\min}=h\nu_{\min}\approx1.61\ \mathrm{ev},\qquad e_{\max}=h\nu_{\max}\approx3.10\ \mathrm{ev}. \] 四种材料的逸出功：铍 \(3.9\)、钯 \(5.0\)、铯 \(1.9\)、钨 \(4.5\ \mathrm{ev}\)。要发生光电效应，必须 \(h\nu\ge w\)。 铍、钯、钨的逸出功都大于可见光最大光子能量 \(3.10\ \mathrm{ev}\)，可见光无法激发，只能靠紫外线。 铯的逸出功 \(1.9\ \mathrm{ev}\lt 3.10\ \mathrm{ev}\)，能响应可见光。其截止频率 \[ \nu_0=\frac{w}{h}=\frac{1.9}{4.136\times10^{-15}} \approx4.59\times10^{14}\ \mathrm{hz}. \] 这落在可见光频率范围内，所以选铯。 易错点： “能在可见光下工作”不等于“对所有可见光都响应”。铯只对 \(\nu\ge4.59\times10^{14}\ \mathrm{hz}\) 的可见光（蓝绿到紫）有响应，红光那一端 \(3.9\times10^{14}\ \mathrm{hz}\) 仍不能激发。">
   <div class="q-head">
     <div class="q-label"><span class="q-no">计 07</span><span class="q-type">计算题</span></div>
     <div class="q-tags"><span class="qt">量子基础</span><span class="qt">光电效应</span><span class="qt">逸出功</span></div>
@@ -2720,6 +3208,12 @@ E_\gamma=W+E_{k\max}\approx2.296+1.2=3.496\ \mathrm{eV}.
 <tr><td>铯</td><td>\(1.9\ \mathrm{eV}\)</td><td>钨</td><td>\(4.5\ \mathrm{eV}\)</td></tr>
 </table>
 <p>今要制造能在可见光（频率范围为 \(3.9\times10^{14}\ \mathrm{Hz}\) — \(7.5\times10^{14}\ \mathrm{Hz}\)）下工作的光电管，在这些材料中应选哪一种？</p>
+      
+      <div class="quiz-ui" data-quiz-ui="calc">
+        <div class="quiz-ui-label">自测作答 · 直接填写答案（公式题写关键式，数值题写结果和单位）</div>
+        <div class="fib-list"><div class="fib-row"><label>（1）应选材料</label><input class="fib-input" type="text" data-qi="0" placeholder="如 铯 / Cs" autocomplete="off"></div></div>
+      </div>
+      <div class="quiz-feedback" hidden></div>
     </div>
     <div class="q-answer">
       <div class="pane-label">答案与解析</div>
@@ -2742,7 +3236,7 @@ E_{\max}=h\nu_{\max}\approx3.10\ \mathrm{eV}.
 <p>这落在可见光频率范围内，所以选铯。</p>
 <div class="trap"><b>易错点：</b>“能在可见光下工作”不等于“对所有可见光都响应”。铯只对 \(\nu\ge4.59\times10^{14}\ \mathrm{Hz}\) 的可见光（蓝绿到紫）有响应，红光那一端 \(3.9\times10^{14}\ \mathrm{Hz}\) 仍不能激发。</div></div>
     </div>
-    <button class="reveal-btn" type="button"><span>先想 10 秒</span> 点开解析 ↓</button>
+    <button class="reveal-btn" type="button"><span>先想 10 秒，点开解析 ↓</span></button>
   </div>
 </article></div>
 </div>
@@ -2752,8 +3246,19 @@ E_{\max}=h\nu_{\max}\approx3.10\ \mathrm{eV}.
     <div><span class="group-kicker">ESSAY · 03</span><h3>四、问答题</h3></div>
     <p>3 题 · 关键词就是得分点</p>
   </div>
+  
+  <div class="quiz-panel" data-quiz-panel="essay">
+    <div class="quiz-panel-head">
+      <div><b>问答题思考</b><span>共 3 题 · 保留思考，不自动判分；看完参考答案后点“重做本部分”可重新思考</span></div>
+      <div class="quiz-panel-actions">
+        <button class="quiz-submit" type="button" data-submit="essay">展开本部分参考解析</button>
+        <button class="quiz-reset" type="button" data-reset="essay" hidden>重做本部分</button>
+      </div>
+    </div>
+    <div class="quiz-result" data-result="essay" hidden></div>
+  </div>
   <div class="group-cards">
-<article class="q-card" id="q-essay-1" data-id="essay-1" data-type="essay" data-search="问答题 问 01 1 热力学 永动机 热力学第二定律  所谓第一类永动机和第二类永动机指的是什么？能不能制成？为什么？ 一句话：第一类违反能量守恒（热力学第一定律）；第二类违反热力学第二定律。两者都造不成。 第一类永动机 不消耗外界能量，却能不断对外做功的机器。它违背 能量守恒定律 （热力学第一定律）：能量不能凭空产生，输出功必须有相应的能量来源，所以不可能制成。 第二类永动机 从单一热源吸收热量，在循环中把它 全部 变为有用功，而不产生其他影响的机器（即效率为 100% 的热机）。它不违反能量守恒，但违反 热力学第二定律的开尔文表述 ：不可能从单一热源吸热，使之完全变为有用功而不产生其他影响。 为什么不可能 \[ \eta=1-\frac{q_2}{q_1}=1-\frac{t_2}{t_1}\lt 1. \] 任何循环热机都必须向低温热源放出一部分热，不能把吸收的热全部变成功；否则会导致总熵减少，违背熵增加原理。 答题得分点： 两类永动机的定义各 1 分；分别点出违反第一定律、第二定律；第二类要写出“单一热源、循环、全部变功、无其他影响”四个关键词。">
+<article class="q-card" id="q-essay-1" data-id="essay-1" data-type="essay" data-num="1" data-search="问答题 问 01 1 热力学 永动机 热力学第二定律  所谓第一类永动机和第二类永动机指的是什么？能不能制成？为什么？ 一句话：第一类违反能量守恒（热力学第一定律）；第二类违反热力学第二定律。两者都造不成。 第一类永动机 不消耗外界能量，却能不断对外做功的机器。它违背 能量守恒定律 （热力学第一定律）：能量不能凭空产生，输出功必须有相应的能量来源，所以不可能制成。 第二类永动机 从单一热源吸收热量，在循环中把它 全部 变为有用功，而不产生其他影响的机器（即效率为 100% 的热机）。它不违反能量守恒，但违反 热力学第二定律的开尔文表述 ：不可能从单一热源吸热，使之完全变为有用功而不产生其他影响。 为什么不可能 \[ \eta=1-\frac{q_2}{q_1}=1-\frac{t_2}{t_1}\lt 1. \] 任何循环热机都必须向低温热源放出一部分热，不能把吸收的热全部变成功；否则会导致总熵减少，违背熵增加原理。 答题得分点： 两类永动机的定义各 1 分；分别点出违反第一定律、第二定律；第二类要写出“单一热源、循环、全部变功、无其他影响”四个关键词。">
   <div class="q-head">
     <div class="q-label"><span class="q-no">问 01</span><span class="q-type">问答题</span></div>
     <div class="q-tags"><span class="qt">热力学</span><span class="qt">永动机</span><span class="qt">热力学第二定律</span></div>
@@ -2765,6 +3270,10 @@ E_{\max}=h\nu_{\max}\approx3.10\ \mathrm{eV}.
     <div class="q-prompt">
       <div class="pane-label">题目</div>
       <p>所谓第一类永动机和第二类永动机指的是什么？能不能制成？为什么？</p>
+      
+      <div class="quiz-ui essay-hint" data-quiz-ui="essay">
+        <span>思考题</span>先在草稿上列 2–3 个关键词，再点下方“看参考解析”对照；不参与自动判分。
+      </div>
     </div>
     <div class="q-answer">
       <div class="pane-label">答案与解析</div>
@@ -2781,11 +3290,11 @@ E_{\max}=h\nu_{\max}\approx3.10\ \mathrm{eV}.
 <p>任何循环热机都必须向低温热源放出一部分热，不能把吸收的热全部变成功；否则会导致总熵减少，违背熵增加原理。</p>
 <div class="trap"><b>答题得分点：</b>两类永动机的定义各 1 分；分别点出违反第一定律、第二定律；第二类要写出“单一热源、循环、全部变功、无其他影响”四个关键词。</div></div>
     </div>
-    <button class="reveal-btn" type="button"><span>先想 10 秒</span> 点开解析 ↓</button>
+    <button class="reveal-btn" type="button"><span>先写要点，再看参考解析 ↓</span></button>
   </div>
 </article>
 
-<article class="q-card" id="q-essay-2" data-id="essay-2" data-type="essay" data-search="问答题 问 02 2 波动光学 薄膜干涉  薄膜干涉现象及解释。 现象：肥皂泡、油膜在阳光下出现彩色条纹；镜头镀膜可增透。本质：膜上、下表面两束反射光相干叠加。 现象 肥皂泡、水面油膜在阳光下呈现彩色花纹；照相机镜头表面的增透膜使特定颜色的反射光减弱；两块玻璃间夹一层空气薄膜时会出现明暗相间的条纹。 解释 分振幅产生相干光： 入射光在薄膜上表面一部分反射、一部分折射；折射光在下表面再反射，回到上表面后射出。这两束反射光来自同一入射光，频率相同、振动方向相同、相位差恒定，因此能发生干涉。 光程差（笔记口径）： 设膜厚 \(d\)、膜折射率 \(n_2\)、膜外折射率 \(n_1\)、入射角 \(i\)、膜内折射角 \(r\)。两束反射光的光程差为 \[ \delta=n_2(ab+bc)-n_1ad+\delta_{\text{附}} =2n_2d\cos r+\delta_{\text{附}} =2d\sqrt{n_2^2-n_1^2\sin^2 i}+\delta_{\text{附}}. \] 正入射 \(i=0\) 时简化为 \(\delta=2n_2d+\delta_{\text{附}}\)。 附加光程差 \(\delta_{\text{附}}\) 怎么定： 从光疏到光密反射有半波损失（相当于 \(\lambda/2\)），从光密到光疏反射没有。两界面都有或都没有（如 \(n_1\lt n_2\lt n_3\) 或 \(n_1\gt n_2\gt n_3\)）\(\rightarrow\delta_{\text{附}}=0\)；只有一个界面有（夹心型，如 \(n_1\lt n_2\gt n_3\)）\(\rightarrow\delta_{\text{附}}=\lambda/2\)。 明暗条件： 总光程差 \(\delta=k\lambda\) 时加强（明纹）；\(\delta=(2k+1)\lambda/2\) 时减弱（暗纹）。 为什么有颜色： 白光包含各种波长，不同波长满足加强条件的膜厚不同，反射光中某些颜色强、某些颜色弱，于是出现彩色条纹。 薄膜厚度均匀时形成等倾条纹（厚度相同处随入射角变化）；厚度不均匀时形成等厚条纹（如劈尖、牛顿环）。 答题得分点： “两束反射光相干”+“光程差 \(\delta=2n_2d\cos r=2d\sqrt{n_2^2-n_1^2\sin^2 i}\)（正入射 \(2n_2d\)）”+“\(\delta_{\text{附}}\) 由两界面半波损失判断（0 或 \(\lambda/2\)）”+“不同波长加强位置不同”，四点写全即可。">
+<article class="q-card" id="q-essay-2" data-id="essay-2" data-type="essay" data-num="2" data-search="问答题 问 02 2 波动光学 薄膜干涉  薄膜干涉现象及解释。 现象：肥皂泡、油膜在阳光下出现彩色条纹；镜头镀膜可增透。本质：膜上、下表面两束反射光相干叠加。 现象 肥皂泡、水面油膜在阳光下呈现彩色花纹；照相机镜头表面的增透膜使特定颜色的反射光减弱；两块玻璃间夹一层空气薄膜时会出现明暗相间的条纹。 解释 分振幅产生相干光： 入射光在薄膜上表面一部分反射、一部分折射；折射光在下表面再反射，回到上表面后射出。这两束反射光来自同一入射光，频率相同、振动方向相同、相位差恒定，因此能发生干涉。 光程差（笔记口径）： 设膜厚 \(d\)、膜折射率 \(n_2\)、膜外折射率 \(n_1\)、入射角 \(i\)、膜内折射角 \(r\)。两束反射光的光程差为 \[ \delta=n_2(ab+bc)-n_1ad+\delta_{\text{附}} =2n_2d\cos r+\delta_{\text{附}} =2d\sqrt{n_2^2-n_1^2\sin^2 i}+\delta_{\text{附}}. \] 正入射 \(i=0\) 时简化为 \(\delta=2n_2d+\delta_{\text{附}}\)。 附加光程差 \(\delta_{\text{附}}\) 怎么定： 从光疏到光密反射有半波损失（相当于 \(\lambda/2\)），从光密到光疏反射没有。两界面都有或都没有（如 \(n_1\lt n_2\lt n_3\) 或 \(n_1\gt n_2\gt n_3\)）\(\rightarrow\delta_{\text{附}}=0\)；只有一个界面有（夹心型，如 \(n_1\lt n_2\gt n_3\)）\(\rightarrow\delta_{\text{附}}=\lambda/2\)。 明暗条件： 总光程差 \(\delta=k\lambda\) 时加强（明纹）；\(\delta=(2k+1)\lambda/2\) 时减弱（暗纹）。 为什么有颜色： 白光包含各种波长，不同波长满足加强条件的膜厚不同，反射光中某些颜色强、某些颜色弱，于是出现彩色条纹。 薄膜厚度均匀时形成等倾条纹（厚度相同处随入射角变化）；厚度不均匀时形成等厚条纹（如劈尖、牛顿环）。 答题得分点： “两束反射光相干”+“光程差 \(\delta=2n_2d\cos r=2d\sqrt{n_2^2-n_1^2\sin^2 i}\)（正入射 \(2n_2d\)）”+“\(\delta_{\text{附}}\) 由两界面半波损失判断（0 或 \(\lambda/2\)）”+“不同波长加强位置不同”，四点写全即可。">
   <div class="q-head">
     <div class="q-label"><span class="q-no">问 02</span><span class="q-type">问答题</span></div>
     <div class="q-tags"><span class="qt">波动光学</span><span class="qt">薄膜干涉</span></div>
@@ -2797,6 +3306,10 @@ E_{\max}=h\nu_{\max}\approx3.10\ \mathrm{eV}.
     <div class="q-prompt">
       <div class="pane-label">题目</div>
       <p>薄膜干涉现象及解释。</p>
+      
+      <div class="quiz-ui essay-hint" data-quiz-ui="essay">
+        <span>思考题</span>先在草稿上列 2–3 个关键词，再点下方“看参考解析”对照；不参与自动判分。
+      </div>
     </div>
     <div class="q-answer">
       <div class="pane-label">答案与解析</div>
@@ -2821,11 +3334,11 @@ E_{\max}=h\nu_{\max}\approx3.10\ \mathrm{eV}.
 <p>薄膜厚度均匀时形成等倾条纹（厚度相同处随入射角变化）；厚度不均匀时形成等厚条纹（如劈尖、牛顿环）。</p>
 <div class="trap"><b>答题得分点：</b>“两束反射光相干”+“光程差 \(\delta=2n_2d\cos r=2d\sqrt{n_2^2-n_1^2\sin^2 i}\)（正入射 \(2n_2d\)）”+“\(\delta_{\text{附}}\) 由两界面半波损失判断（0 或 \(\lambda/2\)）”+“不同波长加强位置不同”，四点写全即可。</div></div>
     </div>
-    <button class="reveal-btn" type="button"><span>先想 10 秒</span> 点开解析 ↓</button>
+    <button class="reveal-btn" type="button"><span>先写要点，再看参考解析 ↓</span></button>
   </div>
 </article>
 
-<article class="q-card" id="q-essay-3" data-id="essay-3" data-type="essay" data-search="问答题 问 03 3 波动光学 生活中的光学  例举生活中光学现象、应用并解释。 从“折射与色散、薄膜干涉、全反射、偏振、衍射”五类中各举一例，最稳。 雨后彩虹——折射与色散。 太阳光进入水滴时发生折射，不同颜色的光折射率不同，偏折程度不同；在水滴内反射后再折射出来，各色光散开形成彩虹。 肥皂泡／油膜彩色——薄膜干涉。 膜上、下表面反射的两束光相干叠加；白光中不同波长加强的位置不同，形成彩色。 光纤通信——全反射。 纤芯折射率大于包层，光在纤芯与包层界面入射角大于临界角时发生全反射，能量几乎不泄漏，可远距离传输。 偏振太阳镜——偏振与马吕斯定律。 水面、玻璃反射的眩光多为部分偏振光；镜片透振方向与眩光主要振动方向垂直，按 \(i=i_1\cos^2\theta\) 大幅减弱眩光。 照相机镜头镀膜——薄膜干涉增透。 选择膜厚使反射光相消（如 \(d=\lambda/(4n)\)），从而增加透射光。 cd／dvd 表面的彩色——光栅衍射。 密集的信息坑道相当于反射光栅，白光发生衍射，不同波长在同级次中偏角不同，出现彩色。 答题得分点： 每题写“现象 + 光学原理 + 一句解释”。不要只列现象不解释；举例 3 个不同原理即可拿满。">
+<article class="q-card" id="q-essay-3" data-id="essay-3" data-type="essay" data-num="3" data-search="问答题 问 03 3 波动光学 生活中的光学  例举生活中光学现象、应用并解释。 从“折射与色散、薄膜干涉、全反射、偏振、衍射”五类中各举一例，最稳。 雨后彩虹——折射与色散。 太阳光进入水滴时发生折射，不同颜色的光折射率不同，偏折程度不同；在水滴内反射后再折射出来，各色光散开形成彩虹。 肥皂泡／油膜彩色——薄膜干涉。 膜上、下表面反射的两束光相干叠加；白光中不同波长加强的位置不同，形成彩色。 光纤通信——全反射。 纤芯折射率大于包层，光在纤芯与包层界面入射角大于临界角时发生全反射，能量几乎不泄漏，可远距离传输。 偏振太阳镜——偏振与马吕斯定律。 水面、玻璃反射的眩光多为部分偏振光；镜片透振方向与眩光主要振动方向垂直，按 \(i=i_1\cos^2\theta\) 大幅减弱眩光。 照相机镜头镀膜——薄膜干涉增透。 选择膜厚使反射光相消（如 \(d=\lambda/(4n)\)），从而增加透射光。 cd／dvd 表面的彩色——光栅衍射。 密集的信息坑道相当于反射光栅，白光发生衍射，不同波长在同级次中偏角不同，出现彩色。 答题得分点： 每题写“现象 + 光学原理 + 一句解释”。不要只列现象不解释；举例 3 个不同原理即可拿满。">
   <div class="q-head">
     <div class="q-label"><span class="q-no">问 03</span><span class="q-type">问答题</span></div>
     <div class="q-tags"><span class="qt">波动光学</span><span class="qt">生活中的光学</span></div>
@@ -2837,6 +3350,10 @@ E_{\max}=h\nu_{\max}\approx3.10\ \mathrm{eV}.
     <div class="q-prompt">
       <div class="pane-label">题目</div>
       <p>例举生活中光学现象、应用并解释。</p>
+      
+      <div class="quiz-ui essay-hint" data-quiz-ui="essay">
+        <span>思考题</span>先在草稿上列 2–3 个关键词，再点下方“看参考解析”对照；不参与自动判分。
+      </div>
     </div>
     <div class="q-answer">
       <div class="pane-label">答案与解析</div>
@@ -2852,7 +3369,7 @@ E_{\max}=h\nu_{\max}\approx3.10\ \mathrm{eV}.
 </ul>
 <div class="trap"><b>答题得分点：</b>每题写“现象 + 光学原理 + 一句解释”。不要只列现象不解释；举例 3 个不同原理即可拿满。</div></div>
     </div>
-    <button class="reveal-btn" type="button"><span>先想 10 秒</span> 点开解析 ↓</button>
+    <button class="reveal-btn" type="button"><span>先写要点，再看参考解析 ↓</span></button>
   </div>
 </article></div>
 </div></div>
@@ -3356,17 +3873,16 @@ E^2&=(m_0c^2)^2+(pc)^2
 
 <script src="https://fastly.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script src="https://fastly.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-<script>
-(function(){
+<script>(function(){
   const TOTAL = 52;
   const STORE_KEY = 'dlut-physics-a2-mastered-v1';
+  const QUIZ = {"judge": {"1": false, "2": false, "3": true, "4": false, "5": false, "6": false, "7": false, "8": true, "9": false, "10": false, "11": false, "12": false, "13": true, "14": false, "15": false, "16": true, "17": false, "18": true, "19": false, "20": false, "21": true}, "mc": {"1": "C", "2": "D", "3": "C", "4": "1,2,3", "5": "D", "6": "A", "7": "A", "8": "B", "9": "B", "10": "C", "11": "C", "12": "B", "13": "B", "14": "B", "15": "C", "16": "B", "17": "D", "18": "D", "19": "A", "20": "B", "21": "A"}, "calc": {"1": {"display": "η=1−T₂/T₁；Q₁=RT₁ln(V₂/V₁)；W=R(T₁−T₂)ln(V₂/V₁)；Q₂=RT₂ln(V₂/V₁)", "blanks": [["（1）热机效率 η", "如 1-T2/T1"], ["（2）吸热 Q₁", "如 R*T1*ln(V2/V1)"], ["（3）净功 W", "如 R*(T1-T2)*ln(V2/V1)"], ["（4）放热 Q₂", "如 R*T2*ln(V2/V1)"]]}, "2": {"display": "y₀=0.10sin(πt) m；y=0.10sin[π(t−x)] m；x=1.5 m 处 y=0.10cos(πt) m", "blanks": [["（1）原点振动方程 y₀", "如 0.10sin(πt)"], ["（2）波动表达式 y", "如 0.10sin[π(t-x)]"], ["（3）x=1.5 m 处振动方程", "如 0.10cos(πt)"]]}, "3": {"display": "d=2400 nm（2.4×10⁻⁶ m）；a_min=800 nm；可见级次 k=−2,−1,0,1,2（共 5 条）", "blanks": [["（1）光栅常数 d", "如 2400 nm"], ["（2）最小缝宽 a_min", "如 800 nm"], ["（3）可见主极大级次", "如 -2,-1,0,1,2（5 条）"]]}, "4": {"display": "最高第 3 级；共 7 条明纹（k=0,±1,±2,±3）", "blanks": [["（1）最高级次", "如 3"], ["（2）明纹总条数", "如 7"]]}, "5": {"display": "τ≈4.33×10⁻⁸ s（约 4.3×10⁻⁸ s）", "blanks": [["（1）实验室测得寿命 τ", "如 4.33e-8 s"]]}, "6": {"display": "λ≈355 nm（约 3.55×10⁻⁷ m）", "blanks": [["（1）入射光波长 λ", "如 355 nm"]]}, "7": {"display": "选铯（Cs）", "blanks": [["（1）应选材料", "如 铯 / Cs"]]}}};
   const cards = Array.from(document.querySelectorAll('.q-card'));
   const groups = Array.from(document.querySelectorAll('.group'));
   const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
   const searchInput = document.getElementById('searchInput');
   const selfTestBtn = document.getElementById('selfTestBtn');
   const unmasteredBtn = document.getElementById('unmasteredBtn');
-  const revealAllBtn = document.getElementById('revealAllBtn');
   const randomBtn = document.getElementById('randomBtn');
   const resultCount = document.getElementById('resultCount');
   const emptyState = document.getElementById('emptyState');
@@ -3375,6 +3891,10 @@ E^2&=(m_0c^2)^2+(pc)^2
   const toTop = document.getElementById('toTop');
   const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
   const kmLinks = Array.from(document.querySelectorAll('.km-nav a'));
+  const quizBar = document.getElementById('quizBar');
+  const exitQuizBtn = document.getElementById('exitQuizBtn');
+  const quizTabs = Array.from(document.querySelectorAll('.quiz-tab'));
+  const QUIZ_LABEL = {judge:'判断题', mc:'选择题', calc:'计算题', essay:'问答题'};
 
   let mastered = new Set();
   try {
@@ -3385,6 +3905,8 @@ E^2&=(m_0c^2)^2+(pc)^2
   let currentFilter = 'all';
   let selfTest = false;
   let unmasteredOnly = false;
+  let quizPart = 'judge';
+  const quizDone = {judge:false, mc:false, calc:false, essay:false};
 
   function saveMastered(){
     try { localStorage.setItem(STORE_KEY, JSON.stringify(Array.from(mastered))); } catch(e) {}
@@ -3405,7 +3927,34 @@ E^2&=(m_0c^2)^2+(pc)^2
     navFill.style.width = (mastered.size / TOTAL * 100) + '%';
   }
 
+  function groupFor(kind){
+    return document.querySelector('.group[data-group="' + kind + '"]');
+  }
+
+  function cardsFor(kind){
+    const g = groupFor(kind);
+    return g ? Array.from(g.querySelectorAll('.q-card')) : [];
+  }
+
+  function esc(s){
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function renderMath(scope){
+    if (window.renderMathInElement) {
+      try {
+        renderMathInElement(scope.querySelector('.q-answer'), {
+          delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],
+          throwOnError:false
+        });
+      } catch(e) {}
+    }
+  }
+
   function applyFilters(){
+    if (selfTest) { showQuizPart(quizPart); return; }
     const q = (searchInput.value || '').trim().toLowerCase();
     let visible = 0;
     cards.forEach(card => {
@@ -3451,11 +4000,375 @@ E^2&=(m_0c^2)^2+(pc)^2
     });
     const reveal = card.querySelector('.reveal-btn');
     reveal.addEventListener('click', () => {
+      if (selfTest && card.dataset.type !== 'essay') return;
       card.classList.add('revealed');
-      if (window.renderMathInElement) {
-        try { renderMathInElement(card.querySelector('.q-answer'), {delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}], throwOnError:false}); } catch(e) {}
+      renderMath(card);
+    });
+    // 自测模式下，点击选择题的选项行也能同步选中
+    card.querySelectorAll('.option').forEach(opt => {
+      opt.addEventListener('click', () => {
+        if (!selfTest || card.dataset.type !== 'mc' || card.classList.contains('graded')) return;
+        const keyEl = opt.querySelector('.opt-key');
+        if (!keyEl) return;
+        const letter = keyEl.textContent.trim();
+        const target = card.querySelector('.mc-opt[data-val="' + letter + '"]');
+        if (target) target.click();
+      });
+    });
+  });
+
+  // ---------- 自测答题 ----------
+  function normBase(input){
+    let t = String(input == null ? '' : input);
+    t = t.replace(/[\uFF01-\uFF5E]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0));
+    t = t.replace(/[−–—]/g, '-').replace(/[×·∙]/g, '*').replace(/÷/g, '/')
+         .replace(/π/g, 'pi').replace(/√/g, 'sqrt');
+    const map = {'₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9','₋':'-','⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'-'};
+    t = t.replace(/[₀₁₂₃₄₅₆₇₈₉₋⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/g, m => map[m] || m);
+    return t.toLowerCase();
+  }
+
+  function normExpr(input){
+    let t = normBase(input);
+    for (let i = 0; i < 4; i++) {
+      t = t.replace(/\\d?frac\{([^{}]+)\}\{([^{}]+)\}/g, '($1)/($2)');
+    }
+    t = t.replace(/\\left|\\right/g, '')
+         .replace(/\\ln/g, 'ln').replace(/\\sin/g, 'sin').replace(/\\cos/g, 'cos')
+         .replace(/\\pi/g, 'pi').replace(/\\times|\\cdot/g, '*')
+         .replace(/[{}\\_$]/g, '')
+         .replace(/\s+/g, '')
+         .replace(/\*/g, '');
+    for (let i = 0; i < 3; i++) {
+      t = t.replace(/\(([a-z0-9.]+)\)/g, '$1');
+    }
+    t = t.replace(/^[^=]{1,10}=/, '');
+    return t;
+  }
+
+  function numVal(input){
+    let t = normBase(input).replace(/\s+/g, '');
+    if (!t) return null;
+    let mult = 1;
+    if (/ns|纳秒/.test(t)) mult = 1e-9;
+    else if (/nm|纳米/.test(t)) mult = 1e-9;
+    else if (/μm|um|微米/.test(t)) mult = 1e-6;
+    else if (/mm|毫米/.test(t)) mult = 1e-3;
+    else if (/cm|厘米/.test(t)) mult = 1e-2;
+    t = t.replace(/(\d)\*10\^?\(?(-?\d+)\)?/g, '$1e$2');
+    const m = t.match(/[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?/);
+    if (!m) return null;
+    const v = Number(m[0]);
+    return Number.isFinite(v) ? v * mult : null;
+  }
+
+  function checkCalc(num, vals){
+    const s = vals.map(v => normExpr(v));
+    const base = vals.map(v => normBase(v));
+    const out = new Array(vals.length).fill(false);
+    if (num === '1') {
+      out[0] = /1-t2\/t1/.test(s[0]) || (/t1-t2/.test(s[0]) && /\/t1/.test(s[0]));
+      out[1] = /r/.test(s[1]) && /t1/.test(s[1]) && /ln/.test(s[1]) && /v2\/v1/.test(s[1]);
+      out[2] = /r/.test(s[2]) && /ln/.test(s[2]) && /v2\/v1/.test(s[2]) && (/t1-t2/.test(s[2]) || /1-t2\/t1/.test(s[2]));
+      out[3] = /r/.test(s[3]) && /t2/.test(s[3]) && /ln/.test(s[3]) && /v2\/v1/.test(s[3]);
+    } else if (num === '2') {
+      const amp = (raw, orig) => /0\.10?/.test(raw) || raw.includes('1/10') || (raw.includes('10') && /cm/.test(normBase(orig)));
+      out[0] = amp(s[0], vals[0]) && ((s[0].includes('sin') && s[0].includes('pit')) || (s[0].includes('cos') && s[0].includes('pit-pi/2')));
+      out[1] = amp(s[1], vals[1]) && s[1].includes('sin') && s[1].includes('pi') && (s[1].includes('t-x') || s[1].includes('pit-pix'));
+      out[2] = amp(s[2], vals[2]) && s[2].includes('cos') && s[2].includes('pit');
+    } else if (num === '3') {
+      const v0 = numVal(vals[0]);
+      out[0] = v0 !== null && Math.abs(v0 - 2.4e-6) <= 2.4e-6 * 0.01;
+      const v1 = numVal(vals[1]);
+      out[1] = v1 !== null && Math.abs(v1 - 8e-7) <= 8e-7 * 0.01;
+      const r = base[2].replace(/\s+/g, '');
+      out[2] = /(^|[^0-9])5([^0-9]|$)/.test(r) || /五/.test(r) || (r.includes('-2') && r.includes('-1') && r.includes('0') && r.includes('1') && r.includes('2') && !r.includes('3'));
+    } else if (num === '4') {
+      const r0 = base[0].replace(/\s+/g, '');
+      out[0] = /(^|[^0-9])3([^0-9]|$)/.test(r0) || /三/.test(r0);
+      const r1 = base[1].replace(/\s+/g, '');
+      out[1] = /(^|[^0-9])7([^0-9]|$)/.test(r1) || /七/.test(r1);
+    } else if (num === '5') {
+      const v = numVal(vals[0]);
+      out[0] = v !== null && Math.abs(v - 4.33e-8) <= 4.33e-8 * 0.03;
+    } else if (num === '6') {
+      const v = numVal(vals[0]);
+      out[0] = v !== null && Math.abs(v - 355e-9) <= 355e-9 * 0.02;
+    } else if (num === '7') {
+      const r = base[0];
+      out[0] = r.includes('铯') || /(^|[^a-z])cs([^a-z]|$)/.test(r) || r.includes('cesium') || r.includes('caesium');
+    }
+    return out;
+  }
+
+  function formatMc(ans){
+    if (!ans) return '未选';
+    return ans.indexOf(',') !== -1 ? ans.split(',').map(x => '（' + x + '）').join('') : ans;
+  }
+
+  function quizStatusText(kind){
+    const label = QUIZ_LABEL[kind];
+    const group = groupFor(kind);
+    const resultEl = group ? group.querySelector('.quiz-result') : null;
+    if (quizDone[kind]) {
+      if (kind === 'essay') return '自测模式 · 问答题思考（不判分，参考解析已展开）';
+      if (resultEl && resultEl.dataset.summary) return '自测模式 · ' + label + '：' + resultEl.dataset.summary;
+    }
+    const n = cardsFor(kind).length;
+    const act = kind === 'essay' ? '展开本部分参考解析' : '提交本部分并批改';
+    return '自测模式 · ' + label + '（' + n + ' 题）· 作答后点“' + act + '”';
+  }
+
+  function showQuizPart(kind){
+    quizPart = kind;
+    quizTabs.forEach(tab => {
+      const on = tab.dataset.quizTab === kind;
+      tab.classList.toggle('active', on);
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    groups.forEach(group => {
+      group.hidden = group.dataset.group !== kind;
+    });
+    cards.forEach(card => {
+      card.hidden = card.dataset.type !== kind;
+    });
+    resultCount.innerHTML = quizStatusText(kind);
+    emptyState.hidden = true;
+  }
+
+  document.querySelectorAll('.quiz-opt').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const card = btn.closest('.q-card');
+      if (!card || card.classList.contains('graded')) return;
+      const isMulti = card.dataset.multi === '1';
+      if (isMulti) {
+        btn.classList.toggle('selected');
+      } else {
+        card.querySelectorAll('.quiz-opt.selected').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+      }
+      if (card.dataset.type === 'mc') {
+        const picked = Array.from(card.querySelectorAll('.mc-opt.selected')).map(b => b.dataset.val);
+        card.querySelectorAll('.option').forEach(opt => {
+          const keyEl = opt.querySelector('.opt-key');
+          const letter = keyEl ? keyEl.textContent.trim() : '';
+          opt.classList.toggle('selected', picked.includes(letter));
+        });
       }
     });
+  });
+
+  function submitQuiz(kind){
+    const group = groupFor(kind);
+    const list = cardsFor(kind);
+    const resultEl = group.querySelector('.quiz-result');
+    if (quizDone[kind]) return;
+
+    if (kind === 'essay') {
+      list.forEach(card => {
+        card.classList.add('revealed');
+        renderMath(card);
+      });
+      quizDone.essay = true;
+      resultEl.innerHTML = '<div class="quiz-score"><div class="quiz-score-num">思考</div><div class="quiz-score-info"><b>问答题保留思考，不自动判分</b><span>对照参考解析，按“定义/现象 + 原理 + 一句解释”整理要点；想重新思考就点“重做本部分”。</span></div></div>';
+      resultEl.hidden = false;
+      group.querySelector('.quiz-submit').hidden = true;
+      group.querySelector('.quiz-reset').hidden = false;
+      const tab = quizTabs.find(t => t.dataset.quizTab === kind);
+      if (tab) {
+        tab.classList.add('done');
+        tab.querySelector('[data-tab-status]').textContent = '已看解析';
+      }
+      resultCount.innerHTML = quizStatusText(kind);
+      return;
+    }
+
+    let correct = 0;
+    let unanswered = 0;
+    const wrongRows = [];
+
+    list.forEach(card => {
+      const num = card.dataset.num;
+      let answered = false;
+      let cardCorrect = false;
+      let fbHTML = '';
+      let userSummary = '';
+      let correctText = '';
+
+      if (kind === 'judge') {
+        const sel = card.querySelector('.quiz-opt.selected');
+        answered = !!sel;
+        const user = sel ? sel.dataset.val : null;
+        const ans = QUIZ.judge[num];
+        cardCorrect = user === String(ans);
+        correctText = ans ? '√ 正确' : '× 错误';
+        card.querySelectorAll('.judge-opt').forEach(b => {
+          if (b.dataset.val === String(ans)) b.classList.add('answer-key');
+          if (b.classList.contains('selected') && !cardCorrect) b.classList.add('wrong-pick');
+        });
+        userSummary = answered ? (user === 'true' ? '√ 正确' : '× 错误') : '未作答';
+        if (cardCorrect) fbHTML = '✓ 回答正确 · 你的答案：' + correctText;
+        else if (!answered) fbHTML = '✗ 未作答 · 正确答案：' + correctText;
+        else fbHTML = '✗ 回答错误 · 你的答案：' + userSummary + ' · 正确答案：' + correctText;
+      } else if (kind === 'mc') {
+        const sels = Array.from(card.querySelectorAll('.mc-opt.selected')).map(b => b.dataset.val).sort((a, b) => Number(a) - Number(b));
+        answered = sels.length > 0;
+        const user = sels.join(',');
+        const ans = QUIZ.mc[num];
+        cardCorrect = user === ans;
+        correctText = formatMc(ans);
+        const ansSet = ans.split(',');
+        card.querySelectorAll('.mc-opt').forEach(b => {
+          const isAns = ansSet.includes(b.dataset.val);
+          const picked = b.classList.contains('selected');
+          if (isAns) b.classList.add('answer-key');
+          if (picked && !isAns) b.classList.add('wrong-pick');
+        });
+        card.querySelectorAll('.option').forEach(opt => {
+          const keyEl = opt.querySelector('.opt-key');
+          if (!keyEl) return;
+          const letter = keyEl.textContent.trim();
+          const isAns = ansSet.includes(letter);
+          const picked = sels.includes(letter);
+          opt.classList.toggle('answer-key', isAns);
+          opt.classList.toggle('wrong-pick', picked && !isAns);
+          opt.classList.toggle('selected', picked);
+        });
+        userSummary = answered ? formatMc(user) : '未作答';
+        if (cardCorrect) fbHTML = '✓ 回答正确 · 你的答案：' + correctText;
+        else if (!answered) fbHTML = '✗ 未作答 · 正确答案：' + correctText;
+        else fbHTML = '✗ 回答错误 · 你的答案：' + userSummary + ' · 正确答案：' + correctText;
+      } else if (kind === 'calc') {
+        const inputs = Array.from(card.querySelectorAll('.fib-input'));
+        const vals = inputs.map(i => i.value.trim());
+        const checks = checkCalc(num, vals);
+        answered = vals.some(v => v.length > 0);
+        cardCorrect = checks.length > 0 && checks.every(Boolean);
+        inputs.forEach((inp, i) => {
+          inp.disabled = true;
+          inp.classList.add(checks[i] ? 'blank-ok' : 'blank-bad');
+        });
+        correctText = QUIZ.calc[num].display;
+        const okCount = checks.filter(Boolean).length;
+        userSummary = answered ? vals.map(v => v || '空').join('；') : '未作答';
+        if (cardCorrect) fbHTML = '✓ 回答正确（' + okCount + '/' + checks.length + ' 空全对）· 正确答案：' + correctText;
+        else if (!answered) fbHTML = '✗ 未作答 · 正确答案：' + correctText;
+        else fbHTML = '✗ 回答错误（答对 ' + okCount + '/' + checks.length + ' 空）· 正确答案：' + correctText;
+      }
+
+      card.querySelectorAll('.quiz-opt').forEach(b => { b.disabled = true; });
+      card.classList.add('graded', cardCorrect ? 'correct' : 'wrong', 'revealed');
+      const fb = card.querySelector('.quiz-feedback');
+      if (fb) {
+        fb.className = 'quiz-feedback ' + (cardCorrect ? 'ok' : 'bad');
+        fb.hidden = false;
+        fb.textContent = fbHTML;
+      }
+      renderMath(card);
+      if (!answered) unanswered++;
+      if (cardCorrect) correct++;
+      else {
+        wrongRows.push({
+          id: card.id,
+          no: (card.querySelector('.q-no') || {}).textContent || num,
+          user: userSummary,
+          correct: correctText
+        });
+      }
+    });
+
+    const total = list.length;
+    const pct = total ? Math.round(correct / total * 100) : 0;
+    resultEl.dataset.summary = '答对 ' + correct + ' / ' + total + ' 题 · 正确率 ' + pct + '%';
+    let html = '<div class="quiz-score"><div class="quiz-score-num">' + pct + '%</div>' +
+      '<div class="quiz-score-info"><b>答对 ' + correct + ' / ' + total + ' 题</b>' +
+      '<span>正确率 ' + pct + '%' + (unanswered ? ' · 未作答 ' + unanswered + ' 题' : '') + '</span>' +
+      '<div class="quiz-score-track"><i style="width:' + pct + '%"></i></div></div></div>';
+    if (wrongRows.length) {
+      html += '<div class="quiz-review"><div class="quiz-review-title">错题回看（点一下跳到题卡；每题的正确率和解析已在下方展开）</div>';
+      wrongRows.forEach(r => {
+        html += '<button class="quiz-review-item" type="button" data-goto="' + esc(r.id) + '">' +
+          '<b>' + esc(r.no) + '</b><span>你的答案：' + esc(r.user) + '</span>' +
+          '<em>正确答案：' + esc(r.correct) + '</em></button>';
+      });
+      html += '</div>';
+    } else {
+      html += '<div class="quiz-feedback ok" style="margin-top:10px">本部分全对，可以点“重做本部分”巩固一遍，或切到下一部分。</div>';
+    }
+    resultEl.innerHTML = html;
+    resultEl.hidden = false;
+    quizDone[kind] = true;
+    group.querySelector('.quiz-submit').hidden = true;
+    group.querySelector('.quiz-reset').hidden = false;
+
+    const tab = quizTabs.find(t => t.dataset.quizTab === kind);
+    if (tab) {
+      tab.classList.add('done');
+      tab.querySelector('[data-tab-status]').textContent = pct + '%';
+    }
+    resultCount.innerHTML = quizStatusText(kind);
+  }
+
+  function resetQuiz(kind){
+    const group = groupFor(kind);
+    cardsFor(kind).forEach(card => {
+      card.classList.remove('graded', 'correct', 'wrong', 'revealed');
+      card.querySelectorAll('.quiz-opt').forEach(btn => {
+        btn.classList.remove('selected', 'answer-key', 'wrong-pick');
+        btn.disabled = false;
+      });
+      card.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected', 'answer-key', 'wrong-pick'));
+      card.querySelectorAll('.fib-input').forEach(inp => {
+        inp.value = '';
+        inp.classList.remove('blank-ok', 'blank-bad');
+        inp.disabled = false;
+      });
+      const fb = card.querySelector('.quiz-feedback');
+      if (fb) {
+        fb.hidden = true;
+        fb.className = 'quiz-feedback';
+        fb.textContent = '';
+      }
+    });
+    const resultEl = group.querySelector('.quiz-result');
+    resultEl.hidden = true;
+    resultEl.innerHTML = '';
+    delete resultEl.dataset.summary;
+    group.querySelector('.quiz-submit').hidden = false;
+    group.querySelector('.quiz-reset').hidden = true;
+    quizDone[kind] = false;
+    const tab = quizTabs.find(t => t.dataset.quizTab === kind);
+    if (tab) {
+      tab.classList.remove('done');
+      tab.querySelector('[data-tab-status]').textContent = '未做';
+    }
+    showQuizPart(kind);
+  }
+
+  quizTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      showQuizPart(tab.dataset.quizTab);
+    });
+  });
+
+  document.querySelectorAll('.quiz-submit').forEach(btn => {
+    btn.addEventListener('click', () => submitQuiz(btn.dataset.submit));
+  });
+  document.querySelectorAll('.quiz-reset').forEach(btn => {
+    btn.addEventListener('click', () => resetQuiz(btn.dataset.reset));
+  });
+
+  document.addEventListener('click', e => {
+    const go = e.target.closest('[data-goto]');
+    if (!go) return;
+    const target = document.getElementById(go.dataset.goto);
+    if (target) {
+      target.scrollIntoView({behavior:'smooth', block:'center'});
+      target.classList.remove('spotlight');
+      void target.offsetWidth;
+      target.classList.add('spotlight');
+      setTimeout(() => target.classList.remove('spotlight'), 1500);
+    }
   });
 
   selfTestBtn.addEventListener('click', () => {
@@ -3464,25 +4377,24 @@ E^2&=(m_0c^2)^2+(pc)^2
     selfTestBtn.classList.toggle('active', selfTest);
     selfTestBtn.setAttribute('aria-pressed', selfTest ? 'true' : 'false');
     selfTestBtn.textContent = selfTest ? '自测模式：开' : '自测模式：关';
-    revealAllBtn.hidden = !selfTest;
     if (selfTest) {
-      cards.forEach(c => c.classList.remove('revealed'));
-      revealAllBtn.textContent = '展开本页全部解析';
-      revealAllBtn.dataset.all = '0';
+      quizBar.hidden = false;
+      currentFilter = 'all';
+      searchInput.value = '';
+      unmasteredOnly = false;
+      unmasteredBtn.classList.remove('active');
+      unmasteredBtn.setAttribute('aria-pressed', 'false');
+      filterBtns.forEach(b => b.classList.toggle('active', b.dataset.filter === 'all'));
+      showQuizPart(quizPart);
     } else {
-      revealAllBtn.dataset.all = '0';
+      quizBar.hidden = true;
+      applyFilters();
     }
-    applyFilters();
   });
 
-  if (revealAllBtn) {
-    revealAllBtn.addEventListener('click', () => {
-      const isAll = revealAllBtn.dataset.all === '1';
-      cards.forEach(card => {
-        if (!card.hidden) card.classList.toggle('revealed', !isAll);
-      });
-      revealAllBtn.dataset.all = isAll ? '0' : '1';
-      revealAllBtn.textContent = isAll ? '展开本页全部解析' : '收起本页全部解析';
+  if (exitQuizBtn) {
+    exitQuizBtn.addEventListener('click', () => {
+      if (selfTest) selfTestBtn.click();
     });
   }
 
@@ -3507,6 +4419,7 @@ E^2&=(m_0c^2)^2+(pc)^2
   // 知识点模块中的“做本章题”
   document.querySelectorAll('.practice-btn').forEach(btn => {
     btn.addEventListener('click', () => {
+      if (selfTest) selfTestBtn.click();
       const key = btn.dataset.key || '';
       searchInput.value = key;
       currentFilter = 'all';
@@ -3527,7 +4440,6 @@ E^2&=(m_0c^2)^2+(pc)^2
     });
   }
 
-  // 平滑滚动到所在 section 后，给 sticky header 留余量由 CSS scroll-padding 处理
   function setActiveNav(){
     const pos = window.scrollY + 140;
     let current = 'route';
@@ -3571,7 +4483,6 @@ E^2&=(m_0c^2)^2+(pc)^2
       });
     } catch(e) { console.warn('KaTeX render error', e); }
   }
-})();
-</script>
+})();</script>
 </body>
 </html>
