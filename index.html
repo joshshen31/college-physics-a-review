@@ -294,10 +294,10 @@ body.selftest .q-card[data-type="essay"]:not(.revealed) .reveal-btn{display:flex
 body.selftest .bank-toolbar,
 body.selftest .key-sheet,
 body.selftest .bank-status{display:none!important}
-body:not(.selftest) .quiz-bar,
-body:not(.selftest) .quiz-ui,
-body:not(.selftest) .quiz-panel,
-body:not(.selftest) .quiz-feedback{display:none!important}
+body:not(.selftest):not(.mock) .quiz-bar,
+body:not(.selftest):not(.mock) .quiz-ui,
+body:not(.selftest):not(.mock) .quiz-panel,
+body:not(.selftest):not(.mock) .quiz-feedback{display:none!important}
 
 /* ===== Self-test quiz ===== */
 .quiz-bar{position:sticky; top:68px; z-index:62; margin:0 -10px 18px; padding:12px 10px; background:rgba(239,233,221,.96); backdrop-filter:blur(12px); border-bottom:1px solid rgba(18,32,51,.09)}
@@ -376,6 +376,51 @@ body.selftest .q-card[data-type="mc"]:not(.graded) .option:hover{border-color:va
 .essay-hint span{display:inline-block; margin-right:6px; padding:1px 7px; border-radius:999px; background:var(--amber); color:#fff; font-size:10.5px; font-weight:800}
 .q-card.graded.correct{border-color:rgba(22,137,123,.45)}
 .q-card.graded.wrong{border-color:rgba(242,95,58,.4)}
+.quiz-confirm{min-width:84px; padding:8px 14px; border:1.5px solid var(--blue); border-radius:10px; background:var(--blue-2); cursor:pointer; font-size:13px; font-weight:800; color:var(--blue); transition:.16s}
+.quiz-confirm:hover{background:var(--blue); color:#fff}
+.quiz-card-reset{display:inline-block; margin-left:8px; padding:3px 9px; border:1px solid currentColor; border-radius:999px; background:transparent; cursor:pointer; font:inherit; font-size:11px; font-weight:800; color:inherit; vertical-align:baseline}
+.quiz-card-reset:hover{background:rgba(255,255,255,.55)}
+.quiz-feedback{display:flex; align-items:center; flex-wrap:wrap; gap:5px}
+.quiz-feedback[hidden]{display:none!important}
+
+/* ===== Mock exam ===== */
+body:not(.mock) .mock-paper,
+.mock-paper[hidden]{display:none!important}
+body.mock .bank-toolbar,
+body.mock .quiz-bar,
+body.mock .key-sheet,
+body.mock .bank-status,
+body.mock #questionGroups,
+body.mock #emptyState{display:none!important}
+.mock-paper{margin-top:4px}
+.mock-top{position:sticky; top:68px; z-index:62; margin:0 -10px 18px; padding:14px 16px; background:rgba(239,233,221,.97); backdrop-filter:blur(12px); border:1px solid var(--line); border-radius:16px; box-shadow:0 10px 24px rgba(18,32,51,.08)}
+.mock-top-grid{display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap}
+.mock-kicker{font-family:var(--mono); font-size:10px; font-weight:800; letter-spacing:.12em; color:var(--coral); display:block; margin-bottom:2px}
+.mock-top h3{font-family:var(--serif); font-size:23px; line-height:1.25; margin:0 0 3px; letter-spacing:-.02em}
+.mock-top p{font-size:12px; line-height:1.65; color:var(--muted); margin:0}
+.mock-top-actions{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.mock-progress{font-family:var(--mono); font-size:11.5px; font-weight:800; color:var(--ink-3); padding:6px 10px; border-radius:999px; background:#fffdf8; border:1px solid var(--line); white-space:nowrap}
+.mock-settle{height:38px; padding:0 18px; border:0; border-radius:999px; background:var(--coral); color:#fff; cursor:pointer; font-size:13px; font-weight:800; box-shadow:0 8px 18px rgba(242,95,58,.2)}
+.mock-settle:hover:not(:disabled){background:#d94b28}
+.mock-settle:disabled{background:var(--teal); cursor:default; box-shadow:none}
+.mock-minor{height:38px; padding:0 13px; border:1px solid var(--line); border-radius:999px; background:#fffdf8; cursor:pointer; font-size:12px; font-weight:800; color:var(--ink-3)}
+.mock-minor:hover{border-color:var(--blue); color:var(--blue)}
+.mock-result{margin:0 0 18px; padding:16px 18px; border:1px solid rgba(36,87,214,.2); border-radius:16px; background:#fffdf8; box-shadow:0 6px 20px rgba(18,32,51,.05)}
+.mock-result[hidden]{display:none!important}
+.mock-section{margin:0 0 28px}
+.mock-section h3{display:flex; align-items:center; gap:9px; font-family:var(--serif); font-size:24px; line-height:1.3; margin:0 0 12px; letter-spacing:-.02em}
+.mock-section h3 span{font-family:var(--mono); font-size:10px; font-weight:800; letter-spacing:.06em; color:var(--coral); padding:4px 8px; border-radius:999px; background:#fff0eb}
+.mock-cards{display:grid; gap:16px}
+body.mock .q-card:not(.revealed) .q-answer{display:none}
+body.mock .q-card:not(.revealed) .q-grid{grid-template-columns:1fr}
+body.mock .q-card:not(.revealed) .q-prompt{border-right:0}
+body.mock .q-card .reveal-btn,
+body.mock .q-card .mark-btn,
+body.mock .q-card .q-tags{display:none!important}
+body.mock .q-card .q-head{background:rgba(18,32,51,.035)}
+body.mock .q-card .quiz-ui{margin-top:12px}
+body.mock .q-card .quiz-feedback{margin-top:10px}
+body.mock .q-card.graded .quiz-ui{opacity:.95}
 .empty-state{text-align:center; padding:48px 20px; border:1px dashed var(--line-strong); border-radius:18px; color:var(--muted); font-size:14px; background:rgba(255,255,255,.45)}
 .empty-state[hidden]{display:none}
 .empty-state b{display:block; font-family:var(--serif); font-size:24px; color:var(--ink); margin-bottom:4px}
@@ -488,6 +533,7 @@ body.selftest .q-card[data-type="mc"]:not(.graded) .option:hover{border-color:va
   .section-head-grid{grid-template-columns:1fr; gap:16px}
   .bank-toolbar{position:static; margin-left:-6px; margin-right:-6px; padding:10px 6px}
   .quiz-bar{position:static; margin-left:-6px; margin-right:-6px; padding:10px 6px}
+  .mock-top{position:static; margin-left:-6px; margin-right:-6px; padding:12px 12px}
   .quiz-bar-title{flex:1 1 100%}
   .km-nav{position:static; margin-left:-4px; margin-right:-4px}
   .q-grid{grid-template-columns:1fr}
@@ -540,6 +586,11 @@ body.selftest .q-card[data-type="mc"]:not(.graded) .option:hover{border-color:va
   .quiz-submit,.quiz-reset{flex:1 1 auto; padding:0 10px}
   .fib-row{grid-template-columns:1fr; gap:4px}
   .quiz-score-num{font-size:36px}
+  .mock-top h3{font-size:21px}
+  .mock-top-actions{width:100%}
+  .mock-progress{flex:1 1 100%; text-align:center}
+  .mock-settle,.mock-minor{flex:1 1 auto; padding:0 10px}
+  .mock-section h3{font-size:21px; flex-wrap:wrap}
   .q-head{padding:10px 12px; flex-wrap:wrap; gap:7px}
   .q-tags{order:3; flex:1 1 100%}
   .q-prompt,.q-answer{padding:17px 15px 18px}
@@ -602,7 +653,7 @@ body.selftest .q-card[data-type="mc"]:not(.graded) .option:hover{border-color:va
       <ol class="hero-steps">
         <li><span class="step-check">01</span><div><b>先扫知识点</b><p>每个模块只抓“先懂一句 + 核心公式 + 高频易错”，不用一开始就推导。</p></div></li>
         <li><span class="step-check">02</span><div><b>对着题号做一遍</b><p>题目和解析写在同一张卡片里；先自己写关键式，再对照答案。</p></div></li>
-        <li><span class="step-check">03</span><div><b>自测交卷查漏</b><p>点“标记会了”记录进度；考前开自测模式，按题型直接做题，交卷立即看正确率、正确答案和解析。</p></div></li>
+        <li><span class="step-check">03</span><div><b>自测 / 模拟卷查漏</b><p>自测模式每题答完立刻看答案和解析；模拟卷自动抽成 100 分，答完或手动结算看分数。</p></div></li>
       </ol>
       <div class="board-note"><span class="note-mark">!</span><p>判断题最爱考“少了半句话就错”：漏了“循环”“无其他影响”“真空波长”都会翻车，解析里已逐条标出。</p></div>
       <svg class="board-wave" viewBox="0 0 460 60" aria-hidden="true"><path d="M0 32 C38 32 38 8 76 8 S114 52 152 52 S190 8 228 8 S266 52 304 52 S342 8 380 8 S418 32 460 32" fill="none" stroke="#2457d6" stroke-width="2.2" opacity=".7"/><circle cx="76" cy="8" r="4" fill="#f25f3a"/><circle cx="228" cy="8" r="4" fill="#f25f3a"/><circle cx="380" cy="8" r="4" fill="#f25f3a"/></svg>
@@ -699,8 +750,8 @@ body.selftest .q-card[data-type="mc"]:not(.graded) .option:hover{border-color:va
 <a class="route-card route-final" href="#bank" data-open-all="1">
   <div class="route-top"><span class="route-num">08</span><span class="route-time">30 min</span></div>
   <h3>回刷错题</h3>
-  <p>打开“自测模式”，判断题、选择题、计算题直接作答，每个部分单独交卷；简答题保留思考，交卷后看正确率、正确答案与解析。</p>
-  <div class="route-tags"><span>52 题全库</span><span>分部分自测</span><span>错题回刷</span></div>
+  <p>打开“自测模式”，每题作答后立刻出答案和解析；或用“模拟卷模式”自动抽题凑成 100 分，答完或手动结算看分数、正确率和解析。</p>
+  <div class="route-tags"><span>52 题全库</span><span>即时解析</span><span>模拟卷</span></div>
   <span class="route-link">去题库开刷 <i>↗</i></span>
 </a></div>
     <div class="route-tip">
@@ -716,7 +767,7 @@ body.selftest .q-card[data-type="mc"]:not(.graded) .option:hover{border-color:va
       <div class="section-kicker">02 / QUESTION BANK</div>
       <div class="section-head-grid">
         <h2>52 道原题，<br>题目和解析写在一起。</h2>
-        <p class="lead">默认直接展示答案与解析。考前想真练一遍，打开<strong>“自测模式”</strong>：判断题点√/×、选择题点选项、计算题直接填答案，<strong>每个题型可以单独做、单独交卷</strong>；交卷后立刻出正确率、正确答案和解析。</p>
+        <p class="lead">默认直接展示答案与解析。想练题就开<strong>“自测模式”</strong>：每题作答后立刻出正确答案和解析；考前用<strong>“模拟卷模式”</strong>自动抽题凑成 100 分，答完或手动结算后看分数、正确率和解析。</p>
       </div>
     </header>
 
@@ -784,7 +835,7 @@ body.selftest .q-card[data-type="mc"]:not(.graded) .option:hover{border-color:va
     
 <div class="quiz-bar" id="quizBar" hidden>
   <div class="quiz-bar-inner">
-    <div class="quiz-bar-title"><span>自测答题台</span><b>任选一部分单独作答；提交后当场出正确率、正确答案和解析</b></div>
+    <div class="quiz-bar-title"><span>自测答题台</span><b>任选一部分单独做；每题作答后立刻出正确答案和解析</b></div>
     <div class="quiz-tabs" role="tablist" aria-label="自测题型"><button class="quiz-tab active" type="button" role="tab" aria-selected="true" data-quiz-tab="judge">判断题 <em>21</em><i data-tab-status="judge">未做</i></button><button class="quiz-tab" type="button" role="tab" aria-selected="false" data-quiz-tab="mc">选择题 <em>21</em><i data-tab-status="mc">未做</i></button><button class="quiz-tab" type="button" role="tab" aria-selected="false" data-quiz-tab="calc">计算题 <em>7</em><i data-tab-status="calc">未做</i></button><button class="quiz-tab" type="button" role="tab" aria-selected="false" data-quiz-tab="essay">问答题 <em>3</em><i data-tab-status="essay">未做</i></button></div>
     <button class="quiz-exit" id="exitQuizBtn" type="button">退出自测</button>
   </div>
@@ -801,6 +852,7 @@ body.selftest .q-card[data-type="mc"]:not(.graded) .option:hover{border-color:va
         <div class="bank-tools">
           <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="搜题号 / 关键词，如 卡诺、光栅" aria-label="搜索题目"></label>
           <button class="toggle-btn" id="selfTestBtn" type="button" aria-pressed="false">自测模式：关</button>
+          <button class="toggle-btn" id="mockBtn" type="button" aria-pressed="false">模拟卷模式：关</button>
           <button class="toggle-btn" id="unmasteredBtn" type="button" aria-pressed="false">只看未掌握</button>
           <button class="toggle-btn" id="revealAllBtn" type="button" hidden>展开本页全部解析</button>
           <button class="icon-btn" id="randomBtn" type="button">随机抽一题</button>
@@ -822,13 +874,11 @@ body.selftest .q-card[data-type="mc"]:not(.graded) .option:hover{border-color:va
   
   <div class="quiz-panel" data-quiz-panel="judge">
     <div class="quiz-panel-head">
-      <div><b>判断题自测</b><span>共 21 题 · 点选“√ 正确 / × 错误”，完成后交卷</span></div>
+      <div><b>判断题</b><span data-quiz-progress>已做 0 / 21 · 答对 0</span></div>
       <div class="quiz-panel-actions">
-        <button class="quiz-submit" type="button" data-submit="judge">提交本部分并批改</button>
-        <button class="quiz-reset" type="button" data-reset="judge" hidden>重做本部分</button>
+        <button class="quiz-reset" type="button" data-reset="judge">重做本部分</button>
       </div>
     </div>
-    <div class="quiz-result" data-result="judge" hidden></div>
   </div>
   <div class="group-cards">
 <article class="q-card" id="q-judge-1" data-id="judge-1" data-type="judge" data-num="1" data-search="判断题 判 01 1 气体动理论 麦克斯韦分布  图示曲线分别表示了氢气和氦气在同一温度下的分子速率分布情况。由图可知，氢气分子的最概然速率为 \(1000\)。 图 1 同温度下氢气与氦气的速率分布（示意） 先认曲线： 同温度下，轻分子的最概然速率更大。由 \(v_p=\sqrt{2rt/m}\)，氢气的摩尔质量 \(2\ \mathrm{g/mol}\) 小于氦气的 \(4\ \mathrm{g/mol}\)，所以氢气的峰位更靠右、曲线更矮更宽，对应曲线 ⅱ；又高又窄的曲线 ⅰ 是氦气。 图中 \(1000\) 是曲线 ⅰ 的峰值，即氦气的 \(v_{p,\mathrm{he}}\)。于是 \[ v_{p,\mathrm{h_2}}=\sqrt{\frac{m_{\mathrm{he}}}{m_{\mathrm{h_2}}}}\,v_{p,\mathrm{he}} =\sqrt{\frac{4}{2}}\times1000\approx1.41\times10^3. \] 易错点： 不要把“峰高”当成“峰位”。同温度下，曲线下的总面积都为 1；轻分子的峰更低、更靠右。">
@@ -870,7 +920,6 @@ body.selftest .q-card[data-type="mc"]:not(.graded) .option:hover{border-color:va
 </figure>
       
       <div class="quiz-ui" data-quiz-ui="judge">
-        <div class="quiz-ui-label">自测作答 · 点选你的判断</div>
         <div class="quiz-opts">
           <button class="quiz-opt judge-opt" type="button" data-val="true">√ 正确</button>
           <button class="quiz-opt judge-opt" type="button" data-val="false">× 错误</button>
@@ -907,7 +956,6 @@ v_{p,\mathrm{H_2}}=\sqrt{\frac{M_{\mathrm{He}}}{M_{\mathrm{H_2}}}}\,v_{p,\mathrm
       <p>在平衡状态下，理想气体分子的麦克斯韦速率分布函数为 \(f(v)\)，其物理意义是表示气体分子的最概然速率。</p>
       
       <div class="quiz-ui" data-quiz-ui="judge">
-        <div class="quiz-ui-label">自测作答 · 点选你的判断</div>
         <div class="quiz-opts">
           <button class="quiz-opt judge-opt" type="button" data-val="true">√ 正确</button>
           <button class="quiz-opt judge-opt" type="button" data-val="false">× 错误</button>
@@ -943,7 +991,6 @@ v_{p,\mathrm{H_2}}=\sqrt{\frac{M_{\mathrm{He}}}{M_{\mathrm{H_2}}}}\,v_{p,\mathrm
       <p>从分子动理论观点可知，气体压强与分子数密度和分子平均平动动能有关。</p>
       
       <div class="quiz-ui" data-quiz-ui="judge">
-        <div class="quiz-ui-label">自测作答 · 点选你的判断</div>
         <div class="quiz-opts">
           <button class="quiz-opt judge-opt" type="button" data-val="true">√ 正确</button>
           <button class="quiz-opt judge-opt" type="button" data-val="false">× 错误</button>
@@ -979,7 +1026,6 @@ p=\frac{2}{3}n\bar{\varepsilon}_k,\qquad \bar{\varepsilon}_k=\frac{3}{2}kT.
       <p>在理想气体等体积加热时，内能减少，同时压强升高。该过程是可以发生的。</p>
       
       <div class="quiz-ui" data-quiz-ui="judge">
-        <div class="quiz-ui-label">自测作答 · 点选你的判断</div>
         <div class="quiz-opts">
           <button class="quiz-opt judge-opt" type="button" data-val="true">√ 正确</button>
           <button class="quiz-opt judge-opt" type="button" data-val="false">× 错误</button>
@@ -1021,7 +1067,6 @@ Q=\Delta U+W=\Delta U.
 </ol>
       
       <div class="quiz-ui" data-quiz-ui="judge">
-        <div class="quiz-ui-label">自测作答 · 点选你的判断</div>
         <div class="quiz-opts">
           <button class="quiz-opt judge-opt" type="button" data-val="true">√ 正确</button>
           <button class="quiz-opt judge-opt" type="button" data-val="false">× 错误</button>
@@ -1064,7 +1109,6 @@ Q=\Delta U+W=\Delta U.
 </figure>
       
       <div class="quiz-ui" data-quiz-ui="judge">
-        <div class="quiz-ui-label">自测作答 · 点选你的判断</div>
         <div class="quiz-opts">
           <button class="quiz-opt judge-opt" type="button" data-val="true">√ 正确</button>
           <button class="quiz-opt judge-opt" type="button" data-val="false">× 错误</button>
@@ -1100,7 +1144,6 @@ Q=\Delta U+W=\Delta U.
       <p>一质点作简谐振动，周期为 \(T\)。当它由平衡位置向 \(x\) 轴正方向运动时，用旋转矢量法求得其由平衡位置到二分之一最大位移这段路程所需要的最短时间为 \(T/6\)。</p>
       
       <div class="quiz-ui" data-quiz-ui="judge">
-        <div class="quiz-ui-label">自测作答 · 点选你的判断</div>
         <div class="quiz-opts">
           <button class="quiz-opt judge-opt" type="button" data-val="true">√ 正确</button>
           <button class="quiz-opt judge-opt" type="button" data-val="false">× 错误</button>
@@ -1144,7 +1187,6 @@ x_2=3\times10^{-2}\cos\left(2t-\frac{5\pi}{6}\right)\quad(\mathrm{SI})
 <p>则其合成振动的振幅为 \(1\times10^{-2}\ \mathrm{m}\)，初相为 \(\pi/6\)。</p>
       
       <div class="quiz-ui" data-quiz-ui="judge">
-        <div class="quiz-ui-label">自测作答 · 点选你的判断</div>
         <div class="quiz-opts">
           <button class="quiz-opt judge-opt" type="button" data-val="true">√ 正确</button>
           <button class="quiz-opt judge-opt" type="button" data-val="false">× 错误</button>
@@ -1190,7 +1232,6 @@ x=x_1+x_2=(4-3)\times10^{-2}\cos\left(2t+\frac{\pi}{6}\right)
       <p>已知一平面简谐波的表达式为 \(y=A\cos(at-bx)\)（\(a,b\) 为正值常量），则波的角频率为 \(a\)；波的频率为 \(2\pi a\)；波的传播速度为 \(b/a\)；波长为 \(2\pi b\)；波的周期为 \(2\pi a\)。</p>
       
       <div class="quiz-ui" data-quiz-ui="judge">
-        <div class="quiz-ui-label">自测作答 · 点选你的判断</div>
         <div class="quiz-opts">
           <button class="quiz-opt judge-opt" type="button" data-val="true">√ 正确</button>
           <button class="quiz-opt judge-opt" type="button" data-val="false">× 错误</button>
@@ -1250,7 +1291,6 @@ x=x_1+x_2=(4-3)\times10^{-2}\cos\left(2t+\frac{\pi}{6}\right)
 </figure>
       
       <div class="quiz-ui" data-quiz-ui="judge">
-        <div class="quiz-ui-label">自测作答 · 点选你的判断</div>
         <div class="quiz-opts">
           <button class="quiz-opt judge-opt" type="button" data-val="true">√ 正确</button>
           <button class="quiz-opt judge-opt" type="button" data-val="false">× 错误</button>
@@ -1290,7 +1330,6 @@ x=x_1+x_2=(4-3)\times10^{-2}\cos\left(2t+\frac{\pi}{6}\right)
       <p>相干光满足的条件就是光波长相同。</p>
       
       <div class="quiz-ui" data-quiz-ui="judge">
-        <div class="quiz-ui-label">自测作答 · 点选你的判断</div>
         <div class="quiz-opts">
           <button class="quiz-opt judge-opt" type="button" data-val="true">√ 正确</button>
           <button class="quiz-opt judge-opt" type="button" data-val="false">× 错误</button>
@@ -1328,7 +1367,6 @@ x=x_1+x_2=(4-3)\times10^{-2}\cos\left(2t+\frac{\pi}{6}\right)
       <p>把双缝干涉实验装置放在折射率为 \(n\) 的媒质中，双缝到观察屏的距离为 \(D\)，两缝之间的距离为 \(d\)（\(d\ll D\)），入射光在真空中的波长为 \(\lambda\)，则屏上干涉条纹中相邻明纹的间距和相邻暗纹的间距相等，都等于 \(D\lambda/d\)。</p>
       
       <div class="quiz-ui" data-quiz-ui="judge">
-        <div class="quiz-ui-label">自测作答 · 点选你的判断</div>
         <div class="quiz-opts">
           <button class="quiz-opt judge-opt" type="button" data-val="true">√ 正确</button>
           <button class="quiz-opt judge-opt" type="button" data-val="false">× 错误</button>
@@ -1368,7 +1406,6 @@ x=x_1+x_2=(4-3)\times10^{-2}\cos\left(2t+\frac{\pi}{6}\right)
       <p>两块平玻璃构成空气劈形膜，左边为棱边，用单色平行光垂直入射。若上面的平玻璃慢慢地向上平移，则干涉条纹向棱边平移；若上面的平玻璃以棱边为轴，沿逆时针方向作微小转动，则干涉条纹向棱边靠拢。</p>
       
       <div class="quiz-ui" data-quiz-ui="judge">
-        <div class="quiz-ui-label">自测作答 · 点选你的判断</div>
         <div class="quiz-opts">
           <button class="quiz-opt judge-opt" type="button" data-val="true">√ 正确</button>
           <button class="quiz-opt judge-opt" type="button" data-val="false">× 错误</button>
@@ -1408,7 +1445,6 @@ x=x_1+x_2=(4-3)\times10^{-2}\cos\left(2t+\frac{\pi}{6}\right)
       <p>平行单色光垂直入射于单缝上，观察夫琅禾费衍射。若屏上 \(P\) 点处为第二级暗纹，则单缝处波面相应地可划分为 3 个半波带。若将单缝宽度缩小一半，\(P\) 点处将是一级暗纹。</p>
       
       <div class="quiz-ui" data-quiz-ui="judge">
-        <div class="quiz-ui-label">自测作答 · 点选你的判断</div>
         <div class="quiz-opts">
           <button class="quiz-opt judge-opt" type="button" data-val="true">√ 正确</button>
           <button class="quiz-opt judge-opt" type="button" data-val="false">× 错误</button>
@@ -1448,7 +1484,6 @@ a\sin\theta=2\lambda,\qquad \text{半波带数}=\frac{a\sin\theta}{\lambda/2}=4,
       <p>已知惯性系 \(S'\) 相对于惯性系 \(S\) 以 \(0.5c\) 的匀速度沿 \(x\) 轴的负方向运动，若从 \(S'\) 系的坐标原点 \(O'\) 沿 \(x\) 轴正方向发出一光波，则 \(S\) 系中测得此光波在真空中的波速为 \(0.5c\)。</p>
       
       <div class="quiz-ui" data-quiz-ui="judge">
-        <div class="quiz-ui-label">自测作答 · 点选你的判断</div>
         <div class="quiz-opts">
           <button class="quiz-opt judge-opt" type="button" data-val="true">√ 正确</button>
           <button class="quiz-opt judge-opt" type="button" data-val="false">× 错误</button>
@@ -1485,7 +1520,6 @@ u_{\text{光}}=c,
       <p>静止时边长为 \(50\ \mathrm{cm}\) 的立方体，当它沿着与它的一个棱边平行的方向相对于地面以匀速度 \(2.4\times10^8\ \mathrm{m/s}\) 运动时，在地面上测得它的体积是 \(75000\ \mathrm{cm^3}\)。</p>
       
       <div class="quiz-ui" data-quiz-ui="judge">
-        <div class="quiz-ui-label">自测作答 · 点选你的判断</div>
         <div class="quiz-opts">
           <button class="quiz-opt judge-opt" type="button" data-val="true">√ 正确</button>
           <button class="quiz-opt judge-opt" type="button" data-val="false">× 错误</button>
@@ -1528,7 +1562,6 @@ V=30\times50\times50=75000\ \mathrm{cm^3}.
       <p>一观察者测得一沿米尺长度方向匀速运动着的米尺的长度为 \(0.5\ \mathrm{m}\)。则此米尺以速度 \(v=1.8\times10^8\ \mathrm{m/s}\) 接近观察者。</p>
       
       <div class="quiz-ui" data-quiz-ui="judge">
-        <div class="quiz-ui-label">自测作答 · 点选你的判断</div>
         <div class="quiz-opts">
           <button class="quiz-opt judge-opt" type="button" data-val="true">√ 正确</button>
           <button class="quiz-opt judge-opt" type="button" data-val="false">× 错误</button>
@@ -1569,7 +1602,6 @@ L=\frac{L_0}{\gamma}\quad\Longrightarrow\quad 0.5=\frac{1}{\gamma}
       <p>观察者甲以 \(0.8c\) 的速度（\(c\) 为真空中光速）相对于静止的观察者乙运动。若甲携带一质量为 \(1\ \mathrm{kg}\) 的物体，则甲测得此物体的总能量为 \(9\times10^{16}\ \mathrm{J}\)。</p>
       
       <div class="quiz-ui" data-quiz-ui="judge">
-        <div class="quiz-ui-label">自测作答 · 点选你的判断</div>
         <div class="quiz-opts">
           <button class="quiz-opt judge-opt" type="button" data-val="true">√ 正确</button>
           <button class="quiz-opt judge-opt" type="button" data-val="false">× 错误</button>
@@ -1606,7 +1638,6 @@ E_0=m_0c^2\approx1\times(3.0\times10^8)^2
       <p>已知一静止质量为 \(m_0\) 的粒子，其固有寿命为实验室测量到的寿命的 \(1/n\)，则此粒子的动能是 \(nm_0c^2\)。</p>
       
       <div class="quiz-ui" data-quiz-ui="judge">
-        <div class="quiz-ui-label">自测作答 · 点选你的判断</div>
         <div class="quiz-opts">
           <button class="quiz-opt judge-opt" type="button" data-val="true">√ 正确</button>
           <button class="quiz-opt judge-opt" type="button" data-val="false">× 错误</button>
@@ -1649,7 +1680,6 @@ E_k=E-m_0c^2=(\gamma-1)m_0c^2=(n-1)m_0c^2.
 <p>(3) 在某惯性系中发生于不同时刻、不同地点的两个事件，它们在其他惯性系中也不是同时发生的。</p>
       
       <div class="quiz-ui" data-quiz-ui="judge">
-        <div class="quiz-ui-label">自测作答 · 点选你的判断</div>
         <div class="quiz-opts">
           <button class="quiz-opt judge-opt" type="button" data-val="true">√ 正确</button>
           <button class="quiz-opt judge-opt" type="button" data-val="false">× 错误</button>
@@ -1690,7 +1720,6 @@ E_k=E-m_0c^2=(\gamma-1)m_0c^2=(n-1)m_0c^2.
       <p>从太阳光谱中测得其单色辐出度的峰值所对应的波长约为 \(483\ \mathrm{nm}\)，应用维恩位移公式估算太阳表面的温度约为 \(6000\ \mathrm{K}\)。</p>
       
       <div class="quiz-ui" data-quiz-ui="judge">
-        <div class="quiz-ui-label">自测作答 · 点选你的判断</div>
         <div class="quiz-opts">
           <button class="quiz-opt judge-opt" type="button" data-val="true">√ 正确</button>
           <button class="quiz-opt judge-opt" type="button" data-val="false">× 错误</button>
@@ -1727,13 +1756,11 @@ T=\frac{b}{\lambda_m}
   
   <div class="quiz-panel" data-quiz-panel="mc">
     <div class="quiz-panel-head">
-      <div><b>选择题自测</b><span>共 21 题 · 点选选项，完成后交卷</span></div>
+      <div><b>选择题</b><span data-quiz-progress>已做 0 / 21 · 答对 0</span></div>
       <div class="quiz-panel-actions">
-        <button class="quiz-submit" type="button" data-submit="mc">提交本部分并批改</button>
-        <button class="quiz-reset" type="button" data-reset="mc" hidden>重做本部分</button>
+        <button class="quiz-reset" type="button" data-reset="mc">重做本部分</button>
       </div>
     </div>
-    <div class="quiz-result" data-result="mc" hidden></div>
   </div>
   <div class="group-cards">
 <article class="q-card" id="q-mc-1" data-id="mc-1" data-type="mc" data-num="1" data-search="选择题 选 01 1 气体动理论 方均根速率  三个容器 a、b、c 中装有同种理想气体，其分子数密度 \(n\) 相同，而方均根速率之比为 \(1:2:4\)，则其压强之比为： a \(1:2:4\) b \(1:4:8\) c \(1:4:16\) d \(4:2:1\) 理想气体压强 \[ p=\frac13 nm\overline{v^2}=\frac13 nm v_{\mathrm{rms}}^2. \] 同种气体 \(m\) 相同，题给 \(n\) 也相同，所以 \(p\propto v_{\mathrm{rms}}^2\)。方均根速率之比为 \(1:2:4\)，平方后 \[ p_a:p_b:p_c=1^2:2^2:4^2=1:4:16. \] 选 c。 易错点： 压强与方均根速率的 平方 成正比，不是与速率一次方成正比。">
@@ -1756,7 +1783,6 @@ T=\frac{b}{\lambda_m}
 </div>
       
       <div class="quiz-ui" data-quiz-ui="mc">
-        <div class="quiz-ui-label">自测作答 · 点选一个选项（也可直接点上面选项）</div>
         <div class="quiz-opts"><button class="quiz-opt mc-opt" type="button" data-val="A">A</button><button class="quiz-opt mc-opt" type="button" data-val="B">B</button><button class="quiz-opt mc-opt" type="button" data-val="C">C</button><button class="quiz-opt mc-opt" type="button" data-val="D">D</button></div>
       </div>
       <div class="quiz-feedback" hidden></div>
@@ -1799,7 +1825,6 @@ p_A:p_B:p_C=1^2:2^2:4^2=1:4:16.
 </div>
       
       <div class="quiz-ui" data-quiz-ui="mc">
-        <div class="quiz-ui-label">自测作答 · 点选一个选项（也可直接点上面选项）</div>
         <div class="quiz-opts"><button class="quiz-opt mc-opt" type="button" data-val="A">A</button><button class="quiz-opt mc-opt" type="button" data-val="B">B</button><button class="quiz-opt mc-opt" type="button" data-val="C">C</button><button class="quiz-opt mc-opt" type="button" data-val="D">D</button></div>
       </div>
       <div class="quiz-feedback" hidden></div>
@@ -1846,7 +1871,6 @@ v_{\mathrm{rms}}=\sqrt{\frac{3RT}{M}}.
 </div>
       
       <div class="quiz-ui" data-quiz-ui="mc">
-        <div class="quiz-ui-label">自测作答 · 点选一个选项（也可直接点上面选项）</div>
         <div class="quiz-opts"><button class="quiz-opt mc-opt" type="button" data-val="A">A</button><button class="quiz-opt mc-opt" type="button" data-val="B">B</button><button class="quiz-opt mc-opt" type="button" data-val="C">C</button><button class="quiz-opt mc-opt" type="button" data-val="D">D</button></div>
       </div>
       <div class="quiz-feedback" hidden></div>
@@ -1897,8 +1921,7 @@ U=\nu\frac{i}{2}RT.
 <p class="note-line">注：原复习题此处未印出选项，按陈述逐条判断。</p>
       
       <div class="quiz-ui" data-quiz-ui="mc" data-multi="1">
-        <div class="quiz-ui-label">自测作答 · 多选，选出正确的陈述（可多选）</div>
-        <div class="quiz-opts"><button class="quiz-opt mc-opt" type="button" data-val="1">（1）</button><button class="quiz-opt mc-opt" type="button" data-val="2">（2）</button><button class="quiz-opt mc-opt" type="button" data-val="3">（3）</button><button class="quiz-opt mc-opt" type="button" data-val="4">（4）</button></div>
+        <div class="quiz-opts"><button class="quiz-opt mc-opt" type="button" data-val="1">（1）</button><button class="quiz-opt mc-opt" type="button" data-val="2">（2）</button><button class="quiz-opt mc-opt" type="button" data-val="3">（3）</button><button class="quiz-opt mc-opt" type="button" data-val="4">（4）</button><button class="quiz-confirm mc-confirm" type="button">确认答案</button></div>
       </div>
       <div class="quiz-feedback" hidden></div>
     </div>
@@ -1942,7 +1965,6 @@ U=\nu\frac{i}{2}RT.
 </div>
       
       <div class="quiz-ui" data-quiz-ui="mc">
-        <div class="quiz-ui-label">自测作答 · 点选一个选项（也可直接点上面选项）</div>
         <div class="quiz-opts"><button class="quiz-opt mc-opt" type="button" data-val="A">A</button><button class="quiz-opt mc-opt" type="button" data-val="B">B</button><button class="quiz-opt mc-opt" type="button" data-val="C">C</button><button class="quiz-opt mc-opt" type="button" data-val="D">D</button></div>
       </div>
       <div class="quiz-feedback" hidden></div>
@@ -1990,7 +2012,6 @@ Q=\nu C_p\Delta T=\frac72\nu R\Delta T.
 </div>
       
       <div class="quiz-ui" data-quiz-ui="mc">
-        <div class="quiz-ui-label">自测作答 · 点选一个选项（也可直接点上面选项）</div>
         <div class="quiz-opts"><button class="quiz-opt mc-opt" type="button" data-val="A">A</button><button class="quiz-opt mc-opt" type="button" data-val="B">B</button><button class="quiz-opt mc-opt" type="button" data-val="C">C</button><button class="quiz-opt mc-opt" type="button" data-val="D">D</button></div>
       </div>
       <div class="quiz-feedback" hidden></div>
@@ -2040,7 +2061,6 @@ Q_{\mathrm{NH_3}}=5\times\frac65=6\ \mathrm{J}.
 </div>
       
       <div class="quiz-ui" data-quiz-ui="mc">
-        <div class="quiz-ui-label">自测作答 · 点选一个选项（也可直接点上面选项）</div>
         <div class="quiz-opts"><button class="quiz-opt mc-opt" type="button" data-val="A">A</button><button class="quiz-opt mc-opt" type="button" data-val="B">B</button><button class="quiz-opt mc-opt" type="button" data-val="C">C</button><button class="quiz-opt mc-opt" type="button" data-val="D">D</button></div>
       </div>
       <div class="quiz-feedback" hidden></div>
@@ -2090,7 +2110,6 @@ y(x,t)=A\cos\left[\omega t+\frac{\omega}{u}(x-x_0)+\varphi_0\right]
 </div>
       
       <div class="quiz-ui" data-quiz-ui="mc">
-        <div class="quiz-ui-label">自测作答 · 点选一个选项（也可直接点上面选项）</div>
         <div class="quiz-opts"><button class="quiz-opt mc-opt" type="button" data-val="A">A</button><button class="quiz-opt mc-opt" type="button" data-val="B">B</button><button class="quiz-opt mc-opt" type="button" data-val="C">C</button><button class="quiz-opt mc-opt" type="button" data-val="D">D</button></div>
       </div>
       <div class="quiz-feedback" hidden></div>
@@ -2167,7 +2186,6 @@ x=x_1+x_2
 </div>
       
       <div class="quiz-ui" data-quiz-ui="mc">
-        <div class="quiz-ui-label">自测作答 · 点选一个选项（也可直接点上面选项）</div>
         <div class="quiz-opts"><button class="quiz-opt mc-opt" type="button" data-val="A">A</button><button class="quiz-opt mc-opt" type="button" data-val="B">B</button><button class="quiz-opt mc-opt" type="button" data-val="C">C</button><button class="quiz-opt mc-opt" type="button" data-val="D">D</button></div>
       </div>
       <div class="quiz-feedback" hidden></div>
@@ -2207,7 +2225,6 @@ x=x_1+x_2
 </div>
       
       <div class="quiz-ui" data-quiz-ui="mc">
-        <div class="quiz-ui-label">自测作答 · 点选一个选项（也可直接点上面选项）</div>
         <div class="quiz-opts"><button class="quiz-opt mc-opt" type="button" data-val="A">A</button><button class="quiz-opt mc-opt" type="button" data-val="B">B</button><button class="quiz-opt mc-opt" type="button" data-val="C">C</button><button class="quiz-opt mc-opt" type="button" data-val="D">D</button></div>
       </div>
       <div class="quiz-feedback" hidden></div>
@@ -2243,7 +2260,6 @@ x=x_1+x_2
 </div>
       
       <div class="quiz-ui" data-quiz-ui="mc">
-        <div class="quiz-ui-label">自测作答 · 点选一个选项（也可直接点上面选项）</div>
         <div class="quiz-opts"><button class="quiz-opt mc-opt" type="button" data-val="A">A</button><button class="quiz-opt mc-opt" type="button" data-val="B">B</button><button class="quiz-opt mc-opt" type="button" data-val="C">C</button><button class="quiz-opt mc-opt" type="button" data-val="D">D</button></div>
       </div>
       <div class="quiz-feedback" hidden></div>
@@ -2287,7 +2303,6 @@ L_{\text{玻璃}}=n\cdot\frac{c}{n}t=ct.
 </div>
       
       <div class="quiz-ui" data-quiz-ui="mc">
-        <div class="quiz-ui-label">自测作答 · 点选一个选项（也可直接点上面选项）</div>
         <div class="quiz-opts"><button class="quiz-opt mc-opt" type="button" data-val="A">A</button><button class="quiz-opt mc-opt" type="button" data-val="B">B</button><button class="quiz-opt mc-opt" type="button" data-val="C">C</button><button class="quiz-opt mc-opt" type="button" data-val="D">D</button></div>
       </div>
       <div class="quiz-feedback" hidden></div>
@@ -2381,7 +2396,6 @@ L_{\text{玻璃}}=n\cdot\frac{c}{n}t=ct.
 </div>
       
       <div class="quiz-ui" data-quiz-ui="mc">
-        <div class="quiz-ui-label">自测作答 · 点选一个选项（也可直接点上面选项）</div>
         <div class="quiz-opts"><button class="quiz-opt mc-opt" type="button" data-val="A">A</button><button class="quiz-opt mc-opt" type="button" data-val="B">B</button><button class="quiz-opt mc-opt" type="button" data-val="C">C</button><button class="quiz-opt mc-opt" type="button" data-val="D">D</button><button class="quiz-opt mc-opt" type="button" data-val="E">E</button></div>
       </div>
       <div class="quiz-feedback" hidden></div>
@@ -2427,7 +2441,6 @@ d_{\min}=\frac{\lambda}{4n_2}
 </div>
       
       <div class="quiz-ui" data-quiz-ui="mc">
-        <div class="quiz-ui-label">自测作答 · 点选一个选项（也可直接点上面选项）</div>
         <div class="quiz-opts"><button class="quiz-opt mc-opt" type="button" data-val="A">A</button><button class="quiz-opt mc-opt" type="button" data-val="B">B</button><button class="quiz-opt mc-opt" type="button" data-val="C">C</button><button class="quiz-opt mc-opt" type="button" data-val="D">D</button></div>
       </div>
       <div class="quiz-feedback" hidden></div>
@@ -2519,7 +2532,6 @@ N=\frac{\Delta}{\lambda/2}=\frac{a\sin\theta}{\lambda/2}=\frac{2\lambda}{\lambda
 </div>
       
       <div class="quiz-ui" data-quiz-ui="mc">
-        <div class="quiz-ui-label">自测作答 · 点选一个选项（也可直接点上面选项）</div>
         <div class="quiz-opts"><button class="quiz-opt mc-opt" type="button" data-val="A">A</button><button class="quiz-opt mc-opt" type="button" data-val="B">B</button><button class="quiz-opt mc-opt" type="button" data-val="C">C</button><button class="quiz-opt mc-opt" type="button" data-val="D">D</button></div>
       </div>
       <div class="quiz-feedback" hidden></div>
@@ -2562,7 +2574,6 @@ a=\frac{\lambda}{\sin30^\circ}=2\lambda.
 </div>
       
       <div class="quiz-ui" data-quiz-ui="mc">
-        <div class="quiz-ui-label">自测作答 · 点选一个选项（也可直接点上面选项）</div>
         <div class="quiz-opts"><button class="quiz-opt mc-opt" type="button" data-val="A">A</button><button class="quiz-opt mc-opt" type="button" data-val="B">B</button><button class="quiz-opt mc-opt" type="button" data-val="C">C</button><button class="quiz-opt mc-opt" type="button" data-val="D">D</button></div>
       </div>
       <div class="quiz-feedback" hidden></div>
@@ -2651,7 +2662,6 @@ a=\frac{\lambda}{\sin30^\circ}=2\lambda.
 </div>
       
       <div class="quiz-ui" data-quiz-ui="mc">
-        <div class="quiz-ui-label">自测作答 · 点选一个选项（也可直接点上面选项）</div>
         <div class="quiz-opts"><button class="quiz-opt mc-opt" type="button" data-val="A">A</button><button class="quiz-opt mc-opt" type="button" data-val="B">B</button><button class="quiz-opt mc-opt" type="button" data-val="C">C</button><button class="quiz-opt mc-opt" type="button" data-val="D">D</button></div>
       </div>
       <div class="quiz-feedback" hidden></div>
@@ -2690,7 +2700,6 @@ d\sin\theta=k\lambda.
 </div>
       
       <div class="quiz-ui" data-quiz-ui="mc">
-        <div class="quiz-ui-label">自测作答 · 点选一个选项（也可直接点上面选项）</div>
         <div class="quiz-opts"><button class="quiz-opt mc-opt" type="button" data-val="A">A</button><button class="quiz-opt mc-opt" type="button" data-val="B">B</button><button class="quiz-opt mc-opt" type="button" data-val="C">C</button><button class="quiz-opt mc-opt" type="button" data-val="D">D</button></div>
       </div>
       <div class="quiz-feedback" hidden></div>
@@ -2733,7 +2742,6 @@ i_B+r=90^\circ\quad\Longrightarrow\quad r=30^\circ.
 </div>
       
       <div class="quiz-ui" data-quiz-ui="mc">
-        <div class="quiz-ui-label">自测作答 · 点选一个选项（也可直接点上面选项）</div>
         <div class="quiz-opts"><button class="quiz-opt mc-opt" type="button" data-val="A">A</button><button class="quiz-opt mc-opt" type="button" data-val="B">B</button><button class="quiz-opt mc-opt" type="button" data-val="C">C</button><button class="quiz-opt mc-opt" type="button" data-val="D">D</button></div>
       </div>
       <div class="quiz-feedback" hidden></div>
@@ -2784,7 +2792,6 @@ I_2=I_1\cos^2 60^\circ
 </div>
       
       <div class="quiz-ui" data-quiz-ui="mc">
-        <div class="quiz-ui-label">自测作答 · 点选一个选项（也可直接点上面选项）</div>
         <div class="quiz-opts"><button class="quiz-opt mc-opt" type="button" data-val="A">A</button><button class="quiz-opt mc-opt" type="button" data-val="B">B</button><button class="quiz-opt mc-opt" type="button" data-val="C">C</button><button class="quiz-opt mc-opt" type="button" data-val="D">D</button></div>
       </div>
       <div class="quiz-feedback" hidden></div>
@@ -2825,7 +2832,6 @@ I_2=I_1\cos^2 60^\circ
 </div>
       
       <div class="quiz-ui" data-quiz-ui="mc">
-        <div class="quiz-ui-label">自测作答 · 点选一个选项（也可直接点上面选项）</div>
         <div class="quiz-opts"><button class="quiz-opt mc-opt" type="button" data-val="A">A</button><button class="quiz-opt mc-opt" type="button" data-val="B">B</button><button class="quiz-opt mc-opt" type="button" data-val="C">C</button><button class="quiz-opt mc-opt" type="button" data-val="D">D</button></div>
       </div>
       <div class="quiz-feedback" hidden></div>
@@ -2856,13 +2862,11 @@ m=\frac{E}{c^2}
   
   <div class="quiz-panel" data-quiz-panel="calc">
     <div class="quiz-panel-head">
-      <div><b>计算题自测</b><span>共 7 题 · 把每空答案填好，完成后交卷</span></div>
+      <div><b>计算题</b><span data-quiz-progress>已做 0 / 7 · 答对 0</span></div>
       <div class="quiz-panel-actions">
-        <button class="quiz-submit" type="button" data-submit="calc">提交本部分并批改</button>
-        <button class="quiz-reset" type="button" data-reset="calc" hidden>重做本部分</button>
+        <button class="quiz-reset" type="button" data-reset="calc">重做本部分</button>
       </div>
     </div>
-    <div class="quiz-result" data-result="calc" hidden></div>
   </div>
   <div class="group-cards">
 <article class="q-card" id="q-calc-1" data-id="calc-1" data-type="calc" data-num="1" data-search="计算题 计 01 1 热力学 卡诺循环 热机效率  \(1\ \mathrm{mol}\) 理想气体在 \(t_1\) 的高温热源与 \(t_2\) 的低温热源间作卡诺循环（可逆的），在 \(t_1\) 的等温线上起始体积为 \(v_1\)，终止体积为 \(v_2\)。试求此气体在每一循环中： 热机的效率； 高温热源吸收的热量 \(q_1\)； 气体所作的净功 \(w\)； 气体传给低温热源的热量 \(q_2\)。 按热机方向（\(v_2&gt;v_1\)）取正值：\(\eta=1-\dfrac{t_2}{t_1}\)，\(q_1=rt_1\ln\dfrac{v_2}{v_1}\)，\(w=r(t_1-t_2)\ln\dfrac{v_2}{v_1}\)，\(q_2=rt_2\ln\dfrac{v_2}{v_1}\)。 （1）热机效率 卡诺热机效率只由两个热源的温度决定： \[ \eta=\frac{w}{q_1}=1-\frac{t_2}{t_1}. \] （2）高温热源吸收的热量 在 \(t_1\) 的等温膨胀过程中，\(\delta u=0\)，由第一定律 \(q_1=w_1\)： \[ q_1=\nu rt_1\ln\frac{v_2}{v_1} =rt_1\ln\frac{v_2}{v_1}. \] （3）每一循环的净功 \[ w=\eta q_1 =\left(1-\frac{t_2}{t_1}\right)rt_1\ln\frac{v_2}{v_1} =r(t_1-t_2)\ln\frac{v_2}{v_1}. \] （4）传给低温热源的热量 循环一周 \(\delta u=0\)，所以 \(q_1-q_2=w\)： \[ q_2=q_1-w =rt_2\ln\frac{v_2}{v_1}. \] 也可由卡诺循环的可逆关系直接得 \(\dfrac{q_1}{t_1}=\dfrac{q_2}{t_2}\)。 易错点： \(q_2\) 是“传给低温热源”的热量，取正值；等温过程 \(\delta u=0\)，但绝热过程不是，别在 \(t_1\) 等温线上用 \(c_v\delta t\)。">
@@ -2885,7 +2889,6 @@ m=\frac{E}{c^2}
 </ol>
       
       <div class="quiz-ui" data-quiz-ui="calc">
-        <div class="quiz-ui-label">自测作答 · 直接填写答案（公式题写关键式，数值题写结果和单位）</div>
         <div class="fib-list"><div class="fib-row"><label>（1）热机效率 η</label><input class="fib-input" type="text" data-qi="0" placeholder="如 1-T2/T1" autocomplete="off"></div><div class="fib-row"><label>（2）吸热 Q₁</label><input class="fib-input" type="text" data-qi="1" placeholder="如 R*T1*ln(V2/V1)" autocomplete="off"></div><div class="fib-row"><label>（3）净功 W</label><input class="fib-input" type="text" data-qi="2" placeholder="如 R*(T1-T2)*ln(V2/V1)" autocomplete="off"></div><div class="fib-row"><label>（4）放热 Q₂</label><input class="fib-input" type="text" data-qi="3" placeholder="如 R*T2*ln(V2/V1)" autocomplete="off"></div></div>
       </div>
       <div class="quiz-feedback" hidden></div>
@@ -2943,7 +2946,6 @@ Q_2=Q_1-W
 </ol>
       
       <div class="quiz-ui" data-quiz-ui="calc">
-        <div class="quiz-ui-label">自测作答 · 直接填写答案（公式题写关键式，数值题写结果和单位）</div>
         <div class="fib-list"><div class="fib-row"><label>（1）原点振动方程 y₀</label><input class="fib-input" type="text" data-qi="0" placeholder="如 0.10sin(πt)" autocomplete="off"></div><div class="fib-row"><label>（2）波动表达式 y</label><input class="fib-input" type="text" data-qi="1" placeholder="如 0.10sin[π(t-x)]" autocomplete="off"></div><div class="fib-row"><label>（3）x=1.5 m 处振动方程</label><input class="fib-input" type="text" data-qi="2" placeholder="如 0.10cos(πt)" autocomplete="off"></div></div>
       </div>
       <div class="quiz-feedback" hidden></div>
@@ -3009,7 +3011,6 @@ y(1.50,t)=0.10\sin[\pi t-\pi\times1.50]
 </ol>
       
       <div class="quiz-ui" data-quiz-ui="calc">
-        <div class="quiz-ui-label">自测作答 · 直接填写答案（公式题写关键式，数值题写结果和单位）</div>
         <div class="fib-list"><div class="fib-row"><label>（1）光栅常数 d</label><input class="fib-input" type="text" data-qi="0" placeholder="如 2400 nm" autocomplete="off"></div><div class="fib-row"><label>（2）最小缝宽 a_min</label><input class="fib-input" type="text" data-qi="1" placeholder="如 800 nm" autocomplete="off"></div><div class="fib-row"><label>（3）可见主极大级次</label><input class="fib-input" type="text" data-qi="2" placeholder="如 -2,-1,0,1,2（5 条）" autocomplete="off"></div></div>
       </div>
       <div class="quiz-feedback" hidden></div>
@@ -3067,7 +3068,6 @@ k=-2,-1,0,1,2,
       <p>波长为 \(500\ \mathrm{nm}\)（\(1\ \mathrm{nm}=10^{-9}\ \mathrm{m}\)）的单色光垂直入射到每厘米 5000 条刻线的光栅上，实际上可能观察到的最高级次的主极大是第几级？实际上可观察到的主极大明条纹共有几条？</p>
       
       <div class="quiz-ui" data-quiz-ui="calc">
-        <div class="quiz-ui-label">自测作答 · 直接填写答案（公式题写关键式，数值题写结果和单位）</div>
         <div class="fib-list"><div class="fib-row"><label>（1）最高级次</label><input class="fib-input" type="text" data-qi="0" placeholder="如 3" autocomplete="off"></div><div class="fib-row"><label>（2）明纹总条数</label><input class="fib-input" type="text" data-qi="1" placeholder="如 7" autocomplete="off"></div></div>
       </div>
       <div class="quiz-feedback" hidden></div>
@@ -3111,7 +3111,6 @@ d=\frac{1}{5000}\ \mathrm{cm}=2.0\times10^{-4}\ \mathrm{cm}
       <p>\(\pi^+\) 介子是不稳定的粒子，在它自己的参照系中测得平均寿命是 \(2.6\times10^{-8}\ \mathrm{s}\)。如果它相对于实验室以 \(0.8c\)（\(c\) 为真空中光速）的速率运动，那么实验室坐标系中测得的 \(\pi^+\) 介子的寿命是多少？</p>
       
       <div class="quiz-ui" data-quiz-ui="calc">
-        <div class="quiz-ui-label">自测作答 · 直接填写答案（公式题写关键式，数值题写结果和单位）</div>
         <div class="fib-list"><div class="fib-row"><label>（1）实验室测得寿命 τ</label><input class="fib-input" type="text" data-qi="0" placeholder="如 4.33e-8 s" autocomplete="off"></div></div>
       </div>
       <div class="quiz-feedback" hidden></div>
@@ -3153,7 +3152,6 @@ d=\frac{1}{5000}\ \mathrm{cm}=2.0\times10^{-4}\ \mathrm{cm}
       <p>已知一单色光照射在钠表面上，测得光电子的最大动能是 \(1.2\ \mathrm{eV}\)，而钠的红限波长是 \(540\ \mathrm{nm}\)，那么入射光的波长是多少？</p>
       
       <div class="quiz-ui" data-quiz-ui="calc">
-        <div class="quiz-ui-label">自测作答 · 直接填写答案（公式题写关键式，数值题写结果和单位）</div>
         <div class="fib-list"><div class="fib-row"><label>（1）入射光波长 λ</label><input class="fib-input" type="text" data-qi="0" placeholder="如 355 nm" autocomplete="off"></div></div>
       </div>
       <div class="quiz-feedback" hidden></div>
@@ -3210,7 +3208,6 @@ E_\gamma=W+E_{k\max}\approx2.296+1.2=3.496\ \mathrm{eV}.
 <p>今要制造能在可见光（频率范围为 \(3.9\times10^{14}\ \mathrm{Hz}\) — \(7.5\times10^{14}\ \mathrm{Hz}\)）下工作的光电管，在这些材料中应选哪一种？</p>
       
       <div class="quiz-ui" data-quiz-ui="calc">
-        <div class="quiz-ui-label">自测作答 · 直接填写答案（公式题写关键式，数值题写结果和单位）</div>
         <div class="fib-list"><div class="fib-row"><label>（1）应选材料</label><input class="fib-input" type="text" data-qi="0" placeholder="如 铯 / Cs" autocomplete="off"></div></div>
       </div>
       <div class="quiz-feedback" hidden></div>
@@ -3249,7 +3246,7 @@ E_{\max}=h\nu_{\max}\approx3.10\ \mathrm{eV}.
   
   <div class="quiz-panel" data-quiz-panel="essay">
     <div class="quiz-panel-head">
-      <div><b>问答题思考</b><span>共 3 题 · 保留思考，不自动判分；看完参考答案后点“重做本部分”可重新思考</span></div>
+      <div><b>问答题思考</b><span>共 3 题 · 保留思考，不自动判分</span></div>
       <div class="quiz-panel-actions">
         <button class="quiz-submit" type="button" data-submit="essay">展开本部分参考解析</button>
         <button class="quiz-reset" type="button" data-reset="essay" hidden>重做本部分</button>
@@ -3272,7 +3269,7 @@ E_{\max}=h\nu_{\max}\approx3.10\ \mathrm{eV}.
       <p>所谓第一类永动机和第二类永动机指的是什么？能不能制成？为什么？</p>
       
       <div class="quiz-ui essay-hint" data-quiz-ui="essay">
-        <span>思考题</span>先在草稿上列 2–3 个关键词，再点下方“看参考解析”对照；不参与自动判分。
+        <span>思考</span>先列要点，再看参考解析；不判分。
       </div>
     </div>
     <div class="q-answer">
@@ -3308,7 +3305,7 @@ E_{\max}=h\nu_{\max}\approx3.10\ \mathrm{eV}.
       <p>薄膜干涉现象及解释。</p>
       
       <div class="quiz-ui essay-hint" data-quiz-ui="essay">
-        <span>思考题</span>先在草稿上列 2–3 个关键词，再点下方“看参考解析”对照；不参与自动判分。
+        <span>思考</span>先列要点，再看参考解析；不判分。
       </div>
     </div>
     <div class="q-answer">
@@ -3352,7 +3349,7 @@ E_{\max}=h\nu_{\max}\approx3.10\ \mathrm{eV}.
       <p>例举生活中光学现象、应用并解释。</p>
       
       <div class="quiz-ui essay-hint" data-quiz-ui="essay">
-        <span>思考题</span>先在草稿上列 2–3 个关键词，再点下方“看参考解析”对照；不参与自动判分。
+        <span>思考</span>先列要点，再看参考解析；不判分。
       </div>
     </div>
     <div class="q-answer">
@@ -3373,6 +3370,7 @@ E_{\max}=h\nu_{\max}\approx3.10\ \mathrm{eV}.
   </div>
 </article></div>
 </div></div>
+    <div class="mock-paper" id="mockPaper" hidden></div>
     <div class="empty-state" id="emptyState" hidden><b>没有匹配的题</b>换个关键词，或切回“全部”试试。</div>
   </div>
 </section>
@@ -3882,6 +3880,7 @@ E^2&=(m_0c^2)^2+(pc)^2
   const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
   const searchInput = document.getElementById('searchInput');
   const selfTestBtn = document.getElementById('selfTestBtn');
+  const mockBtn = document.getElementById('mockBtn');
   const unmasteredBtn = document.getElementById('unmasteredBtn');
   const randomBtn = document.getElementById('randomBtn');
   const resultCount = document.getElementById('resultCount');
@@ -3894,7 +3893,13 @@ E^2&=(m_0c^2)^2+(pc)^2
   const quizBar = document.getElementById('quizBar');
   const exitQuizBtn = document.getElementById('exitQuizBtn');
   const quizTabs = Array.from(document.querySelectorAll('.quiz-tab'));
+  const mockPaper = document.getElementById('mockPaper');
   const QUIZ_LABEL = {judge:'判断题', mc:'选择题', calc:'计算题', essay:'问答题'};
+  const MOCK_PLAN = [
+    {kind:'judge', label:'一、判断题', count:15, points:2, note:'每题 2 分，共 30 分'},
+    {kind:'mc', label:'二、选择题', count:10, points:3, note:'每题 3 分，共 30 分'},
+    {kind:'calc', label:'三、计算题', count:4, points:10, note:'每题 10 分，共 40 分'}
+  ];
 
   let mastered = new Set();
   try {
@@ -3904,9 +3909,10 @@ E^2&=(m_0c^2)^2+(pc)^2
 
   let currentFilter = 'all';
   let selfTest = false;
+  let mockMode = false;
   let unmasteredOnly = false;
   let quizPart = 'judge';
-  const quizDone = {judge:false, mc:false, calc:false, essay:false};
+  let mockState = {cards:[], settled:false, timer:null, total:0, maxScore:100};
 
   function saveMastered(){
     try { localStorage.setItem(STORE_KEY, JSON.stringify(Array.from(mastered))); } catch(e) {}
@@ -3955,6 +3961,7 @@ E^2&=(m_0c^2)^2+(pc)^2
 
   function applyFilters(){
     if (selfTest) { showQuizPart(quizPart); return; }
+    if (mockMode) return;
     const q = (searchInput.value || '').trim().toLowerCase();
     let visible = 0;
     cards.forEach(card => {
@@ -3989,6 +3996,7 @@ E^2&=(m_0c^2)^2+(pc)^2
     applyFilters();
   });
 
+  // 普通浏览模式：标记掌握、展开解析
   cards.forEach(card => {
     const btn = card.querySelector('.mark-btn');
     btn.addEventListener('click', () => {
@@ -4004,20 +4012,9 @@ E^2&=(m_0c^2)^2+(pc)^2
       card.classList.add('revealed');
       renderMath(card);
     });
-    // 自测模式下，点击选择题的选项行也能同步选中
-    card.querySelectorAll('.option').forEach(opt => {
-      opt.addEventListener('click', () => {
-        if (!selfTest || card.dataset.type !== 'mc' || card.classList.contains('graded')) return;
-        const keyEl = opt.querySelector('.opt-key');
-        if (!keyEl) return;
-        const letter = keyEl.textContent.trim();
-        const target = card.querySelector('.mc-opt[data-val="' + letter + '"]');
-        if (target) target.click();
-      });
-    });
   });
 
-  // ---------- 自测答题 ----------
+  // ---------- 答案匹配 ----------
   function normBase(input){
     let t = String(input == null ? '' : input);
     t = t.replace(/[\uFF01-\uFF5E]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0));
@@ -4106,17 +4103,170 @@ E^2&=(m_0c^2)^2+(pc)^2
     return ans.indexOf(',') !== -1 ? ans.split(',').map(x => '（' + x + '）').join('') : ans;
   }
 
+  function syncMcOptions(card){
+    const picked = Array.from(card.querySelectorAll('.mc-opt.selected')).map(b => b.dataset.val);
+    card.querySelectorAll('.option').forEach(opt => {
+      const keyEl = opt.querySelector('.opt-key');
+      if (!keyEl) return;
+      const letter = keyEl.textContent.trim();
+      opt.classList.toggle('selected', picked.includes(letter));
+    });
+  }
+
+  function calcAllFilled(card){
+    const inputs = Array.from(card.querySelectorAll('.fib-input'));
+    return inputs.length > 0 && inputs.every(i => i.value.trim().length > 0);
+  }
+
+  // 批改单题：自测模式及答案后的模拟卷共用
+  function gradeCard(card, opts){
+    opts = opts || {};
+    if (card.classList.contains('graded')) return null;
+    const kind = card.dataset.type;
+    const num = card.dataset.num;
+    let answered = false;
+    let cardCorrect = false;
+    let fbHTML = '';
+    let userSummary = '';
+    let correctText = '';
+
+    if (kind === 'judge') {
+      const sel = card.querySelector('.quiz-opt.selected');
+      answered = !!sel;
+      const user = sel ? sel.dataset.val : null;
+      const ans = QUIZ.judge[num];
+      cardCorrect = user === String(ans);
+      correctText = ans ? '√ 正确' : '× 错误';
+      card.querySelectorAll('.judge-opt').forEach(b => {
+        if (b.dataset.val === String(ans)) b.classList.add('answer-key');
+        if (b.classList.contains('selected') && !cardCorrect) b.classList.add('wrong-pick');
+      });
+      userSummary = answered ? (user === 'true' ? '√ 正确' : '× 错误') : '未作答';
+      if (cardCorrect) fbHTML = '✓ 回答正确 · 正确答案：' + correctText;
+      else if (!answered) fbHTML = '✗ 未作答 · 正确答案：' + correctText;
+      else fbHTML = '✗ 回答错误 · 你的答案：' + userSummary + ' · 正确答案：' + correctText;
+    } else if (kind === 'mc') {
+      const sels = Array.from(card.querySelectorAll('.mc-opt.selected')).map(b => b.dataset.val).sort((a, b) => Number(a) - Number(b));
+      answered = sels.length > 0;
+      const user = sels.join(',');
+      const ans = QUIZ.mc[num];
+      cardCorrect = user === ans;
+      correctText = formatMc(ans);
+      const ansSet = ans.split(',');
+      card.querySelectorAll('.mc-opt').forEach(b => {
+        const isAns = ansSet.includes(b.dataset.val);
+        const picked = b.classList.contains('selected');
+        if (isAns) b.classList.add('answer-key');
+        if (picked && !isAns) b.classList.add('wrong-pick');
+      });
+      card.querySelectorAll('.option').forEach(opt => {
+        const keyEl = opt.querySelector('.opt-key');
+        if (!keyEl) return;
+        const letter = keyEl.textContent.trim();
+        const isAns = ansSet.includes(letter);
+        const picked = sels.includes(letter);
+        opt.classList.toggle('answer-key', isAns);
+        opt.classList.toggle('wrong-pick', picked && !isAns);
+        opt.classList.toggle('selected', picked);
+      });
+      userSummary = answered ? formatMc(user) : '未作答';
+      if (cardCorrect) fbHTML = '✓ 回答正确 · 正确答案：' + correctText;
+      else if (!answered) fbHTML = '✗ 未作答 · 正确答案：' + correctText;
+      else fbHTML = '✗ 回答错误 · 你的答案：' + userSummary + ' · 正确答案：' + correctText;
+    } else if (kind === 'calc') {
+      const inputs = Array.from(card.querySelectorAll('.fib-input'));
+      const vals = inputs.map(i => i.value.trim());
+      const checks = checkCalc(num, vals);
+      answered = vals.some(v => v.length > 0);
+      cardCorrect = checks.length > 0 && checks.every(Boolean);
+      inputs.forEach((inp, i) => {
+        inp.disabled = true;
+        inp.classList.add(checks[i] ? 'blank-ok' : 'blank-bad');
+      });
+      correctText = QUIZ.calc[num].display;
+      const okCount = checks.filter(Boolean).length;
+      userSummary = answered ? vals.map(v => v || '空').join('；') : '未作答';
+      if (cardCorrect) fbHTML = '✓ 回答正确（' + okCount + '/' + checks.length + ' 空全对）· 正确答案：' + correctText;
+      else if (!answered) fbHTML = '✗ 未作答 · 正确答案：' + correctText;
+      else fbHTML = '✗ 回答错误（答对 ' + okCount + '/' + checks.length + ' 空）· 正确答案：' + correctText;
+    }
+
+    if (opts.points != null) {
+      fbHTML += ' · 本题得 ' + (cardCorrect ? opts.points : 0) + ' 分';
+    }
+
+    card.querySelectorAll('.quiz-opt').forEach(b => { b.disabled = true; });
+    card.classList.add('graded', cardCorrect ? 'correct' : 'wrong', 'revealed');
+    const fb = card.querySelector('.quiz-feedback');
+    if (fb) {
+      fb.className = 'quiz-feedback ' + (cardCorrect ? 'ok' : 'bad');
+      fb.hidden = false;
+      fb.innerHTML = esc(fbHTML) + (opts.redo ? '<button class="quiz-card-reset" type="button">重做本题</button>' : '');
+    }
+    renderMath(card);
+    return {correct: cardCorrect, answered: answered, userSummary: userSummary, correctText: correctText};
+  }
+
+  function resetCard(card){
+    card.classList.remove('graded', 'correct', 'wrong', 'revealed');
+    delete card.dataset.confirmed;
+    card.querySelectorAll('.quiz-opt').forEach(btn => {
+      btn.classList.remove('selected', 'answer-key', 'wrong-pick');
+      btn.disabled = false;
+    });
+    card.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected', 'answer-key', 'wrong-pick'));
+    card.querySelectorAll('.fib-input').forEach(inp => {
+      inp.value = '';
+      inp.classList.remove('blank-ok', 'blank-bad');
+      inp.disabled = false;
+    });
+    const fb = card.querySelector('.quiz-feedback');
+    if (fb) {
+      fb.hidden = true;
+      fb.className = 'quiz-feedback';
+      fb.innerHTML = '';
+    }
+  }
+
+  // ---------- 自测模式：每题立即反馈 ----------
+  function finishSelfCard(card){
+    if (gradeCard(card, {redo: true})) {
+      updateSelfTestProgress(card.dataset.type);
+    }
+  }
+
+  function updateSelfTestProgress(kind){
+    const list = cardsFor(kind);
+    const total = list.length;
+    const graded = list.filter(c => c.classList.contains('graded'));
+    const done = graded.length;
+    const correct = graded.filter(c => c.classList.contains('correct')).length;
+    const g = groupFor(kind);
+    const prog = g ? g.querySelector('[data-quiz-progress]') : null;
+    if (prog) prog.textContent = '已做 ' + done + ' / ' + total + ' · 答对 ' + correct;
+    const tab = quizTabs.find(t => t.dataset.quizTab === kind);
+    if (tab) {
+      const st = tab.querySelector('[data-tab-status]');
+      if (st) {
+        if (done === 0) st.textContent = '未做';
+        else if (done === total) st.textContent = '正确率 ' + Math.round(correct / total * 100) + '%';
+        else st.textContent = done + '/' + total;
+      }
+      tab.classList.toggle('done', done > 0);
+    }
+    if (selfTest && quizPart === kind) resultCount.innerHTML = quizStatusText(kind);
+  }
+
   function quizStatusText(kind){
     const label = QUIZ_LABEL[kind];
-    const group = groupFor(kind);
-    const resultEl = group ? group.querySelector('.quiz-result') : null;
-    if (quizDone[kind]) {
-      if (kind === 'essay') return '自测模式 · 问答题思考（不判分，参考解析已展开）';
-      if (resultEl && resultEl.dataset.summary) return '自测模式 · ' + label + '：' + resultEl.dataset.summary;
-    }
-    const n = cardsFor(kind).length;
-    const act = kind === 'essay' ? '展开本部分参考解析' : '提交本部分并批改';
-    return '自测模式 · ' + label + '（' + n + ' 题）· 作答后点“' + act + '”';
+    if (kind === 'essay') return '自测模式 · 问答题思考（不判分）';
+    const list = cardsFor(kind);
+    const total = list.length;
+    const graded = list.filter(c => c.classList.contains('graded'));
+    const done = graded.length;
+    const correct = graded.filter(c => c.classList.contains('correct')).length;
+    if (done === 0) return '自测模式 · ' + label + '（' + total + ' 题）· 每题作答后立刻出答案和解析';
+    return '自测模式 · ' + label + ' · 已做 ' + done + '/' + total + ' · 答对 ' + correct + (done === total ? ' · 正确率 ' + Math.round(correct / total * 100) + '%' : '');
   }
 
   function showQuizPart(kind){
@@ -4136,156 +4286,401 @@ E^2&=(m_0c^2)^2+(pc)^2
     emptyState.hidden = true;
   }
 
-  document.querySelectorAll('.quiz-opt').forEach(btn => {
+  // 原题卡（非模拟卷克隆卡）的事件
+  document.querySelectorAll('#questionGroups .quiz-opt').forEach(btn => {
     btn.addEventListener('click', () => {
       const card = btn.closest('.q-card');
-      if (!card || card.classList.contains('graded')) return;
-      const isMulti = card.dataset.multi === '1';
-      if (isMulti) {
-        btn.classList.toggle('selected');
-      } else {
-        card.querySelectorAll('.quiz-opt.selected').forEach(b => b.classList.remove('selected'));
+      if (!card || card.closest('.mock-paper') || card.classList.contains('graded')) return;
+      if (!selfTest) return;
+      const kind = card.dataset.type;
+      if (kind === 'judge') {
+        card.querySelectorAll('.judge-opt').forEach(b => b.classList.remove('selected'));
         btn.classList.add('selected');
-      }
-      if (card.dataset.type === 'mc') {
-        const picked = Array.from(card.querySelectorAll('.mc-opt.selected')).map(b => b.dataset.val);
-        card.querySelectorAll('.option').forEach(opt => {
-          const keyEl = opt.querySelector('.opt-key');
-          const letter = keyEl ? keyEl.textContent.trim() : '';
-          opt.classList.toggle('selected', picked.includes(letter));
-        });
+        finishSelfCard(card);
+      } else if (kind === 'mc') {
+        if (card.dataset.multi === '1') {
+          btn.classList.toggle('selected');
+        } else {
+          card.querySelectorAll('.mc-opt.selected').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          syncMcOptions(card);
+          finishSelfCard(card);
+        }
       }
     });
   });
 
-  function submitQuiz(kind){
-    const group = groupFor(kind);
-    const list = cardsFor(kind);
-    const resultEl = group.querySelector('.quiz-result');
-    if (quizDone[kind]) return;
+  document.querySelectorAll('#questionGroups .mc-confirm').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const card = btn.closest('.q-card');
+      if (!card || card.closest('.mock-paper') || card.classList.contains('graded') || !selfTest) return;
+      if (!card.querySelectorAll('.mc-opt.selected').length) return;
+      syncMcOptions(card);
+      finishSelfCard(card);
+    });
+  });
 
-    if (kind === 'essay') {
-      list.forEach(card => {
-        card.classList.add('revealed');
-        renderMath(card);
+  cards.forEach(card => {
+    if (card.dataset.type !== 'mc') return;
+    card.querySelectorAll('.option').forEach(opt => {
+      opt.addEventListener('click', () => {
+        if (!selfTest || card.closest('.mock-paper') || card.classList.contains('graded')) return;
+        const keyEl = opt.querySelector('.opt-key');
+        if (!keyEl) return;
+        const letter = keyEl.textContent.trim();
+        const target = card.querySelector('.mc-opt[data-val="' + letter + '"]');
+        if (target) target.click();
       });
-      quizDone.essay = true;
-      resultEl.innerHTML = '<div class="quiz-score"><div class="quiz-score-num">思考</div><div class="quiz-score-info"><b>问答题保留思考，不自动判分</b><span>对照参考解析，按“定义/现象 + 原理 + 一句解释”整理要点；想重新思考就点“重做本部分”。</span></div></div>';
-      resultEl.hidden = false;
-      group.querySelector('.quiz-submit').hidden = true;
-      group.querySelector('.quiz-reset').hidden = false;
-      const tab = quizTabs.find(t => t.dataset.quizTab === kind);
-      if (tab) {
-        tab.classList.add('done');
-        tab.querySelector('[data-tab-status]').textContent = '已看解析';
+    });
+  });
+
+  document.querySelectorAll('#questionGroups .q-card[data-type="calc"] .fib-input').forEach(inp => {
+    const card = inp.closest('.q-card');
+    const tryGrade = () => {
+      if (!selfTest || card.closest('.mock-paper') || card.classList.contains('graded')) return;
+      if (calcAllFilled(card)) finishSelfCard(card);
+    };
+    inp.addEventListener('change', tryGrade);
+    inp.addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        tryGrade();
       }
-      resultCount.innerHTML = quizStatusText(kind);
+    });
+  });
+
+  document.addEventListener('click', e => {
+    const redo = e.target.closest('.quiz-card-reset');
+    if (redo) {
+      const card = redo.closest('.q-card');
+      if (card && !card.closest('.mock-paper')) {
+        resetCard(card);
+        updateSelfTestProgress(card.dataset.type);
+      }
       return;
     }
+    const go = e.target.closest('[data-goto]');
+    if (go) {
+      const target = document.getElementById(go.dataset.goto);
+      if (target) {
+        target.scrollIntoView({behavior:'smooth', block:'center'});
+        target.classList.remove('spotlight');
+        void target.offsetWidth;
+        target.classList.add('spotlight');
+        setTimeout(() => target.classList.remove('spotlight'), 1500);
+      }
+    }
+  });
 
-    let correct = 0;
+  function resetPart(kind){
+    const group = groupFor(kind);
+    const list = cardsFor(kind);
+    if (kind === 'essay') {
+      list.forEach(card => {
+        card.classList.remove('revealed', 'graded', 'correct', 'wrong');
+      });
+      const resultEl = group.querySelector('.quiz-result');
+      if (resultEl) { resultEl.hidden = true; resultEl.innerHTML = ''; delete resultEl.dataset.summary; }
+      const submit = group.querySelector('.quiz-submit');
+      const reset = group.querySelector('.quiz-reset');
+      if (submit) submit.hidden = false;
+      if (reset) reset.hidden = true;
+      const tab = quizTabs.find(t => t.dataset.quizTab === kind);
+      if (tab) {
+        tab.classList.remove('done');
+        const st = tab.querySelector('[data-tab-status]');
+        if (st) st.textContent = '未做';
+      }
+      if (selfTest && quizPart === kind) resultCount.innerHTML = quizStatusText(kind);
+      return;
+    }
+    list.forEach(resetCard);
+    updateSelfTestProgress(kind);
+  }
+
+  function submitEssay(){
+    const group = groupFor('essay');
+    const list = cardsFor('essay');
+    const resultEl = group.querySelector('.quiz-result');
+    if (list.every(c => c.classList.contains('revealed'))) return;
+    list.forEach(card => {
+      card.classList.add('revealed');
+      renderMath(card);
+    });
+    resultEl.innerHTML = '<div class="quiz-score"><div class="quiz-score-num">思考</div><div class="quiz-score-info"><b>问答题保留思考，不自动判分</b><span>对照参考解析，按“定义/现象 + 原理 + 一句解释”整理要点；想重新思考就点“重做本部分”。</span></div></div>';
+    resultEl.hidden = false;
+    group.querySelector('.quiz-submit').hidden = true;
+    group.querySelector('.quiz-reset').hidden = false;
+    const tab = quizTabs.find(t => t.dataset.quizTab === 'essay');
+    if (tab) {
+      tab.classList.add('done');
+      tab.querySelector('[data-tab-status]').textContent = '已看解析';
+    }
+    resultCount.innerHTML = quizStatusText('essay');
+  }
+
+  quizTabs.forEach(tab => {
+    tab.addEventListener('click', () => showQuizPart(tab.dataset.quizTab));
+  });
+
+  document.querySelectorAll('.quiz-submit').forEach(btn => {
+    btn.addEventListener('click', () => submitEssay());
+  });
+  document.querySelectorAll('.quiz-reset').forEach(btn => {
+    btn.addEventListener('click', () => resetPart(btn.dataset.reset));
+  });
+
+  // ---------- 模拟卷模式 ----------
+  function shuffle(arr){
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function sample(arr, n){
+    return shuffle(arr).slice(0, Math.min(n, arr.length));
+  }
+
+  function isMockAnswered(card){
+    const type = card.dataset.type;
+    if (type === 'judge') return !!card.querySelector('.judge-opt.selected');
+    if (type === 'mc') {
+      if (card.dataset.multi === '1') return card.dataset.confirmed === '1' && !!card.querySelector('.mc-opt.selected');
+      return !!card.querySelector('.mc-opt.selected');
+    }
+    if (type === 'calc') return calcAllFilled(card);
+    return false;
+  }
+
+  function updateMockProgress(){
+    if (!mockMode || !mockPaper) return;
+    if (mockState.settled) return;
+    const answered = mockState.cards.filter(isMockAnswered).length;
+    const prog = mockPaper.querySelector('#mockProgress');
+    if (prog) prog.textContent = '已答 ' + answered + ' / ' + mockState.total + ' 题';
+  }
+
+  function maybeAutoSettle(){
+    if (!mockMode || mockState.settled) return;
+    clearTimeout(mockState.timer);
+    if (mockState.cards.length && mockState.cards.every(isMockAnswered)) {
+      mockState.timer = setTimeout(() => {
+        if (mockMode && !mockState.settled && mockState.cards.every(isMockAnswered)) settleMock(true);
+      }, 220);
+    }
+  }
+
+  function bindMockCard(card){
+    card.querySelectorAll('.quiz-opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (mockState.settled || card.classList.contains('graded')) return;
+        const kind = card.dataset.type;
+        if (kind === 'judge') {
+          card.querySelectorAll('.judge-opt').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          updateMockProgress();
+          maybeAutoSettle();
+        } else if (kind === 'mc') {
+          if (card.dataset.multi === '1') {
+            btn.classList.toggle('selected');
+            delete card.dataset.confirmed;
+            updateMockProgress();
+          } else {
+            card.querySelectorAll('.mc-opt.selected').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            syncMcOptions(card);
+            updateMockProgress();
+            maybeAutoSettle();
+          }
+        }
+      });
+    });
+
+    const confirm = card.querySelector('.mc-confirm');
+    if (confirm) {
+      confirm.addEventListener('click', () => {
+        if (mockState.settled) return;
+        if (!card.querySelectorAll('.mc-opt.selected').length) return;
+        card.dataset.confirmed = '1';
+        updateMockProgress();
+        maybeAutoSettle();
+      });
+    }
+
+    card.querySelectorAll('.option').forEach(opt => {
+      opt.addEventListener('click', () => {
+        if (mockState.settled || card.classList.contains('graded')) return;
+        const keyEl = opt.querySelector('.opt-key');
+        if (!keyEl) return;
+        const letter = keyEl.textContent.trim();
+        const target = card.querySelector('.mc-opt[data-val="' + letter + '"]');
+        if (target) target.click();
+      });
+    });
+
+    card.querySelectorAll('.fib-input').forEach(inp => {
+      inp.addEventListener('input', () => {
+        if (mockState.settled) return;
+        updateMockProgress();
+      });
+      inp.addEventListener('change', () => {
+        if (mockState.settled) return;
+        updateMockProgress();
+        maybeAutoSettle();
+      });
+      inp.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          inp.blur();
+        }
+      });
+    });
+  }
+
+  function buildMockCard(source, paperIndex, points, kind){
+    const c = source.cloneNode(true);
+    c.id = 'mock-' + paperIndex;
+    c.removeAttribute('hidden');
+    c.classList.remove('mastered', 'graded', 'correct', 'wrong', 'revealed', 'spotlight');
+    c.dataset.mockIndex = String(paperIndex);
+    c.dataset.points = String(points);
+    delete c.dataset.confirmed;
+
+    const qNo = c.querySelector('.q-no');
+    const origNo = qNo ? qNo.textContent.trim() : '';
+    if (qNo) qNo.textContent = '第 ' + paperIndex + ' 题';
+    const qType = c.querySelector('.q-type');
+    if (qType) {
+      qType.textContent = (kind === 'judge' ? '判断题' : kind === 'mc' ? '选择题' : '计算题') + ' · 原' + origNo + ' · ' + points + ' 分';
+    }
+    c.querySelectorAll('.quiz-opt').forEach(b => {
+      b.classList.remove('selected', 'answer-key', 'wrong-pick');
+      b.disabled = false;
+    });
+    c.querySelectorAll('.option').forEach(o => o.classList.remove('selected', 'answer-key', 'wrong-pick'));
+    c.querySelectorAll('.fib-input').forEach(i => {
+      i.value = '';
+      i.classList.remove('blank-ok', 'blank-bad');
+      i.disabled = false;
+    });
+    const fb = c.querySelector('.quiz-feedback');
+    if (fb) {
+      fb.hidden = true;
+      fb.className = 'quiz-feedback';
+      fb.innerHTML = '';
+    }
+    bindMockCard(c);
+    return c;
+  }
+
+  function generateMockPaper(){
+    clearTimeout(mockState.timer);
+    mockPaper.innerHTML = `
+      <div class="mock-top">
+        <div class="mock-top-grid">
+          <div>
+            <span class="mock-kicker">MOCK EXAM · 100 POINTS</span>
+            <h3>大学物理 A 下 · 模拟卷</h3>
+            <p>自动组卷：判断题 15×2 + 选择题 10×3 + 计算题 4×10 = 100 分。答完全部题目自动结算，也可随时点“结算本卷”；结算后显示分数、正确率、正确答案和解析。简答题留在自测模式中思考。</p>
+          </div>
+          <div class="mock-top-actions">
+            <span class="mock-progress" id="mockProgress">已答 0 / 29 题</span>
+            <button class="mock-settle" id="mockSettleBtn" type="button">结算本卷</button>
+            <button class="mock-minor" id="mockNewBtn" type="button">换一套</button>
+            <button class="mock-minor" id="mockExitBtn" type="button">退出模拟卷</button>
+          </div>
+        </div>
+      </div>
+      <div class="mock-result" id="mockResult" hidden></div>
+      <div id="mockBody"></div>`;
+
+    const bodyEl = mockPaper.querySelector('#mockBody');
+    let paperIndex = 0;
+    const mockCards = [];
+    MOCK_PLAN.forEach(sec => {
+      const pool = cardsFor(sec.kind).slice();
+      const picked = sample(pool, sec.count).sort((a, b) => Number(a.dataset.num) - Number(b.dataset.num));
+      const section = document.createElement('section');
+      section.className = 'mock-section';
+      section.dataset.mockSection = sec.kind;
+      const h = document.createElement('h3');
+      h.innerHTML = esc(sec.label) + ' <span>' + sec.count + ' 题 × ' + sec.points + ' 分 · 共 ' + (sec.count * sec.points) + ' 分</span>';
+      section.appendChild(h);
+      const box = document.createElement('div');
+      box.className = 'mock-cards';
+      picked.forEach(src => {
+        paperIndex++;
+        const c = buildMockCard(src, paperIndex, sec.points, sec.kind);
+        mockCards.push(c);
+        box.appendChild(c);
+      });
+      section.appendChild(box);
+      bodyEl.appendChild(section);
+    });
+
+    mockState = {cards:mockCards, settled:false, timer:null, total:paperIndex, maxScore:100};
+    const settleBtn = mockPaper.querySelector('#mockSettleBtn');
+    if (settleBtn) settleBtn.addEventListener('click', () => settleMock(false));
+    const newBtn = mockPaper.querySelector('#mockNewBtn');
+    if (newBtn) newBtn.addEventListener('click', () => {
+      generateMockPaper();
+      document.getElementById('bank').scrollIntoView({behavior:'smooth'});
+    });
+    const exitBtn = mockPaper.querySelector('#mockExitBtn');
+    if (exitBtn) exitBtn.addEventListener('click', exitMock);
+    updateMockProgress();
+  }
+
+  function settleMock(auto){
+    if (!mockMode || mockState.settled) return;
+    clearTimeout(mockState.timer);
+    mockState.settled = true;
+
+    let score = 0;
+    let correctCount = 0;
     let unanswered = 0;
     const wrongRows = [];
 
-    list.forEach(card => {
-      const num = card.dataset.num;
-      let answered = false;
-      let cardCorrect = false;
-      let fbHTML = '';
-      let userSummary = '';
-      let correctText = '';
-
-      if (kind === 'judge') {
-        const sel = card.querySelector('.quiz-opt.selected');
-        answered = !!sel;
-        const user = sel ? sel.dataset.val : null;
-        const ans = QUIZ.judge[num];
-        cardCorrect = user === String(ans);
-        correctText = ans ? '√ 正确' : '× 错误';
-        card.querySelectorAll('.judge-opt').forEach(b => {
-          if (b.dataset.val === String(ans)) b.classList.add('answer-key');
-          if (b.classList.contains('selected') && !cardCorrect) b.classList.add('wrong-pick');
-        });
-        userSummary = answered ? (user === 'true' ? '√ 正确' : '× 错误') : '未作答';
-        if (cardCorrect) fbHTML = '✓ 回答正确 · 你的答案：' + correctText;
-        else if (!answered) fbHTML = '✗ 未作答 · 正确答案：' + correctText;
-        else fbHTML = '✗ 回答错误 · 你的答案：' + userSummary + ' · 正确答案：' + correctText;
-      } else if (kind === 'mc') {
-        const sels = Array.from(card.querySelectorAll('.mc-opt.selected')).map(b => b.dataset.val).sort((a, b) => Number(a) - Number(b));
-        answered = sels.length > 0;
-        const user = sels.join(',');
-        const ans = QUIZ.mc[num];
-        cardCorrect = user === ans;
-        correctText = formatMc(ans);
-        const ansSet = ans.split(',');
-        card.querySelectorAll('.mc-opt').forEach(b => {
-          const isAns = ansSet.includes(b.dataset.val);
-          const picked = b.classList.contains('selected');
-          if (isAns) b.classList.add('answer-key');
-          if (picked && !isAns) b.classList.add('wrong-pick');
-        });
-        card.querySelectorAll('.option').forEach(opt => {
-          const keyEl = opt.querySelector('.opt-key');
-          if (!keyEl) return;
-          const letter = keyEl.textContent.trim();
-          const isAns = ansSet.includes(letter);
-          const picked = sels.includes(letter);
-          opt.classList.toggle('answer-key', isAns);
-          opt.classList.toggle('wrong-pick', picked && !isAns);
-          opt.classList.toggle('selected', picked);
-        });
-        userSummary = answered ? formatMc(user) : '未作答';
-        if (cardCorrect) fbHTML = '✓ 回答正确 · 你的答案：' + correctText;
-        else if (!answered) fbHTML = '✗ 未作答 · 正确答案：' + correctText;
-        else fbHTML = '✗ 回答错误 · 你的答案：' + userSummary + ' · 正确答案：' + correctText;
-      } else if (kind === 'calc') {
-        const inputs = Array.from(card.querySelectorAll('.fib-input'));
-        const vals = inputs.map(i => i.value.trim());
-        const checks = checkCalc(num, vals);
-        answered = vals.some(v => v.length > 0);
-        cardCorrect = checks.length > 0 && checks.every(Boolean);
-        inputs.forEach((inp, i) => {
-          inp.disabled = true;
-          inp.classList.add(checks[i] ? 'blank-ok' : 'blank-bad');
-        });
-        correctText = QUIZ.calc[num].display;
-        const okCount = checks.filter(Boolean).length;
-        userSummary = answered ? vals.map(v => v || '空').join('；') : '未作答';
-        if (cardCorrect) fbHTML = '✓ 回答正确（' + okCount + '/' + checks.length + ' 空全对）· 正确答案：' + correctText;
-        else if (!answered) fbHTML = '✗ 未作答 · 正确答案：' + correctText;
-        else fbHTML = '✗ 回答错误（答对 ' + okCount + '/' + checks.length + ' 空）· 正确答案：' + correctText;
-      }
-
-      card.querySelectorAll('.quiz-opt').forEach(b => { b.disabled = true; });
-      card.classList.add('graded', cardCorrect ? 'correct' : 'wrong', 'revealed');
-      const fb = card.querySelector('.quiz-feedback');
-      if (fb) {
-        fb.className = 'quiz-feedback ' + (cardCorrect ? 'ok' : 'bad');
-        fb.hidden = false;
-        fb.textContent = fbHTML;
-      }
-      renderMath(card);
-      if (!answered) unanswered++;
-      if (cardCorrect) correct++;
-      else {
+    mockState.cards.forEach(card => {
+      const pts = Number(card.dataset.points) || 0;
+      const res = gradeCard(card, {redo: false, points: pts});
+      if (!res) return;
+      if (res.correct) {
+        score += pts;
+        correctCount++;
+      } else {
         wrongRows.push({
           id: card.id,
-          no: (card.querySelector('.q-no') || {}).textContent || num,
-          user: userSummary,
-          correct: correctText
+          no: (card.querySelector('.q-no') || {}).textContent || '',
+          user: res.userSummary,
+          correct: res.correctText
         });
       }
+      if (!res.answered) unanswered++;
     });
 
-    const total = list.length;
-    const pct = total ? Math.round(correct / total * 100) : 0;
-    resultEl.dataset.summary = '答对 ' + correct + ' / ' + total + ' 题 · 正确率 ' + pct + '%';
-    let html = '<div class="quiz-score"><div class="quiz-score-num">' + pct + '%</div>' +
-      '<div class="quiz-score-info"><b>答对 ' + correct + ' / ' + total + ' 题</b>' +
-      '<span>正确率 ' + pct + '%' + (unanswered ? ' · 未作答 ' + unanswered + ' 题' : '') + '</span>' +
+    const total = mockState.cards.length;
+    const pct = total ? Math.round(correctCount / total * 100) : 0;
+    const prog = mockPaper.querySelector('#mockProgress');
+    if (prog) prog.textContent = '已结算 · ' + score + ' / ' + mockState.maxScore + ' 分';
+    const settleBtn = mockPaper.querySelector('#mockSettleBtn');
+    if (settleBtn) {
+      settleBtn.disabled = true;
+      settleBtn.textContent = '已结算';
+    }
+
+    const resultEl = mockPaper.querySelector('#mockResult');
+    if (!resultEl) return;
+    const modeText = auto ? '已答完全部题目，自动结算' : '手动结算';
+    let html = '<div class="quiz-score"><div class="quiz-score-num">' + score + '<small style="font-size:16px;font-family:var(--sans);font-weight:700;color:var(--muted)"> / ' + mockState.maxScore + '</small></div>' +
+      '<div class="quiz-score-info"><b>得分 ' + score + ' / ' + mockState.maxScore + ' 分 · 正确率 ' + pct + '%</b>' +
+      '<span>' + modeText + ' · 答对 ' + correctCount + ' / ' + total + ' 题' + (unanswered ? ' · 未作答 ' + unanswered + ' 题' : '') + '</span>' +
       '<div class="quiz-score-track"><i style="width:' + pct + '%"></i></div></div></div>';
     if (wrongRows.length) {
-      html += '<div class="quiz-review"><div class="quiz-review-title">错题回看（点一下跳到题卡；每题的正确率和解析已在下方展开）</div>';
+      html += '<div class="quiz-review"><div class="quiz-review-title">错题回看（点一下跳到题卡；所有题目的正确答案和解析已展开）</div>';
       wrongRows.forEach(r => {
         html += '<button class="quiz-review-item" type="button" data-goto="' + esc(r.id) + '">' +
           '<b>' + esc(r.no) + '</b><span>你的答案：' + esc(r.user) + '</span>' +
@@ -4293,85 +4688,52 @@ E^2&=(m_0c^2)^2+(pc)^2
       });
       html += '</div>';
     } else {
-      html += '<div class="quiz-feedback ok" style="margin-top:10px">本部分全对，可以点“重做本部分”巩固一遍，或切到下一部分。</div>';
+      html += '<div class="quiz-feedback ok" style="margin-top:10px">满分！可以点“换一套”再抽一套模拟卷。</div>';
     }
     resultEl.innerHTML = html;
     resultEl.hidden = false;
-    quizDone[kind] = true;
-    group.querySelector('.quiz-submit').hidden = true;
-    group.querySelector('.quiz-reset').hidden = false;
-
-    const tab = quizTabs.find(t => t.dataset.quizTab === kind);
-    if (tab) {
-      tab.classList.add('done');
-      tab.querySelector('[data-tab-status]').textContent = pct + '%';
-    }
-    resultCount.innerHTML = quizStatusText(kind);
+    requestAnimationFrame(() => resultEl.scrollIntoView({behavior:'smooth', block:'start'}));
   }
 
-  function resetQuiz(kind){
-    const group = groupFor(kind);
-    cardsFor(kind).forEach(card => {
-      card.classList.remove('graded', 'correct', 'wrong', 'revealed');
-      card.querySelectorAll('.quiz-opt').forEach(btn => {
-        btn.classList.remove('selected', 'answer-key', 'wrong-pick');
-        btn.disabled = false;
-      });
-      card.querySelectorAll('.option').forEach(opt => opt.classList.remove('selected', 'answer-key', 'wrong-pick'));
-      card.querySelectorAll('.fib-input').forEach(inp => {
-        inp.value = '';
-        inp.classList.remove('blank-ok', 'blank-bad');
-        inp.disabled = false;
-      });
-      const fb = card.querySelector('.quiz-feedback');
-      if (fb) {
-        fb.hidden = true;
-        fb.className = 'quiz-feedback';
-        fb.textContent = '';
-      }
-    });
-    const resultEl = group.querySelector('.quiz-result');
-    resultEl.hidden = true;
-    resultEl.innerHTML = '';
-    delete resultEl.dataset.summary;
-    group.querySelector('.quiz-submit').hidden = false;
-    group.querySelector('.quiz-reset').hidden = true;
-    quizDone[kind] = false;
-    const tab = quizTabs.find(t => t.dataset.quizTab === kind);
-    if (tab) {
-      tab.classList.remove('done');
-      tab.querySelector('[data-tab-status]').textContent = '未做';
+  function enterMock(){
+    if (selfTest) {
+      selfTest = false;
+      document.body.classList.remove('selftest');
+      selfTestBtn.classList.remove('active');
+      selfTestBtn.setAttribute('aria-pressed', 'false');
+      selfTestBtn.textContent = '自测模式：关';
+      quizBar.hidden = true;
     }
-    showQuizPart(kind);
+    mockMode = true;
+    document.body.classList.add('mock');
+    mockPaper.hidden = false;
+    mockBtn.classList.add('active');
+    mockBtn.setAttribute('aria-pressed', 'true');
+    mockBtn.textContent = '模拟卷模式：开';
+    generateMockPaper();
+    document.getElementById('bank').scrollIntoView({behavior:'smooth'});
   }
 
-  quizTabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      showQuizPart(tab.dataset.quizTab);
-    });
-  });
+  function exitMock(){
+    if (!mockMode) return;
+    mockMode = false;
+    clearTimeout(mockState.timer);
+    mockMode = false;
+    document.body.classList.remove('mock');
+    mockPaper.hidden = true;
+    mockPaper.innerHTML = '';
+    mockBtn.classList.remove('active');
+    mockBtn.setAttribute('aria-pressed', 'false');
+    mockBtn.textContent = '模拟卷模式：关';
+    applyFilters();
+  }
 
-  document.querySelectorAll('.quiz-submit').forEach(btn => {
-    btn.addEventListener('click', () => submitQuiz(btn.dataset.submit));
-  });
-  document.querySelectorAll('.quiz-reset').forEach(btn => {
-    btn.addEventListener('click', () => resetQuiz(btn.dataset.reset));
-  });
-
-  document.addEventListener('click', e => {
-    const go = e.target.closest('[data-goto]');
-    if (!go) return;
-    const target = document.getElementById(go.dataset.goto);
-    if (target) {
-      target.scrollIntoView({behavior:'smooth', block:'center'});
-      target.classList.remove('spotlight');
-      void target.offsetWidth;
-      target.classList.add('spotlight');
-      setTimeout(() => target.classList.remove('spotlight'), 1500);
-    }
+  mockBtn.addEventListener('click', () => {
+    if (mockMode) exitMock(); else enterMock();
   });
 
   selfTestBtn.addEventListener('click', () => {
+    if (!selfTest && mockMode) exitMock();
     selfTest = !selfTest;
     document.body.classList.toggle('selftest', selfTest);
     selfTestBtn.classList.toggle('active', selfTest);
@@ -4386,6 +4748,8 @@ E^2&=(m_0c^2)^2+(pc)^2
       unmasteredBtn.setAttribute('aria-pressed', 'false');
       filterBtns.forEach(b => b.classList.toggle('active', b.dataset.filter === 'all'));
       showQuizPart(quizPart);
+      // 打开时同步一次进度（可能之前做过）
+      ['judge', 'mc', 'calc'].forEach(updateSelfTestProgress);
     } else {
       quizBar.hidden = true;
       applyFilters();
@@ -4406,6 +4770,7 @@ E^2&=(m_0c^2)^2+(pc)^2
   });
 
   randomBtn.addEventListener('click', () => {
+    if (selfTest) { showQuizPart(quizPart); return; }
     const pool = cards.filter(c => !c.hidden);
     if (!pool.length) { searchInput.value = ''; currentFilter = 'all'; filterBtns.forEach(b => b.classList.toggle('active', b.dataset.filter === 'all')); unmasteredOnly = false; unmasteredBtn.classList.remove('active'); applyFilters(); return; }
     const pick = pool[Math.floor(Math.random() * pool.length)];
@@ -4419,6 +4784,7 @@ E^2&=(m_0c^2)^2+(pc)^2
   // 知识点模块中的“做本章题”
   document.querySelectorAll('.practice-btn').forEach(btn => {
     btn.addEventListener('click', () => {
+      if (mockMode) exitMock();
       if (selfTest) selfTestBtn.click();
       const key = btn.dataset.key || '';
       searchInput.value = key;
@@ -4435,7 +4801,8 @@ E^2&=(m_0c^2)^2+(pc)^2
   // “回刷错题”卡片：打开自测模式
   const finalRoute = document.querySelector('[data-open-all]');
   if (finalRoute) {
-    finalRoute.addEventListener('click', (e) => {
+    finalRoute.addEventListener('click', () => {
+      if (mockMode) exitMock();
       if (!selfTest) selfTestBtn.click();
     });
   }
